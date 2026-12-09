@@ -1,0 +1,76 @@
+table 'Country Indicator'
+	isHidden
+	lineageTag: fde3600b-0c30-42d1-9922-68c87c2ba53f
+
+	column 'Country Name Prime'
+		dataType: string
+		isHidden
+		lineageTag: 02beb7a0-503f-473a-97be-55c1b114d227
+		summarizeBy: none
+		sourceColumn: Country Name Prime
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Context'
+		dataType: string
+		isHidden
+		lineageTag: 27e3321c-0b82-4e92-b7f9-5fc18020a530
+		summarizeBy: none
+		sourceColumn: Project Context
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategy Indicator ID'
+		dataType: string
+		isHidden
+		lineageTag: af5b576f-9ab5-4e94-9c38-8c0afe548fe9
+		summarizeBy: none
+		sourceColumn: Strategy Indicator ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PMT PRIME Joining Key'
+		dataType: string
+		isHidden
+		lineageTag: 3a21af97-0858-4f4d-8990-7c814eadd0c2
+		summarizeBy: none
+		sourceColumn: PMT PRIME Joining Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mapping Key'
+		dataType: string
+		isHidden
+		lineageTag: 0d2bbf52-bf68-4a80-b280-9fa7b1d9c74f
+		summarizeBy: none
+		sourceColumn: Mapping Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Country Indicator' = m
+		mode: import
+		queryGroup: 'PMT & PRIME Joining'
+		source =
+				let
+				    Source = Table.Combine({#"PRIME Joining", #"PMT Joining"}),
+				    #"Uppercased Text" = Table.TransformColumns(Source,{{"PMT PRIME Joining Key", Text.Upper, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Uppercased Text", {"PMT PRIME Joining Key"})
+				in
+				    #"Removed Duplicates"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

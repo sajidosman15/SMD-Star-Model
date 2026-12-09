@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "f5d397ce57715a7d0217",
+  "displayName": "Enabler Tooltip",
+  "displayOption": "FitToPage",
+  "height": 600,
+  "width": 600,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

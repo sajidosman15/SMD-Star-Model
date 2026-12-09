@@ -1,0 +1,237 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f46c0ba330a635ef6887",
+  "position": {
+    "x": 3,
+    "y": 74,
+    "z": 4000,
+    "height": 300.50357475909232,
+    "width": 729,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "BAR Enablers"
+                }
+              },
+              "queryRef": "_Measures.BAR Enablers",
+              "nativeQueryRef": "BAR Enablers"
+            }
+          ]
+        },
+        "sampling": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Enablers"
+                    }
+                  },
+                  "Property": "Enablers"
+                }
+              },
+              "queryRef": "Enablers.Enablers",
+              "nativeQueryRef": "Enablers"
+            }
+          ]
+        },
+        "tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "# Enablers Indicators"
+                }
+              },
+              "queryRef": "_Measures.# Enablers Indicators",
+              "nativeQueryRef": "Total Indicators",
+              "displayName": "Total Indicators"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "# On Track Enabler Indicators"
+                }
+              },
+              "queryRef": "_Measures.# On Track Enabler Indicators",
+              "nativeQueryRef": "Indicators On Track",
+              "displayName": "Indicators On Track"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "# Enablers Indicators"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CSS Strategic Goal bar Chart"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "crossFilter": [
+        {
+          "properties": {
+            "enabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "893f7d65e001e951db0b",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "61f9b5129590bb70ae67",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "BAR Enablers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6b3c06404454aedb0ae3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Enablers"
+              }
+            },
+            "Property": "Enablers"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2a1e1b29bb969333c335",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "# Enablers Indicators"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1575d6994213801a207a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "# On Track Enabler Indicators"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

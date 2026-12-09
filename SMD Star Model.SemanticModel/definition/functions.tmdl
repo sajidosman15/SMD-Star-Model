@@ -1,0 +1,76 @@
+function ApplyScorecardAggregation = ```
+		(
+		    AggRule : STRING VAL,
+		    Actual : DECIMAL VAL,
+		    AvgHH : DECIMAL VAL,
+		    Under20 : DECIMAL VAL
+		) =>
+		
+		VAR Result = SWITCH(
+		    TRUE(),
+		    AggRule = "1:20 Conversion", Actual * 20,
+		    AggRule = "Multiply AVG Household", Actual * AvgHH,
+		    AggRule = "Count Twice", Actual * 2,
+		    AggRule = "Multiply Household Under 20", Actual * Under20,
+		    Actual
+		)
+			
+		RETURN Result
+		```
+	lineageTag: d11f4a85-a3b5-47e4-bbe8-d4f5b4c3710d
+
+function ApplyOutcomeScorecardAggregation = ```
+		(
+		    AggRule : STRING VAL,
+		    Actual : DECIMAL VAL,
+		    Numerator : DECIMAL VAL,
+		    Denominator : DECIMAL VAL,
+		    AvgHH : DECIMAL VAL,
+		    Under20 : DECIMAL VAL
+		) =>
+		
+		VAR SafeDivision =
+		    DIVIDE(Denominator - Numerator, Denominator, BLANK())
+		
+		VAR Result = SWITCH(
+		    TRUE(),
+		    AggRule = "1:20 Conversion", Numerator * 20,
+		    AggRule = "Multiply AVG Household", Numerator * AvgHH,
+		    AggRule = "Count Twice", Numerator * 2,
+		    AggRule = "Multiply Household Under 20", Numerator * Under20,
+		    AggRule = "(Denominator - Numerator) / Denominator.", SafeDivision,
+		    AggRule = "(Denominator - Numerator) / Denominator. Multiply Household Under 20", SafeDivision * Under20,
+		    Numerator + Actual
+		)
+			
+		RETURN Result
+		```
+	lineageTag: 2fd10003-1402-4671-a990-5fb05edb5b2a
+
+function ApplyDenominatorScorecardAggregation = ```
+		(
+		    AggRule : STRING VAL,
+		    Numerator : DECIMAL VAL,
+		    Denominator : DECIMAL VAL,
+		    AvgHH : DECIMAL VAL,
+		    Under20 : DECIMAL VAL
+		) =>
+		
+		VAR SafeDivision =
+		    DIVIDE(Denominator - Numerator, Denominator, BLANK())
+		
+		VAR Result = SWITCH(
+		    TRUE(),
+		    AggRule = "1:20 Conversion", Denominator * 20,
+		    AggRule = "Multiply AVG Household", Denominator * AvgHH,
+		    AggRule = "Count Twice", Denominator * 2,
+		    AggRule = "Multiply Household Under 20", Denominator * Under20,
+		    AggRule = "(Denominator - Numerator) / Denominator.", SafeDivision,
+		    AggRule = "(Denominator - Numerator) / Denominator. Multiply Household Under 20", SafeDivision * Under20,
+		    Denominator
+		)
+			
+		RETURN Result
+		```
+	lineageTag: ba1ffe6d-189f-4a65-ac6b-7211df209e36
+

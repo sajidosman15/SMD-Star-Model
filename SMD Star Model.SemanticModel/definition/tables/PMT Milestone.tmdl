@@ -1,0 +1,322 @@
+table 'PMT Milestone'
+	lineageTag: c597e4a4-c759-4404-a494-f2b042e6676a
+
+	column Unit
+		dataType: string
+		lineageTag: 9cd75c44-69ee-46e6-892a-37a6180a7da1
+		summarizeBy: none
+		sourceColumn: Unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThemeName
+		dataType: string
+		lineageTag: ab98d0b2-7832-4d1e-94c0-0be938606460
+		summarizeBy: none
+		sourceColumn: ThemeName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SectorName
+		dataType: string
+		lineageTag: 2541d3d0-ed21-4ae7-bf38-866629f0b709
+		summarizeBy: none
+		sourceColumn: SectorName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HumanitarianText
+		dataType: string
+		lineageTag: 31dfb6c3-35be-4fc6-86a2-d102b6817780
+		summarizeBy: none
+		sourceColumn: HumanitarianText
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubmissionStatus
+		dataType: string
+		lineageTag: 68bf124e-e175-4466-a14b-54abb90f0748
+		summarizeBy: none
+		sourceColumn: SubmissionStatus
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Strategy Key'
+		dataType: string
+		lineageTag: 00e95169-7155-4606-912c-7d98a4d17d58
+		summarizeBy: none
+		sourceColumn: Country Strategy Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PMT Indicator Name'
+		dataType: string
+		lineageTag: 03872097-1cc0-457c-a778-02fd713fc929
+		summarizeBy: none
+		sourceColumn: PMT Indicator Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name Mapped Prime'
+		dataType: string
+		lineageTag: 4e5c9d0a-7a43-4e11-9729-2a7a89228915
+		summarizeBy: none
+		sourceColumn: Country Name Mapped Prime
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PMT PRIME Joining Key'
+		dataType: string
+		lineageTag: cfd59c7c-4da4-448b-9d64-b8ef97e4f0f0
+		summarizeBy: none
+		sourceColumn: PMT PRIME Joining Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name'
+		dataType: string
+		lineageTag: 848186f7-5c0c-49c1-8ffa-4f371ff6d919
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic goals'
+		dataType: string
+		lineageTag: 2c1736f3-d9d6-45bc-8753-c6458bd6d7ba
+		summarizeBy: none
+		sourceColumn: Strategic goals
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategy Indicator ID'
+		dataType: string
+		lineageTag: 812a396f-355c-43ca-87f7-0713911a0d24
+		summarizeBy: none
+		sourceColumn: Strategy Indicator ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OUTCOME/MILESTONE
+		dataType: string
+		lineageTag: 85ea2850-7cc2-4f2d-84a9-bfcfa177e5af
+		summarizeBy: none
+		sourceColumn: OUTCOME/MILESTONE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Urban / Rural'
+		dataType: string
+		lineageTag: 5bf1ba4d-38aa-4430-8bf1-589ed0bdf101
+		summarizeBy: none
+		sourceColumn: Urban / Rural
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 29428885-5454-4afa-a1e2-661e9f141e22
+		summarizeBy: none
+		sourceColumn: Gender
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommonApproachNames
+		dataType: string
+		lineageTag: 449f6ddf-5751-4d0b-88e5-78ba80db870b
+		summarizeBy: none
+		sourceColumn: CommonApproachNames
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsGlobal
+		dataType: string
+		lineageTag: 2cf3a88b-9687-4345-9a13-1f7fc9887084
+		summarizeBy: none
+		sourceColumn: IsGlobal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: c06afb4a-9966-4d53-86db-e67e6ad4db5c
+		summarizeBy: sum
+		sourceColumn: Baseline Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Format'
+		dataType: string
+		lineageTag: 0380f34e-cd1b-4335-bb8b-a7264c26021f
+		summarizeBy: none
+		sourceColumn: Data Format
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baseline
+		dataType: double
+		lineageTag: d38ca731-b4e0-4549-a492-792c6c53ac81
+		summarizeBy: sum
+		sourceColumn: Baseline
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Mapping Key'
+		dataType: string
+		lineageTag: ce06b56c-25c0-4935-875c-02ed2557134d
+		summarizeBy: none
+		sourceColumn: Mapping Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryIndex
+		dataType: int64
+		formatString: 0
+		lineageTag: bc41da4a-5304-4c4e-86ff-9e6aac6b8f82
+		summarizeBy: sum
+		sourceColumn: CountryIndex
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhereApply
+		dataType: string
+		lineageTag: 055509a8-b5b2-43bf-8559-29166e7c3442
+		summarizeBy: none
+		sourceColumn: WhereApply
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global/Unique Strategy Indicator'
+		dataType: string
+		lineageTag: 97ddd02e-4f05-4d92-b335-fd098be50246
+		summarizeBy: none
+		sourceColumn: Global/Unique Strategy Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PMT Scorecard ID'
+		dataType: string
+		lineageTag: 5ebfd676-79ef-47ad-8083-eeed134052b2
+		summarizeBy: none
+		sourceColumn: PMT Scorecard ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PMT Milestone' = m
+		mode: import
+		queryGroup: 'Strategic Goal'
+		source = ```
+				let
+				    Source = Json.Document(Web.Contents(#"PMT API Address" & "GetAllStrategicGoals")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Converted to Table",{"ApiPacket"}),
+				    #"Expanded ApiPacket" = Table.ExpandRecordColumn(#"Removed Other Columns", "ApiPacket", {"PacketList"}, {"ApiPacket.PacketList"}),
+				    #"Expanded ApiPacket.PacketList" = Table.ExpandListColumn(#"Expanded ApiPacket", "ApiPacket.PacketList"),
+				    #"Expanded ApiPacket.PacketList1" = Table.ExpandRecordColumn(#"Expanded ApiPacket.PacketList", "ApiPacket.PacketList", {"MilestoneId", "CountryName", "Goal", "OutcomeOrMilestoneTypeName", "Indicator Code", "Indicator", "IsGlobal", "Unit", "ThemeName", "SectorName", "HumanitarianText", "Area", "BaselineForMilestone", "BaseLineForMilestoneYear", "Gender", "CommonApproachNames", "SubmissionStatus", "MilestoneWhereApply"}, {"MilestoneId", "CountryName", "Goal", "OutcomeOrMilestoneTypeName", "Indicator Code", "Indicator", "IsGlobal", "Unit", "ThemeName", "SectorName", "HumanitarianText", "Area", "BaselineForMilestone", "BaseLineForMilestoneYear", "Gender", "CommonApproachNames", "SubmissionStatus", "MilestoneWhereApply"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Expanded ApiPacket.PacketList1",{{"MilestoneWhereApply", "WhereApply"}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Renamed Columns2",{{"CountryName", Text.Clean, type text}, {"Goal", Text.Clean, type text}, {"OutcomeOrMilestoneTypeName", Text.Clean, type text}, {"Indicator Code", Text.Clean, type text}, {"Indicator", Text.Clean, type text}, {"Unit", Text.Clean, type text}, {"ThemeName", Text.Clean, type text}, {"SectorName", Text.Clean, type text}, {"HumanitarianText", Text.Clean, type text}, {"Area", Text.Clean, type text}, {"Gender", Text.Clean, type text}, {"IsGlobal", Text.Clean, type text}, {"WhereApply", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"CountryName", Text.Trim, type text}, {"Goal", Text.Trim, type text}, {"OutcomeOrMilestoneTypeName", Text.Trim, type text}, {"Indicator Code", Text.Trim, type text}, {"Indicator", Text.Trim, type text}, {"Unit", Text.Trim, type text}, {"ThemeName", Text.Trim, type text}, {"SectorName", Text.Trim, type text}, {"HumanitarianText", Text.Trim, type text}, {"Area", Text.Trim, type text}, {"Gender", Text.Trim, type text}, {"IsGlobal", Text.Trim, type text}, {"WhereApply", Text.Trim, type text}}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Trimmed Text1","Both domestic and international","Both",Replacer.ReplaceText,{"WhereApply"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5",null,"N/A",Replacer.ReplaceValue,{"WhereApply"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value6", each ([Indicator] <> null)),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Filtered Rows",{{"MilestoneId", "Index"}}),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Index", type text}}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Changed Type5", {"Index"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates1",{{"CountryName", "Country Name"}, {"Goal", "Strategic goals"}, {"Indicator Code", "Indicator ID"}, {"OutcomeOrMilestoneTypeName", "OUTCOME/MILESTONE"}, {"Area", "Urban / Rural"}, {"Index", "PMT Scorecard ID"}, {"BaselineForMilestone", "Baseline Unclean"}, {"BaseLineForMilestoneYear", "Baseline Year"}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Renamed Columns", "Country Strategy Key", each Text.Combine({[Country Name], [Strategic goals]}, ""), type text),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"Country Strategy Key"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Replaced Value3","",null,Replacer.ReplaceValue,{"Indicator ID"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Replaced Value",{{"Indicator ID", "Strategy Indicator ID"}, {"Indicator", "PMT Indicator Name"}}),
+				    #"Inserted First Characters" = Table.AddColumn(#"Renamed Columns1", "First Characters", each Text.Start([PMT Indicator Name], 1), type text),
+				    #"Added Conditional Column" = Table.AddColumn(#"Inserted First Characters", "Data Format", each if [First Characters] = "%" then "Percent" else "Number"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Baseline Year", Int64.Type}, {"Baseline Unclean", type number}, {"Data Format", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Baseline", each if [Data Format] = "Percent" then [Baseline Unclean] * 100 else [Baseline Unclean]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Baseline", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"First Characters", "Baseline Unclean"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Columns", {"Country Name"}, #"Country", {"Country Name PMT"}, "Implementing Office", JoinKind.LeftOuter),
+				    #"Expanded Implementing Office" = Table.ExpandTableColumn(#"Merged Queries", "Implementing Office", {"Country Name Mapped Prime"}, {"Country Name Mapped Prime"}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Expanded Implementing Office", "Mapping Key", each if [Strategy Indicator ID] <> null then [Strategy Indicator ID] else [PMT Scorecard ID]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"Mapping Key", type text}}),
+				    #"Inserted Merged Column1" = Table.AddColumn(#"Changed Type2", "PMT PRIME Joining Key", each Text.Combine({[Country Name Mapped Prime], [HumanitarianText], [Mapping Key]}, ""), type text),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Inserted Merged Column1"," ","",Replacer.ReplaceText,{"PMT PRIME Joining Key"}),
+				    WithGlobalIndex = Table.AddIndexColumn(#"Replaced Value1", "GlobalIndex", 0, 1),
+				    Grouped = Table.Group(
+				        WithGlobalIndex,
+				        {"Country Name"},
+				        {
+				            {"AllData", each 
+				                let
+				                    Sorted = Table.Sort(_, {"GlobalIndex", Order.Ascending}),
+				                    Indexed = Table.AddIndexColumn(Sorted, "CountryIndex", 1, 1)
+				                in
+				                    Indexed, 
+				            type table}
+				        }
+				    ),
+				    ExpandList = List.RemoveItems(Table.ColumnNames(WithGlobalIndex), {"Country Name"}) & {"CountryIndex"},
+				    Expanded = Table.ExpandTableColumn(Grouped, "AllData", ExpandList),
+				    Result = Table.RemoveColumns(Expanded, {"GlobalIndex"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(Result,{{"Strategic goals", type text}, {"OUTCOME/MILESTONE", type text}, {"Strategy Indicator ID", type text}, {"PMT Indicator Name", type text}, {"IsGlobal", type text}, {"Unit", type text}, {"ThemeName", type text}, {"SectorName", type text}, {"HumanitarianText", type text}, {"Urban / Rural", type text}, {"Gender", type text}, {"WhereApply", type text}, {"CommonApproachNames", type text}, {"SubmissionStatus", type text}, {"PMT Scorecard ID", type text}, {"Country Strategy Key", type text}, {"Data Format", type text}, {"Country Name Mapped Prime", type text}, {"Mapping Key", type text}, {"PMT PRIME Joining Key", type text}, {"Baseline Year", Int64.Type}, {"CountryIndex", Int64.Type}, {"Baseline", type number}}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Changed Type3","","Not Defined",Replacer.ReplaceValue,{"WhereApply"}),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Replaced Value7", "Global/Unique Strategy Indicator", each if [Strategy Indicator ID] <> null then "Global Strategy Indicator" else "Unique Strategy Indicator"),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Conditional Column2",{{"Global/Unique Strategy Indicator", type text}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Changed Type4",{{"PMT PRIME Joining Key", Text.Upper, type text}})
+				in
+				    #"Uppercased Text"
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

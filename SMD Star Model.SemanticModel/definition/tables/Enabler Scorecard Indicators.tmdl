@@ -1,0 +1,110 @@
+table 'Enabler Scorecard Indicators'
+	lineageTag: 0f4e76c8-c0d9-44f7-8b7c-91512ae84a3f
+
+	column 'Country Name'
+		dataType: string
+		lineageTag: cf0f4171-4ab2-4ab0-9a44-86f8a49ff345
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Component
+		dataType: string
+		lineageTag: d453957e-1639-4652-995c-c2234ad0a9ca
+		summarizeBy: none
+		sourceColumn: Component
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: a521c000-82c9-4af6-a59c-f7bd1bbd0b25
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnablingObjectiveId
+		dataType: string
+		lineageTag: 4e3c28be-dac7-488a-929c-a94eb88f1f4d
+		summarizeBy: none
+		sourceColumn: EnablingObjectiveId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global Enabler'
+		dataType: string
+		lineageTag: d596d54b-98e2-4ab0-a2cf-73a72d051e1d
+		summarizeBy: none
+		sourceColumn: Global Enabler
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalTarget
+		dataType: string
+		lineageTag: 2dc71943-7fce-4190-8611-d2f65fe3bcff
+		summarizeBy: none
+		sourceColumn: TotalTarget
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator
+		dataType: string
+		lineageTag: c81e409c-56e2-400a-8cbe-a0044444e6ab
+		summarizeBy: none
+		sourceColumn: Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: 15081db8-cf62-4930-a9ee-07261e448e1e
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnablerIndicatorKey
+		dataType: string
+		lineageTag: bc2e8d5c-bc82-43f9-9648-96b82444291f
+		summarizeBy: none
+		sourceColumn: EnablerIndicatorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator Code'
+		dataType: string
+		lineageTag: 69df2cd0-0779-42aa-a2a5-3a7bedd3c8cb
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Enabler Scorecard Indicators' = m
+		mode: import
+		queryGroup: Enabler
+		source =
+				let
+				    Source = Json.Document(Web.Contents(#"PMT API Address" & "GetAllEnablers")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded ApiPacket" = Table.ExpandRecordColumn(#"Converted to Table", "ApiPacket", {"PacketList"}, {"PacketList"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Expanded ApiPacket",{"PacketList"}),
+				    #"Expanded ApiPacket.PacketList" = Table.ExpandListColumn(#"Removed Other Columns", "PacketList"),
+				    #"Expanded PacketList" = Table.ExpandRecordColumn(#"Expanded ApiPacket.PacketList", "PacketList", {"CountryName", "Component", "Description", "EnablingObjectiveId", "Enabler", "TotalTarget", "Indicator Code", "Indicator", "Comment"}, {"CountryName", "Component", "Description", "EnablingObjectiveId", "Enabler", "TotalTarget", "Indicator Code", "Indicator", "Comment"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Expanded PacketList",{{"CountryName", "Country Name"}, {"Enabler", "Enablers"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns2",{{"EnablingObjectiveId", Int64.Type}, {"TotalTarget", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each ([Country Name] = "Global")),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Filtered Rows", "EnablerIndicatorKey", each Text.Combine({Text.From([EnablingObjectiveId], "en-US"), [Enablers], [Indicator]}, ""), type text),
+				    #"Replaced Value" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"EnablerIndicatorKey"}),
+				    #"Cleaned Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Replaced Value", {{"TotalTarget", type text}, {"EnablingObjectiveId", type text}}, "en-US"),{{"EnablerIndicatorKey", Text.Clean, type text}, {"Comment", Text.Clean, type text}, {"Indicator", Text.Clean, type text}, {"TotalTarget", Text.Clean, type text}, {"Enablers", Text.Clean, type text}, {"EnablingObjectiveId", Text.Clean, type text}, {"Description", Text.Clean, type text}, {"Component", Text.Clean, type text}, {"Country Name", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"EnablerIndicatorKey", Text.Trim, type text}, {"Comment", Text.Trim, type text}, {"Indicator", Text.Trim, type text}, {"TotalTarget", Text.Trim, type text}, {"Enablers", Text.Trim, type text}, {"EnablingObjectiveId", Text.Trim, type text}, {"Description", Text.Trim, type text}, {"Component", Text.Trim, type text}, {"Country Name", Text.Trim, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Trimmed Text", {"EnablerIndicatorKey"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"Enablers", "Global Enabler"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

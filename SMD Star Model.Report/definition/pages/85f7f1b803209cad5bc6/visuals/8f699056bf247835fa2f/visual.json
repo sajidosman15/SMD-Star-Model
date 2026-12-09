@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "8f699056bf247835fa2f",
+  "position": {
+    "x": 295,
+    "y": 166,
+    "z": 7000,
+    "height": 770,
+    "width": 1487.2440944881889,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Achievement",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

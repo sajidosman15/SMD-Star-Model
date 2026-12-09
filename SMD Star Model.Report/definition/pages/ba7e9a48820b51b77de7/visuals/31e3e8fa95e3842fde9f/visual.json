@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "31e3e8fa95e3842fde9f",
+  "position": {
+    "x": 295,
+    "y": 64,
+    "z": 8000,
+    "height": 40,
+    "width": 150.65848214285722,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "OnTrackSelected",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "9ade908e0d98acd2303c",
+  "isHidden": true
+}

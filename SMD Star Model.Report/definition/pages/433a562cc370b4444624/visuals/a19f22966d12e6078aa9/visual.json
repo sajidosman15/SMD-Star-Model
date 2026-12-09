@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "a19f22966d12e6078aa9",
+  "position": {
+    "x": 8,
+    "y": 69,
+    "z": 5000,
+    "height": 60,
+    "width": 272,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Country Filter",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "c1e753f7aed9d2334a40"
+}

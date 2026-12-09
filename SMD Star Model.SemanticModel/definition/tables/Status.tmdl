@@ -1,0 +1,41 @@
+table Status
+	lineageTag: 7b296c41-01ed-43d9-a3ad-91ae79750e8b
+
+	column StatusName
+		lineageTag: 710cab96-42d8-4dbc-a224-f01b64249f0f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StatusName]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: eac70e4f-1daa-4e2d-bd71-6e5b2a68fafb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Status = calculated
+		mode: import
+		source = ```
+				DATATABLE(
+				    "StatusName", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"On Track", 1},
+				        {"In Progress", 2},
+				        {"Off Track", 3},
+				        {"Actual Entered but no Target", 4},
+				        {"In Use in Project(s), no Actuals", 5},
+				        {"Indicator not currently in use",6}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 81a1b327dc574cc4b8bb75c030774213
+

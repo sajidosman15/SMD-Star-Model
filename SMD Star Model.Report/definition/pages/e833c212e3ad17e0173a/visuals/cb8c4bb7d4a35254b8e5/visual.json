@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "cb8c4bb7d4a35254b8e5",
+  "position": {
+    "x": 13.953402252041485,
+    "y": 74.963774635176719,
+    "z": 3000,
+    "height": 408.46276906408445,
+    "width": 725.11249644492341,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Map",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "a29da8efd435117cdde8"
+}

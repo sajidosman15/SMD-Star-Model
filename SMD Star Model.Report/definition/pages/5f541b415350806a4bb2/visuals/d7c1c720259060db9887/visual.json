@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "d7c1c720259060db9887",
+  "position": {
+    "x": 753,
+    "y": 649,
+    "z": 1000,
+    "height": 550.991844895656,
+    "width": 713,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Safety Nets",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "b4cb9a2ea0e413de6ca1"
+}

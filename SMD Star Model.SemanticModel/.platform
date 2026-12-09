@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SMD Star Model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "93d5f5c3-b51b-4a8a-b86f-a99d7e342dd1"
+  }
+}

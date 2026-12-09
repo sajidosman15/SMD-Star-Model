@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "9ade908e0d98acd2303c",
+  "position": {
+    "x": 295,
+    "y": 430,
+    "z": 4000,
+    "height": 507.70935960591135,
+    "width": 1490,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "CountryEnabler table",
+    "groupMode": "ScaleMode"
+  }
+}

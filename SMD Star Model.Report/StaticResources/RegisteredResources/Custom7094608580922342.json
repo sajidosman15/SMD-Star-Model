@@ -1,0 +1,17 @@
+{
+  "name": "Custom",
+  "textClasses": {
+    "label": {
+      "fontFace": "Oswald"
+    },
+    "callout": {
+      "fontFace": "Roboto"
+    },
+    "title": {
+      "fontFace": "Oswald"
+    },
+    "header": {
+      "fontFace": "Roboto"
+    }
+  }
+}

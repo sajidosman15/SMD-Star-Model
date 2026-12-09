@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "5cc7bbc2c5043baa18dc",
+  "position": {
+    "x": 24,
+    "y": 215.45539322350015,
+    "z": 2000,
+    "height": 708.73484612993468,
+    "width": 1753.8824992228783,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Strategy Level Table",
+    "groupMode": "ScaleMode"
+  }
+}

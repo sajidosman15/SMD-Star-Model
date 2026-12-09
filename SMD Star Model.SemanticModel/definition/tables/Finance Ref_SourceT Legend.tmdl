@@ -1,0 +1,78 @@
+table 'Finance Ref_SourceT Legend'
+	isHidden
+	lineageTag: f785bdda-b4a7-471b-ba44-8893633ba87b
+
+	column Ref_SourceT
+		dataType: string
+		isHidden
+		lineageTag: 6e56b996-3381-4a02-ba23-354395ed41fe
+		summarizeBy: none
+		sourceColumn: Ref_SourceT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Legend
+		dataType: string
+		isHidden
+		lineageTag: 59160efa-eab0-4a5e-8e0b-7ffc021fe30f
+		summarizeBy: none
+		sourceColumn: Legend
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: double
+		isHidden
+		lineageTag: 9bd73a0c-a0ce-4fe0-a6fc-cf546665503b
+		summarizeBy: none
+		sourceColumn: Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Legend for Individual Giving'
+		dataType: string
+		isHidden
+		lineageTag: f7f2e1d3-9f73-42e5-bfab-55bbac0da28f
+		summarizeBy: none
+		sourceColumn: Legend for Individual Giving
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Finance Ref_SourceT Legend' = m
+		mode: import
+		queryGroup: Income
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "Finance%20Ref_SourceT%20Legend%20Source%20File.xlsx"), null, true),
+				    Query1_Sheet = Source{[Item="Query1",Kind="Sheet"]}[Data],
+				    #"Changed Type_0" = Table.TransformColumnTypes(Query1_Sheet,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type_0", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Ref_SourceT", type text}, {"Legend", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Custom", each if [Ref_SourceT] = "Bilateral - HomeDonor" then " Bilateral Donors" else if [Ref_SourceT] = "Bilateral - NonHomeDonor" then " Bilateral Donors" else if [Ref_SourceT] = "Gifts in-kind" then "Other (GIK, Non-SC subs., other)" else if [Ref_SourceT] = "Income from non-SC branded subsidiaries" then "Other (GIK, Non-SC subs., other)" else if [Ref_SourceT] = "Other" then "Other (GIK, Non-SC subs., other)" else if [Ref_SourceT] = "Major Donors ( > USD 10,000 per annum )" then "Major Donors" else [Ref_SourceT], type text),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"Legend"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Custom", "Legend"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns", "Custom", each if [Legend] = " Bilateral Donors" then 1 else if [Legend] = "Corporates" then 3.4 else if [Legend] = "Other (GIK, Non-SC subs., other)" then 4 else if [Legend] = "Legacies / Bequests" then 3.3 else if [Legend] = "Major Donors" then 3.2 else if [Legend] = "Multilateral - EU" then 2.2 else if [Legend] = "Multilateral - MDBs" then 2.3 else if [Legend] = "Multilateral - UN" then 2.1 else if [Legend] = "Multilateral - VerticalFunds" then 2.4 else if [Legend] = "Regular Giving" then 3 else if [Legend] = "Single Giving" then 3.1 else if [Legend] = "Foundations" then 3.5 else null, type number),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Custom1",{{"Custom", "Order"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns1","Multilateral"," Multilateral",Replacer.ReplaceText,{"Legend"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value"," Multilateral - UN"," Multilateral -  UN",Replacer.ReplaceText,{"Legend"}),
+				    #"Added Custom2" = Table.AddColumn(#"Replaced Value1", "Custom", each if [Ref_SourceT] = "Bilateral - HomeDonor" then "Bilateral Donors" else if [Ref_SourceT] = "Bilateral - NonHomeDonor" then "Bilateral Donors" else if [Ref_SourceT] = "Gifts in-kind" then "Other (GIK, other)" else if [Ref_SourceT] = "Income from non-SC branded subsidiaries" then "Non-SC subs" else if [Ref_SourceT] = "Other" then "Other (GIK, other)" else [Ref_SourceT], type text),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Added Custom2",{{"Custom", "Legend for Individual Giving"}})
+				in
+				    #"Renamed Columns2"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

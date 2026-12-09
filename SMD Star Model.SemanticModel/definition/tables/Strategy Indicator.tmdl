@@ -1,0 +1,166 @@
+table 'Strategy Indicator'
+	lineageTag: 911b9829-f7a5-41a2-bb5f-655cf9d2a301
+
+	column Theme
+		dataType: string
+		lineageTag: 9255b9e2-37ca-4c7b-bc05-c7bf7c4a1df8
+		summarizeBy: none
+		sourceColumn: Theme
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nature
+		dataType: string
+		lineageTag: 7ff307c6-4b62-4106-9190-f81e0e627f67
+		summarizeBy: none
+		sourceColumn: Nature
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overlaps Expected' = IF('Strategy Indicator'[Overlap] = "Y", "Yes", "No")
+		lineageTag: 1d74fcb9-cddb-40fe-96d9-d5846933a266
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector
+		dataType: string
+		lineageTag: 4d20e292-c3c1-416d-a4ff-0239ff8a18ee
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column Overlap
+		dataType: string
+		lineageTag: 2fdfa74c-b787-4623-a26d-9552bb0947b7
+		summarizeBy: none
+		sourceColumn: Overlap
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Goal Key'
+		dataType: string
+		lineageTag: 95c23ee2-6868-4773-9a4c-a83a755dc329
+		summarizeBy: none
+		sourceColumn: Goal Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global Goal'
+		dataType: string
+		lineageTag: 3cb00788-bc4c-4d7f-8b54-add87c93ef77
+		summarizeBy: none
+		sourceColumn: Global Goal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Board level indicator'
+		dataType: string
+		lineageTag: f17c6974-d2f3-42c8-9182-cb66f1cebd9d
+		summarizeBy: none
+		sourceColumn: Board level indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Key shift'
+		dataType: string
+		lineageTag: 7382f6d2-9c0d-42e7-8c37-151328b506fb
+		summarizeBy: none
+		sourceColumn: Key shift
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategy Indicator ID'
+		dataType: string
+		lineageTag: fbee770b-15ab-45f0-9b2e-ed310a17552e
+		summarizeBy: none
+		sourceColumn: Strategy Indicator ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategy Indicator Name'
+		dataType: string
+		lineageTag: d42b6d7f-a9f1-4e0f-a6f4-e5665831747a
+		summarizeBy: none
+		sourceColumn: Strategy Indicator Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator Type'
+		dataType: string
+		lineageTag: 2eaee875-335f-4089-a6d5-e0d17ba45a11
+		summarizeBy: none
+		sourceColumn: Indicator Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-theme
+		dataType: string
+		lineageTag: 54d28e61-f9bc-425e-a300-eecc36618b0c
+		summarizeBy: none
+		sourceColumn: Sub-theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Format'
+		dataType: string
+		lineageTag: f70a0582-581d-4c13-9f14-ff45764297b2
+		summarizeBy: none
+		sourceColumn: Data Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aggregation Rule'
+		dataType: string
+		lineageTag: 3ee2519f-a65d-4a03-8144-5f4550faf7ae
+		summarizeBy: none
+		sourceColumn: Aggregation Rule
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Strategy Indicator' = m
+		mode: import
+		queryGroup: 'Strategy Indicator'
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "strategy%20indicator%20IDs%20and%20global%20indicator%20IDs.xlsx"), null, false),
+				    #"Global Indicators_sheet" = Source{[Item="New Global Indicators",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Global Indicators_sheet", List.Select(Table.ColumnNames(#"Global Indicators_sheet"), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(#"Global Indicators_sheet", _))) otherwise true)),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Other Columns", [PromoteAllScalars=true]),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Promoted Headers",{"Global_Goal", "Board_Level_Indicator", "Key_Shift", "PMT_Strategy_Indicator_ID", "PMT_Strategy_Indicator_Name", "Level_of_Indicator", "Theme", "Sub_Theme", "Data_Format", "Nature", "Aggregation_Rule", "Overlap", "Sector"}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Removed Other Columns1", {{"Sub_Theme", null}}),
+				    #"Replaced Errors1" = Table.ReplaceErrorValues(#"Replaced Errors", {{"Global_Goal", null}}),
+				    #"Replaced Errors2" = Table.ReplaceErrorValues(#"Replaced Errors1", {{"Key_Shift", null}}),
+				    #"Replaced Errors3" = Table.ReplaceErrorValues(#"Replaced Errors2", {{"Data_Format", null}}),
+				    #"Replaced Errors4" = Table.ReplaceErrorValues(#"Replaced Errors3", {{"Nature", null}}),
+				    #"Replaced Errors5" = Table.ReplaceErrorValues(#"Replaced Errors4", {{"Sector", null}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Errors5",0,null,Replacer.ReplaceValue,{"Data_Format"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",0,null,Replacer.ReplaceValue,{"Nature"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value2",{{"PMT_Strategy_Indicator_ID", "Strategy Indicator ID"}, {"PMT_Strategy_Indicator_Name", "Strategy Indicator Name"}, {"Level_of_Indicator", "Indicator Type"}, {"Global_Goal", "Global Goal"}, {"Board_Level_Indicator", "Board level indicator"}, {"Key_Shift", "Key shift"}, {"Sub_Theme", "Sub-theme"}, {"Data_Format", "Data Format"}, {"Aggregation_Rule", "Aggregation Rule"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each ([Strategy Indicator ID] <> null)),
+				    #"Cleaned Text" = Table.TransformColumns(#"Filtered Rows",{{"Global Goal", Text.Clean, type text}, {"Key shift", Text.Clean, type text}, {"Strategy Indicator ID", Text.Clean, type text}, {"Strategy Indicator Name", Text.Clean, type text}, {"Indicator Type", Text.Clean, type text}, {"Theme", Text.Clean, type text}, {"Sub-theme", Text.Clean, type text}, {"Data Format", Text.Clean, type text}, {"Nature", Text.Clean, type text}, {"Sector", Text.Clean, type text}, {"Overlap", Text.Clean, type text}, {"Board level indicator", Text.Clean, type text}, {"Aggregation Rule", Text.Clean, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Cleaned Text",{{"Sector", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text1",{{"Global Goal", Text.Trim, type text}, {"Key shift", Text.Trim, type text}, {"Strategy Indicator ID", Text.Trim, type text}, {"Strategy Indicator Name", Text.Trim, type text}, {"Indicator Type", Text.Trim, type text}, {"Theme", Text.Trim, type text}, {"Sub-theme", Text.Trim, type text}, {"Data Format", Text.Trim, type text}, {"Nature", Text.Trim, type text}, {"Sector", Text.Trim, type text}, {"Overlap", Text.Trim, type text}, {"Board level indicator", Text.Trim, type text}, {"Aggregation Rule", Text.Trim, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Trimmed Text",{{"Sector", Text.Trim, type text}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Trimmed Text1", "Custom", each if [Board level indicator] = "Removed from scorecard in revisions" then 2 else 1),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Custom", Int64.Type}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Custom", Order.Ascending}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Sorted Rows",{"Custom"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"Strategy Indicator ID"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Duplicates","1:1 Conversion",null,Replacer.ReplaceValue,{"Aggregation Rule"}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Replaced Value", "Goal Key", each Text.Combine({[Global Goal], [Board level indicator]}, ""), type text),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"Goal Key"}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Replaced Value3",{{"Goal Key", Text.Upper, type text}})
+				in
+				    #"Uppercased Text"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

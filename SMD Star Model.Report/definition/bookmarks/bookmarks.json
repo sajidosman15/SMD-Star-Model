@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "1bcaf9d8c988196468ee",
+      "displayName": "Reset Bookmarks",
+      "children": [
+        "398749f9c900642a5734",
+        "65a995149873177090c5",
+        "efd2d760da37f49d585f",
+        "bffa56b01d28be0c0549",
+        "7d3ec1b16041c0b19bcb",
+        "a4e1e6dfa38b4fff9929",
+        "c6cf65988be8808a77e4",
+        "007b4df0ae1836d25115",
+        "bcab842188c83a92f93e",
+        "83a3a0461bca5acade63"
+      ]
+    },
+    {
+      "name": "eca76cf62c9a85ae7d6a",
+      "displayName": "Overview Country Filter",
+      "children": [
+        "72a53b739adeacaa1a50",
+        "987ce57c76954cbcdd4c"
+      ]
+    },
+    {
+      "name": "9c1d2eb9b0500c32032a",
+      "displayName": "Enabler Country Filter",
+      "children": [
+        "38139cb6ff86a76a9e29",
+        "165ac080c89b8b72339e",
+        "99569a35032470d5cc47",
+        "86c690e4b02b49f67e52",
+        "b859afefeeadea74971f",
+        "3e87c6d55c8c41a62625",
+        "ecadc0feddafa0d9148e",
+        "e570b542ce44aad9420b",
+        "74928d672e10171d3c47"
+      ]
+    },
+    {
+      "name": "85e4b0f8182ba887a337",
+      "displayName": "Strategic Goals Country Country Filter",
+      "children": [
+        "fc5bbb4dde2a3b36043e",
+        "6075ad60ce8ec74dc502"
+      ]
+    },
+    {
+      "name": "136ab87002a2b35e9986",
+      "displayName": "Strategic Goal C Table",
+      "children": [
+        "4fd905ffdd06e2210707",
+        "96be74371e8bed66623f",
+        "5f8af0a872003165ee62",
+        "32947103082a70dfaa16"
+      ]
+    },
+    {
+      "name": "29d0473960e0c7c8906e",
+      "displayName": "Country Overview Tab",
+      "children": [
+        "4b6f21906a5515eb0386",
+        "5e36ffa0a8e5b4ec36a7"
+      ]
+    },
+    {
+      "name": "a53743cd9008cb08a5ec",
+      "displayName": "Enabler Global Data Drill",
+      "children": [
+        "b893119054d86f29f6ec",
+        "543ac4e4aa1544eebf71"
+      ]
+    },
+    {
+      "name": "b4477cd425741ec1de90",
+      "displayName": "Global Strategy Funding Tab",
+      "children": [
+        "85e5e9cfd024c3ceaba9",
+        "20cd52b97074a479402a"
+      ]
+    },
+    {
+      "name": "86ab9d76a5d31440c890",
+      "displayName": "SG Country Filter Tab",
+      "children": [
+        "347b8de292ed0aad9826",
+        "cdb00e7dfeacf10824b5"
+      ]
+    },
+    {
+      "name": "a349209b26346fcf20a9",
+      "displayName": "Strategic Goal Scorecard Type Tab",
+      "children": [
+        "b320ce1254b00329d34c",
+        "2752ca0e4df80432f3b6",
+        "17614b87d6b86f52810d",
+        "964870f8a3e4692d6a0b",
+        "afada233ea0991c1b56d",
+        "49bb0b21923616710c32",
+        "ba1d1f8195d93d9b1235",
+        "3bfa3e6979c31d2179e6",
+        "2d6746ebefdfbfa2705f",
+        "fdce4f0b7287f086a3f4",
+        "71a4e680ce503d567e25",
+        "377ef15aa40d40ecc03b",
+        "ab527a229cdb68d82526",
+        "ba48da962d589c1de499"
+      ]
+    },
+    {
+      "name": "6d2e2f82d96d105d6957",
+      "displayName": "Scorecard Expand Collapse",
+      "children": [
+        "bad3afc727d100cc686b",
+        "a230916ea259591406ac",
+        "11b17c536e59568e91e4",
+        "bd822e50e9037c6d6086"
+      ]
+    },
+    {
+      "name": "fe508d8ca4cffd204923"
+    },
+    {
+      "name": "b1e894613539c02ab801"
+    }
+  ]
+}

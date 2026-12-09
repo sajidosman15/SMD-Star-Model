@@ -1,0 +1,106 @@
+table Enablers
+	lineageTag: 80fe983d-a614-42fc-8663-23499090cea3
+
+	column Component
+		dataType: string
+		lineageTag: eac7e3dc-f4c7-4a28-aaa6-5977141260ac
+		summarizeBy: none
+		sourceColumn: Component
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name'
+		dataType: string
+		lineageTag: 6b32a0c6-5d2f-4323-bdc0-c5afc643f130
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Component show'
+		dataType: string
+		lineageTag: 43a0d6c7-3ef9-4212-a963-ea74525f8fac
+		summarizeBy: none
+		sourceColumn: Component show
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryEnablerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 85946982-7c23-4e5d-93f1-d08f85729c06
+		summarizeBy: none
+		sourceColumn: CountryEnablerKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Enablers
+		dataType: string
+		lineageTag: 0d50dee0-c6f4-434b-850a-b161cb8d9b87
+		summarizeBy: none
+		sourceColumn: Enablers
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalTarget
+		dataType: int64
+		formatString: 0
+		lineageTag: 39bab1d1-ba81-4859-86fd-2ae9526f567f
+		summarizeBy: sum
+		sourceColumn: TotalTarget
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name PMT'
+		dataType: string
+		lineageTag: afb675cf-7e68-47a8-832f-edb1f7df38f5
+		summarizeBy: none
+		sourceColumn: Country Name PMT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Enablers = m
+		mode: import
+		queryGroup: Enabler
+		source =
+				let
+				    Source = Json.Document(Web.Contents(#"PMT API Address" & "GetAllEnablers")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded ApiPacket" = Table.ExpandRecordColumn(#"Converted to Table", "ApiPacket", {"PacketList"}, {"PacketList"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Expanded ApiPacket",{"PacketList"}),
+				    #"Expanded ApiPacket.PacketList" = Table.ExpandListColumn(#"Removed Other Columns", "PacketList"),
+				    #"Expanded PacketList" = Table.ExpandRecordColumn(#"Expanded ApiPacket.PacketList", "PacketList", {"CountryName", "Component", "Description", "EnablingObjectiveId", "Enabler", "TotalTarget"}, {"CountryName", "Component", "Description", "EnablingObjectiveId", "Enabler", "TotalTarget"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Expanded PacketList",{{"CountryName", "Country Name"}, {"Enabler", "Enablers"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns2",{{"EnablingObjectiveId", Int64.Type}, {"TotalTarget", Int64.Type}}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Changed Type1", {"EnablingObjectiveId"}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Removed Duplicates1",{{"Country Name", Text.Clean, type text}, {"Component", Text.Clean, type text}, {"Description", Text.Clean, type text}, {"Enablers", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"Country Name", Text.Trim, type text}, {"Component", Text.Trim, type text}, {"Description", Text.Trim, type text}, {"Enablers", Text.Trim, type text}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Trimmed Text1", "Component.1", each Text.Combine({[Component], [Description]}, " - "), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Merged Column",{{"EnablingObjectiveId", "CountryEnablerKey"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns1",{"Description"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Removed Columns1",{{"Component", "Component show"}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Renamed Columns3",{{"Component.1", "Component"}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns", {"Country Name"}, #"Country", {"Country Name PMT"}, "Implementing Office", JoinKind.LeftOuter),
+				    #"Expanded Implementing Office" = Table.ExpandTableColumn(#"Merged Queries", "Implementing Office", {"CountryName Enabler"}, {"CountryName Enabler"}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Expanded Implementing Office",{{"Country Name", "Country Name PMT"}, {"CountryName Enabler", "Country Name"}})
+				in
+				    #"Renamed Columns4"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

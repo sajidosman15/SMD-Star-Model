@@ -1,0 +1,33 @@
+table Year
+	lineageTag: 0f2b487f-dfab-4310-a2de-1ef0446bd7f1
+
+	column 'Strategic Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: f4d59aed-3a9e-4f88-a665-7ca2a7bf2f04
+		summarizeBy: none
+		sourceColumn: Strategic Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Year = m
+		mode: import
+		queryGroup: 'Strategy Indicator'
+		source =
+				let
+				    StartYear = 2024,
+				    EndYear = 2027,
+				    YearList = List.Numbers(StartYear, EndYear - StartYear + 1),
+				    StrategicYearTable = Table.FromList(YearList, Splitter.SplitByNothing(), {"Strategic Year"}),
+				    #"Changed Type" = Table.TransformColumnTypes(StrategicYearTable,{{"Strategic Year", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

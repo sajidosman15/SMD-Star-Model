@@ -1,0 +1,27 @@
+table 'PRIME Refresh'
+	isHidden
+	lineageTag: 6b38fded-6e68-439a-be93-4ccae4a17ad7
+
+	column LastRefresh
+		dataType: dateTime
+		isHidden
+		lineageTag: c6cab68e-d243-48aa-be13-fba65b978bb5
+		summarizeBy: none
+		sourceColumn: LastRefresh
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PRIME Refresh' = m
+		mode: import
+		queryGroup: PRIME
+		source =
+				let
+				    Source = fnPRIMEQuery("EVALUATE ROW(""LastRefresh"", [LastRefresh])"),
+				    Typed = Table.TransformColumnTypes(Source, {{"LastRefresh", type datetime}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

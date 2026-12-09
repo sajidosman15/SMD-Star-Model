@@ -1,0 +1,34 @@
+table Context
+	lineageTag: 1be11fe0-884a-4398-8404-3ebacb6347be
+
+	column 'Project Context'
+		dataType: string
+		lineageTag: 545e35bd-6c9a-4b32-8f01-73c9e6de2b34
+		summarizeBy: none
+		sourceColumn: Project Context
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Context = m
+		mode: import
+		queryGroup: 'PMT & PRIME Joining'
+		source =
+				let
+				    Source = Table.Combine({#"PRIME Joining", #"PMT Joining"}),
+				    #"Removed Duplicates" = Table.Distinct(Source, {"PMT PRIME Joining Key"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Removed Duplicates",{"Project Context"}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Other Columns"),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates1", each ([Project Context] <> "")),
+				    #"Cleaned Text" = Table.TransformColumns(#"Filtered Rows",{{"Project Context", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Project Context", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

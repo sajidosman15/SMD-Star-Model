@@ -1,0 +1,94 @@
+table Project
+	lineageTag: 99025831-b588-453d-ae2c-366f167cae8f
+
+	column ProjectInstanceID
+		dataType: string
+		isHidden
+		lineageTag: 90e05a0d-3324-4512-aef7-b88d93f1e788
+		summarizeBy: none
+		sourceColumn: ProjectInstanceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectCode
+		dataType: string
+		lineageTag: bac91859-6c7a-404f-b9da-ac1a8788725c
+		summarizeBy: none
+		sourceColumn: ProjectCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectName_ENG
+		dataType: string
+		lineageTag: 44a6230f-2d67-4232-b854-932bcd1ab863
+		summarizeBy: none
+		sourceColumn: ProjectName_ENG
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectContext
+		dataType: string
+		lineageTag: 4f100968-c4bc-44f2-904c-87f2ddd3bebe
+		summarizeBy: none
+		sourceColumn: ProjectContext
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectImplementingOfficeName
+		dataType: string
+		lineageTag: a7b9ed7c-ae69-40ff-a383-53c18c73fa2d
+		summarizeBy: none
+		sourceColumn: ProjectImplementingOfficeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectDeliveryStartDate
+		dataType: dateTime
+		lineageTag: 5671f2ff-6ae7-4cac-91de-18fd6e996823
+		summarizeBy: none
+		sourceColumn: ProjectDeliveryStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectEndDate
+		dataType: dateTime
+		lineageTag: d584f9cd-d50c-4745-aaaf-aa238eb00ecb
+		summarizeBy: none
+		sourceColumn: ProjectEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Delivery Start Date Check'
+		dataType: boolean
+		lineageTag: 25dacbcd-c159-41ae-bd08-5f30ca7fae17
+		summarizeBy: none
+		sourceColumn: Project Delivery Start Date Check
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project End Date Check'
+		dataType: boolean
+		lineageTag: 032973a4-a875-45f4-a377-6ef1e6a464e6
+		summarizeBy: none
+		sourceColumn: Project End Date Check
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Project = m
+		mode: import
+		queryGroup: PRIME
+		source =
+				let
+				    Source = #"PRIME Project Source",
+				    Today = Date.From(DateTimeZone.UtcNow()),
+				    // Same rule as the old DAX column: a blank start date counts as started
+				    #"Start Check" = Table.AddColumn(Source, "Project Delivery Start Date Check", each [ProjectDeliveryStartDate] = null or Date.From([ProjectDeliveryStartDate]) <= Today, type logical),
+				    #"End Check" = Table.AddColumn(#"Start Check", "Project End Date Check", each [ProjectEndDate] <> null and Date.Year([ProjectEndDate]) >= 2025, type logical),
+				    #"One Row per Project" = Table.Distinct(#"End Check", {"ProjectInstanceID"})
+				in
+				    #"One Row per Project"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

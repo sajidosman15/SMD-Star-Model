@@ -1,0 +1,248 @@
+table 'Fact PRIME Result'
+	lineageTag: f541f4bf-846a-465e-85aa-a473d22e1aad
+
+	column LogframeKey
+		dataType: string
+		isHidden
+		lineageTag: 346fa5e2-9b72-4a7e-aa33-96eeaee0afc1
+		summarizeBy: none
+		sourceColumn: LogframeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectCode
+		dataType: string
+		lineageTag: 51831a52-1859-4a8f-ba0d-fb7a44e32395
+		summarizeBy: none
+		sourceColumn: ProjectCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogFrame_Level_Number
+		dataType: string
+		lineageTag: d2aa0c35-6156-4523-8256-5e490c0c2238
+		summarizeBy: none
+		sourceColumn: LogFrame_Level_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator_ID
+		dataType: string
+		lineageTag: cf21e569-a1f3-40b1-ac3b-a6e0a76776ab
+		summarizeBy: none
+		sourceColumn: Indicator_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator_Nature
+		dataType: string
+		lineageTag: 52cb61a5-ded9-46eb-9208-ef99b09069c9
+		summarizeBy: none
+		sourceColumn: Indicator_Nature
+
+		annotation SummarizationSetBy = Automatic
+
+	column StrategyYear
+		dataType: int64
+		lineageTag: a41e3bfa-1347-449f-ba0e-6b3b071655c3
+		summarizeBy: none
+		sourceColumn: StrategyYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baseline
+		dataType: double
+		lineageTag: b9a529b8-35ef-4872-aa94-8ec0e36a47db
+		summarizeBy: sum
+		sourceColumn: Baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Format'
+		dataType: string
+		lineageTag: 5ac8a324-2fab-483b-8d0f-cb3cf516f36d
+		summarizeBy: none
+		sourceColumn: Data Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Group Key'
+		dataType: string
+		isHidden
+		lineageTag: b183a09f-b474-45d3-8e04-6a9a037d2268
+		summarizeBy: none
+		sourceColumn: Group Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Overlap SI'
+		dataType: boolean
+		isHidden
+		lineageTag: 42fec610-6d0c-4469-ae0a-4f716f86b3f7
+		summarizeBy: none
+		sourceColumn: Is Overlap SI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual - Number (YTD)'
+		dataType: double
+		lineageTag: c721b785-3d8e-4b96-9b70-82aa6a314598
+		summarizeBy: sum
+		sourceColumn: Actual - Number (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual - Percent (YTD) - Numerator'
+		dataType: double
+		lineageTag: 28108b52-0ab6-4ce1-ac19-89b90fab6619
+		summarizeBy: sum
+		sourceColumn: Actual - Percent (YTD) - Numerator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target - Number (YTD)'
+		dataType: double
+		lineageTag: 75ce6a46-8524-4cfd-b95b-366d0bb994c9
+		summarizeBy: sum
+		sourceColumn: Target - Number (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target - Percent (YTD) - Numerator'
+		dataType: double
+		lineageTag: e46addc3-97b2-4a41-b91c-34af9de4e2ea
+		summarizeBy: sum
+		sourceColumn: Target - Percent (YTD) - Numerator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target - latest prior year value'
+		dataType: double
+		lineageTag: 4239b040-c298-46e0-b3ee-6a6af4ed4904
+		summarizeBy: sum
+		sourceColumn: Target - latest prior year value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Target - latest value (YTD)'
+		dataType: double
+		lineageTag: 78baf3e5-f456-430c-b120-f248ab7fa0c0
+		summarizeBy: sum
+		sourceColumn: Target - latest value (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual - latest prior year value'
+		dataType: double
+		lineageTag: a2795348-4b23-4a86-8148-6a851db8ebcc
+		summarizeBy: sum
+		sourceColumn: Actual - latest prior year value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual - latest value (YTD)'
+		dataType: double
+		lineageTag: ab208887-9c71-402a-84f7-415e21d7b4bb
+		summarizeBy: sum
+		sourceColumn: Actual - latest value (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual - latest value (YTD) - Numerator'
+		dataType: double
+		lineageTag: de9529f6-dc43-4ae7-ae9b-1031c304e71c
+		summarizeBy: sum
+		sourceColumn: Actual - latest value (YTD) - Numerator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual - latest value (YTD) - Denominator'
+		dataType: double
+		lineageTag: e62fdcf0-d9cd-4b45-b0b9-ee4a35904205
+		summarizeBy: sum
+		sourceColumn: Actual - latest value (YTD) - Denominator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Target progress (YTD)'
+		dataType: double
+		lineageTag: f7abe93c-4178-4453-b73f-34520c73a2e5
+		summarizeBy: sum
+		sourceColumn: Target progress (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual progress (YTD)'
+		dataType: double
+		lineageTag: 254c9a86-54ea-4a85-aab9-6ea2f620a223
+		summarizeBy: sum
+		sourceColumn: Actual progress (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Incremental result (YTD)'
+		dataType: double
+		lineageTag: be38138b-6107-46e0-b94d-fcd2097048f6
+		summarizeBy: sum
+		sourceColumn: Incremental result (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cumulative result (YTD)'
+		dataType: double
+		lineageTag: 0acb9250-4af6-4a51-ab39-a0a7f1017ba2
+		summarizeBy: sum
+		sourceColumn: Cumulative result (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact PRIME Result' = m
+		mode: import
+		queryGroup: PRIME
+		source =
+				let
+				    Source = fnPRIMEQuery("EVALUATE FILTER(SELECTCOLUMNS(StrategyIPTTResults, ""LogframeKey"", StrategyIPTTResults[LogframeKey], ""ProjectCode"", StrategyIPTTResults[ProjectCode], ""LogFrame_Level_Number"", StrategyIPTTResults[LogFrame_Level_Number], ""Indicator_ID"", StrategyIPTTResults[Indicator_ID], ""Indicator_Nature"", StrategyIPTTResults[Indicator_Nature], ""StrategyYear"", StrategyIPTTResults[StrategyYear], ""Baseline"", StrategyIPTTResults[Baseline], ""Target___latest_prior_year_value"", StrategyIPTTResults[Target - latest prior year value], ""Target___latest_value__YTD_"", StrategyIPTTResults[Target - latest value (YTD)], ""Actual___latest_prior_year_value"", StrategyIPTTResults[Actual - latest prior year value], ""Actual___latest_value__YTD_"", StrategyIPTTResults[Actual - latest value (YTD)], ""Actual___latest_value__YTD____Numerator"", StrategyIPTTResults[Actual - latest value (YTD) - Numerator], ""Actual___latest_value__YTD____Denominator"", StrategyIPTTResults[Actual - latest value (YTD) - Denominator], ""Target_progress__YTD_"", StrategyIPTTResults[Target progress (YTD)], ""Actual_progress__YTD_"", StrategyIPTTResults[Actual progress (YTD)], ""Incremental_result__YTD_"", StrategyIPTTResults[Incremental result (YTD)], ""Cumulative_result__YTD_"", StrategyIPTTResults[Cumulative result (YTD)]), [StrategyYear] >= 2024)"),
+				    Renamed = Table.RenameColumns(Source, {{"Target___latest_prior_year_value", "Target - latest prior year value"}, {"Target___latest_value__YTD_", "Target - latest value (YTD)"}, {"Actual___latest_prior_year_value", "Actual - latest prior year value"}, {"Actual___latest_value__YTD_", "Actual - latest value (YTD)"}, {"Actual___latest_value__YTD____Numerator", "Actual - latest value (YTD) - Numerator"}, {"Actual___latest_value__YTD____Denominator", "Actual - latest value (YTD) - Denominator"}, {"Target_progress__YTD_", "Target progress (YTD)"}, {"Actual_progress__YTD_", "Actual progress (YTD)"}, {"Incremental_result__YTD_", "Incremental result (YTD)"}, {"Cumulative_result__YTD_", "Cumulative result (YTD)"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"LogframeKey", type text}, {"ProjectCode", type text}, {"LogFrame_Level_Number", type text}, {"Indicator_ID", type text}, {"Indicator_Nature", type text}, {"StrategyYear", Int64.Type}, {"Baseline", type number}, {"Target - latest prior year value", type number}, {"Target - latest value (YTD)", type number}, {"Actual - latest prior year value", type number}, {"Actual - latest value (YTD)", type number}, {"Actual - latest value (YTD) - Numerator", type number}, {"Actual - latest value (YTD) - Denominator", type number}, {"Target progress (YTD)", type number}, {"Actual progress (YTD)", type number}, {"Incremental result (YTD)", type number}, {"Cumulative result (YTD)", type number}}),
+				    // Data format, country, mapping key and overlap flag come from PRIME Indicator (one row per LogframeKey)
+				    Merged = Table.NestedJoin(Typed, {"LogframeKey"}, #"PRIME Indicator", {"LogframeKey"}, "PI", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "PI", {"Data_Format", "Country", "Mapping Key", "Is Overlap SI"}, {"Data Format", "PI Country", "PI Mapping Key", "Is Overlap SI"}),
+				    IsNumber = (f) => Text.Lower(f ?? "") = "number",
+				    IsPercent = (f) => Text.Lower(f ?? "") = "percent",
+				    IsCumulative = (n) => Text.Lower(n ?? "") = "cumulative",
+				    // DAX semantics: blank - x = -x, blank - blank = blank
+				    Diff = (latest, prior) => if latest = null and prior = null then null else (latest ?? 0) - (prior ?? 0),
+				    #"Group Key" = Table.AddColumn(Expanded, "Group Key", each Text.Upper(Text.Combine({[PI Country] ?? "", [PI Mapping Key] ?? "", [ProjectCode] ?? ""}, "|")), type text),
+				    #"Actual Number" = Table.AddColumn(#"Group Key", "Actual - Number (YTD)", each if IsNumber([Data Format]) then (if IsCumulative([Indicator_Nature]) then Diff([#"Actual - latest value (YTD)"], [#"Actual - latest prior year value"]) else [#"Actual - latest value (YTD)"]) else null, type number),
+				    #"Actual Percent Numerator" = Table.AddColumn(#"Actual Number", "Actual - Percent (YTD) - Numerator", each if IsPercent([Data Format]) then [#"Actual - latest value (YTD)"] * [#"Actual - latest value (YTD) - Denominator"] else null, type number),
+				    #"Target Number" = Table.AddColumn(#"Actual Percent Numerator", "Target - Number (YTD)", each if IsNumber([Data Format]) then (if IsCumulative([Indicator_Nature]) then Diff([#"Target - latest value (YTD)"], [#"Target - latest prior year value"]) else [#"Target - latest value (YTD)"]) else null, type number),
+				    #"Target Percent Numerator" = Table.AddColumn(#"Target Number", "Target - Percent (YTD) - Numerator", each if IsPercent([Data Format]) then [#"Target - latest value (YTD)"] * [#"Actual - latest value (YTD) - Denominator"] else null, type number),
+				    #"Overlap Flag" = Table.ReplaceValue(#"Target Percent Numerator", null, false, Replacer.ReplaceValue, {"Is Overlap SI"}),
+				    Result = Table.RemoveColumns(#"Overlap Flag", {"PI Country", "PI Mapping Key"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

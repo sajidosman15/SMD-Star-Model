@@ -1,0 +1,92 @@
+table 'Strategic Funding Data'
+	lineageTag: 8fa92079-9678-4ead-8a99-7a6ba49f276f
+
+	column 'Funding Type'
+		dataType: string
+		lineageTag: 00fea7f1-8e16-4574-b6f5-afc3664c0b3f
+		summarizeBy: none
+		sourceColumn: Funding Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Funding Value Number'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 196b7e65-f2d6-4d93-8c2f-67bfcc0fe4c9
+		summarizeBy: sum
+		sourceColumn: Funding Value Number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Joining Key'
+		dataType: string
+		lineageTag: 11e96ac1-8855-4c99-a369-344776b6edbd
+		summarizeBy: none
+		sourceColumn: Joining Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Strategic Funding Data' = m
+		mode: import
+		queryGroup: 'Strategic Funding'
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "2025-2027%20Strategy%20Funding%20Results.xlsx"), null, true),
+				    #"Table1" = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Removed Other Columns4" = Table.SelectColumns(Table1,{"Entity", "Country", "Strategic Goal", "Sub-Theme", "Theme", "2025 SG Secured", "2025 SG Pipeline", "2025 Potential", "2026 SG Secured", "2026 SG Pipeline", "2026 Potential", "2027 SG Secured", "2027 SG Pipeline", "2027 Potential", "2025 Moderate", "2026 Moderate", "2027 Moderate", "2025 Stretch", "2026 Stretch", "2027 Stretch", "Safe Back to School Secured 2025", "Live Free from Violence Secured 2025", "Safety Nets Secured 2025", "Healthy Start in Life Secured 2025", "Safe Back to School Pipeline 2025", "Live Free from Violence Pipeline 2025", "Safety Nets Pipeline 2025", "Healthy Start in Life Pipeline 2025", "Safe Back to School Secured 2026", "Live Free from Violence Secured 2026", "Safety Nets Secured 2026", "Healthy Start in Life Secured 2026", "Safe Back to School Pipeline 2026", "Live Free from Violence Pipeline 2026", "Safety Nets Pipeline 2026", "Healthy Start in Life Pipeline 2026", "Safe Back to School Secured 2027", "Live Free from Violence Secured 2027", "Safety Nets Secured 2027", "Healthy Start in Life Secured 2027", "Safe Back to School Pipeline 2027", "Live Free from Violence Pipeline 2027", "Safety Nets Pipeline 2027", "Healthy Start in Life Pipeline 2027", "Safe Back to School Moderate 2025", "Live Free from Violence Moderate 2025", "Safety Nets Moderate 2025", "Healthy Start in Life Moderate 2025", "Safe Back to School Moderate 2026", "Live Free from Violence Moderate 2026", "Safety Nets Moderate 2026", "Healthy Start in Life Moderate 2026", " Safe Back to School Moderate 2027", "Live Free from Violence Moderate 2027", "Safety Nets Moderate 2027", "Healthy Start in Life Moderate 2027", "Safe Back to School Stretch 2025", "Live Free from Violence Stretch 2025", "Safety Nets Stretch 2025", "Healthy Start in Life Stretch 2025", "Safe Back to School Stretch 2026", "Live Free from Violence Stretch 2026", "Safety Nets Stretch 2026", "Healthy Start in Life Stretch 2026", "Safe Back to School Stretch 2027", "Live Free from Violence Stretch 2027", "Safety Nets Stretch 2027", "Healthy Start in Life Stretch 2027"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Other Columns4","Cote d'Ivoire","Cote D’Ivoire",Replacer.ReplaceValue,{"Country"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","oPt","Occupied Palestinian Territory",Replacer.ReplaceText,{"Country"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","DRC","Democratic Republic of the Congo",Replacer.ReplaceText,{"Country"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Turkiye","Turkey",Replacer.ReplaceText,{"Country"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","NW Balkans","Northwest Balkans",Replacer.ReplaceText,{"Country"}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Replaced Value4",{{"Entity", Text.Clean, type text}, {"Country", Text.Clean, type text}, {"Strategic Goal", Text.Clean, type text}, {"Sub-Theme", Text.Clean, type text}, {"Theme", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Entity", Text.Trim, type text}, {"Country", Text.Trim, type text}, {"Strategic Goal", Text.Trim, type text}, {"Sub-Theme", Text.Trim, type text}, {"Theme", Text.Trim, type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Trimmed Text", {"Country"}, #"Country", {"CountryName"}, "Implementing Office", JoinKind.LeftOuter),
+				    #"Expanded Implementing Office" = Table.ExpandTableColumn(#"Merged Queries", "Implementing Office", {"Country Name PMT"}, {"Country Name PMT"}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Expanded Implementing Office", "Country Strategy Key", each Text.Combine({[Country Name PMT], [Strategic Goal]}, ""), type text),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"Country Strategy Key"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Replaced Value7",{"Strategic Goal", "Sub-Theme", "Theme", "2025 SG Secured", "2025 SG Pipeline", "2025 Potential", "2026 SG Secured", "2026 SG Pipeline", "2026 Potential", "2027 SG Secured", "2027 SG Pipeline", "2027 Potential", "2025 Moderate", "2026 Moderate", "2027 Moderate", "2025 Stretch", "2026 Stretch", "2027 Stretch", "Country Name PMT", "Country Strategy Key"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Removed Other Columns","H&N","Health & Nutrition",Replacer.ReplaceText,{"Theme"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","C. POV","Child Poverty",Replacer.ReplaceText,{"Theme"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","C. PROT","Child Protection",Replacer.ReplaceText,{"Theme"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","EDU","Education",Replacer.ReplaceText,{"Theme"}),
+				    #"Replaced Value12" = Table.ReplaceValue(#"Replaced Value11","CRG","Child Rights Governance (CRG)",Replacer.ReplaceText,{"Theme"}),
+				    #"Inserted Merged Column1" = Table.AddColumn(#"Replaced Value12", "Funding Key", each Text.Combine({[Country Name PMT], [Strategic Goal], [Theme], [#"Sub-Theme"]}, ""), type text),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Inserted Merged Column1"," ","",Replacer.ReplaceText,{"Funding Key"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Replaced Value5",{"2025 SG Secured", "2025 SG Pipeline", "2025 Potential", "2026 SG Secured", "2026 SG Pipeline", "2026 Potential", "2027 SG Secured", "2027 SG Pipeline", "2027 Potential", "2025 Moderate", "2026 Moderate", "2027 Moderate", "2025 Stretch", "2026 Stretch", "2027 Stretch", "Funding Key"}),
+				    #"Replaced Value14" = Table.ReplaceValue(#"Removed Other Columns1",0,null,Replacer.ReplaceValue,{"2025 SG Secured", "2025 Potential", "2026 SG Secured", "2026 Potential", "2027 SG Secured", "2027 Potential", "2025 Moderate", "2026 Moderate", "2027 Moderate", "2025 Stretch", "2026 Stretch", "2027 Stretch"}),
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Replaced Value14", {"Funding Key"}, "Attribute", "Value"),
+				    #"Split Column by Character Transition" = Table.SplitColumn(#"Unpivoted Other Columns", "Attribute", Splitter.SplitTextByCharacterTransition({"0".."9"}, (c) => not List.Contains({"0".."9"}, c)), {"Attribute.1", "Attribute.2"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Split Column by Character Transition"," SG Secured","Secured",Replacer.ReplaceText,{"Attribute.2"}),
+				    #"Replaced Value13" = Table.ReplaceValue(#"Replaced Value6"," SG Pipeline","Pipeline",Replacer.ReplaceText,{"Attribute.2"}),
+				    #"Cleaned Text2" = Table.TransformColumns(#"Replaced Value13",{{"Attribute.1", Text.Clean, type text}, {"Attribute.2", Text.Clean, type text}}),
+				    #"Trimmed Text2" = Table.TransformColumns(#"Cleaned Text2",{{"Attribute.1", Text.Trim, type text}, {"Attribute.2", Text.Trim, type text}}),
+				    #"Inserted Merged Column3" = Table.AddColumn(#"Trimmed Text2", "Merged", each Text.Combine({[Funding Key], [Attribute.1]}, ""), type text),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Merged Column3",{"Funding Key", "Attribute.1"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Attribute.2", "Funding Type"}, {"Value", "Funding Value"}, {"Merged", "Funding Key"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Funding Value", Currency.Type}}),
+				    #"Cleaned Text3" = Table.TransformColumns(#"Changed Type",{{"Funding Type", Text.Clean, type text}, {"Funding Key", Text.Clean, type text}}),
+				    #"Trimmed Text3" = Table.TransformColumns(#"Cleaned Text3",{{"Funding Type", Text.Trim, type text}, {"Funding Key", Text.Trim, type text}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Trimmed Text3",{{"Funding Key", Text.Upper, type text}}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Uppercased Text", {"Funding Key"}, #"Strategic Funding", {"Funding Key"}, "Strategic Funding", JoinKind.LeftOuter),
+				    #"Expanded Strategic Funding" = Table.ExpandTableColumn(#"Merged Queries1", "Strategic Funding", {"Context", "Split Value"}, {"Context", "Split Value"}),
+				    #"Added Custom" = Table.AddColumn(#"Expanded Strategic Funding", "Funding Value Number", each if [Split Value] = null then
+				    [Funding Value]
+				else
+				    [Funding Value] * [Split Value]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Funding Value Number", Currency.Type}}),
+				    #"Inserted Merged Column2" = Table.AddColumn(#"Changed Type1", "Joining Key", each Text.Combine({[Funding Key], [Context]}, ""), type text),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Inserted Merged Column2",{"Funding Value", "Funding Key", "Context", "Split Value"})
+				in
+				    #"Removed Columns1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

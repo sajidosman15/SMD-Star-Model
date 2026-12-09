@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "846d41c818cf8726ba3f",
+  "position": {
+    "x": 0,
+    "y": 57,
+    "z": 2000,
+    "height": 210,
+    "width": 280,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Scorecard Filter",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "475fb9e3dd19547cfc0c"
+}

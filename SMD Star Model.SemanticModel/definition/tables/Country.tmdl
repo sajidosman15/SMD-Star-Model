@@ -1,0 +1,99 @@
+table Country
+	lineageTag: 69a7450f-a145-4442-8e9f-01298c91eb68
+
+	column 'Region Name'
+		dataType: string
+		lineageTag: 5ecf0def-2cc8-44e6-9327-f87486b33907
+		summarizeBy: none
+		sourceColumn: Region Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: 9319c7ff-52a5-48a8-970f-94873def7f72
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CountryName Enabler'
+		dataType: string
+		lineageTag: e47f2fdc-64b6-4fa6-82ce-8de717c669ad
+		summarizeBy: none
+		sourceColumn: CountryName Enabler
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Household Size'
+		dataType: double
+		lineageTag: 459a498b-ffe3-4fb8-85c4-2da8db58ee73
+		summarizeBy: sum
+		sourceColumn: Average Household Size
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Under Age 20 Household'
+		dataType: double
+		lineageTag: eba43d2a-5837-4817-813f-d794b609f320
+		summarizeBy: sum
+		sourceColumn: Under Age 20 Household
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Country Name PMT'
+		dataType: string
+		lineageTag: 49bb5c4c-f3f8-4998-8992-5b8cf3b9a479
+		summarizeBy: none
+		sourceColumn: Country Name PMT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name Mapped Prime'
+		dataType: string
+		lineageTag: 2fa899e6-fb4d-4598-9738-55f597937a1b
+		summarizeBy: none
+		sourceColumn: Country Name Mapped Prime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "Countries.xlsx"), null, true),
+				    StrategicGoalMap_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(StrategicGoalMap_Table,{"Region Name", "Country Name PMT", "Country Name Mapped Prime", "CountryName", "Average Household Size", "Under Age 20 Household"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"Region Name", type text}, {"Country Name PMT", type text}, {"Country Name Mapped Prime", type text}, {"CountryName", type text}, {"Average Household Size", type number}, {"Under Age 20 Household", type number}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"CountryName", Order.Ascending}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Sorted Rows", {"CountryName"}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Removed Duplicates",{{"Region Name", Text.Clean, type text}, {"Country Name PMT", Text.Clean, type text}, {"Country Name Mapped Prime", Text.Clean, type text}, {"CountryName", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Region Name", Text.Trim, type text}, {"Country Name PMT", Text.Trim, type text}, {"Country Name Mapped Prime", Text.Trim, type text}, {"CountryName", Text.Trim, type text}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Trimmed Text", "CountryName", "CountryName - Copy"),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column1",{{"CountryName - Copy", "CountryName Enabler"}}),
+				    #"Replaced Value16" = Table.ReplaceValue(#"Renamed Columns1",null,1,Replacer.ReplaceValue,{"Average Household Size", "Under Age 20 Household"}),
+				    #"Rounded Off" = Table.TransformColumns(#"Replaced Value16",{{"Average Household Size", each Number.Round(_, 2), type number}}),
+				    #"Rounded Off1" = Table.TransformColumns(#"Rounded Off",{{"Under Age 20 Household", each Number.Round(_, 2), type number}})
+				in
+				    #"Rounded Off1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

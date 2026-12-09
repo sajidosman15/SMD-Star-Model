@@ -1,0 +1,127 @@
+table 'Finance Main Sheet'
+	lineageTag: 8f374b22-3f50-4e4a-8d9a-e4e230e1f505
+
+	column Member
+		dataType: string
+		lineageTag: f9d232ce-82d8-4253-b35b-e7d6b9923a03
+		summarizeBy: none
+		sourceColumn: Member
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 426799e7-c360-4a7a-9bdd-b611b63396ae
+		summarizeBy: none
+		sourceColumn: Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ToV
+		dataType: string
+		lineageTag: 6385619d-9cd6-444b-b73e-e03a435fdc4d
+		summarizeBy: none
+		sourceColumn: ToV
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: ca765ffc-6574-4356-a7bf-2ddbbe0885cd
+		summarizeBy: none
+		sourceColumn: Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ref_SourceT
+		dataType: string
+		lineageTag: dc0874ed-1fa1-4e78-8ade-a491a25d5cba
+		summarizeBy: none
+		sourceColumn: Ref_SourceT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Inclusion'
+		dataType: string
+		lineageTag: c3c592f1-b9f5-4416-afed-fbb73bb29570
+		summarizeBy: none
+		sourceColumn: Member Inclusion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: ffa4f191-e802-4aa6-8403-0028408258ad
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueUSD
+		dataType: double
+		lineageTag: 66974811-9c4b-43a6-9774-92d7073f1142
+		summarizeBy: sum
+		sourceColumn: ValueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Year (text)'
+		dataType: string
+		lineageTag: 3ca81195-6235-4f6a-9a88-30fba17f4e0f
+		summarizeBy: none
+		sourceColumn: Year (text)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Legend
+		dataType: string
+		lineageTag: f8a0ae19-14ee-4616-ad79-e008524953f6
+		summarizeBy: none
+		sourceColumn: Legend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Finance Main Sheet' = m
+		mode: import
+		queryGroup: Income
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "Income%20Data%20Source.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Member", type text}, {"Year", Int64.Type}, {"Period", type text}, {"ToV", type text}, {"Type", type text}, {"Ref_SourceT", type text}, {"ValueLocal", type number}, {"FX Rate", type number}, {"ValueUSD", type number}, {"Value USD - Fixed", type number}, {"Levels", Int64.Type}, {"Report Order", type text}, {"Hum/Other exclusions", type text}, {"Income/ Expenditure/ Balancing", type text}, {"Member Inclusion", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Period] <> null)),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Levels", "Report Order"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "Custom", each [Year]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Custom", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Custom", "Year (text)"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns", "Custom", each [#"Year (text)"]&" "&[ToV]),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Custom1",{{"Custom", "Legend"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns1","Budget"," Budget",Replacer.ReplaceText,{"Legend"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","UK","United Kingdom",Replacer.ReplaceText,{"Member"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","US","United States",Replacer.ReplaceText,{"Member"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Replaced Value2",{"ValueLocal", "FX Rate", "Value USD - Fixed", "Hum/Other exclusions", "Income/ Expenditure/ Balancing"})
+				in
+				    #"Removed Columns1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

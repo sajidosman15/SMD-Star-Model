@@ -1,0 +1,86 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	dataSourceDefaultMaxConnections: 20
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Helping Table'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'PMT & PRIME Joining'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Enabler
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Strategic Goal'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup Income
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup 'Strategic Funding'
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup 'Strategy Indicator'
+
+	annotation PBI_QueryGroupOrder = 7
+
+queryGroup PRIME
+
+	annotation PBI_QueryGroupOrder = 8
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Country Goal", "PMT Milestone", "Year", "Global Goal", "Strategy Indicator", "Global Indicator", "Country", "PMT Lakehouse Address", "AI Matched Indicators", "Manual Indicator Map", "Base Strategy Indicators", "Global Indicators", "Last refresh", "_Measures", "PRIME Joining", "PMT Joining", "Country Indicator", "PRIME Indicator", "Enablers", "Enablers Indicators", "Enablers Data", "Global Enabler Indicator Key", "Fact PMT Result", "Finance Main Sheet", "Finance Ref_SourceT Legend", "Strategic Funding", "Child Rights Situation", "Data Source", "Strategic Funding Data", "Strategic Funding Global Data", "Humanitarian Split Data", "Context", "Enabler Scorecard Indicators", "Enabler Scorecard Data", "SharePoint Address", "PMT API Address", "PRIME Server", "PRIME Database", "fnPRIMEQuery", "PRIME Logframe Source", "PRIME Indicator Source", "PRIME Project Source", "PRIME Project Location", "PRIME Project Award Source", "PRIME Award Source", "Overlap Indicators", "Project", "Project Funding Office", "Funding Office", "Fact PRIME Result", "Fact PRIME Disaggregation", "PRIME Refresh"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
+
+ref table 'Child Rights Situation'
+ref table 'Country Goal'
+ref table 'Data Source'
+ref table 'Enabler Scorecard Data'
+ref table 'Enabler Scorecard Indicators'
+ref table 'Enablers Data'
+ref table 'Enablers Indicators'
+ref table Enablers
+ref table 'Finance Main Sheet'
+ref table 'Finance Ref_SourceT Legend'
+ref table 'Global Enabler Indicator Key'
+ref table 'Global Goal'
+ref table Context
+ref table 'Global Indicator'
+ref table 'PRIME Indicator'
+ref table Country
+ref table 'Last refresh'
+ref table 'Country Indicator'
+ref table 'PMT Milestone'
+ref table Status
+ref table 'Strategic Funding Data'
+ref table 'Strategic Funding Global Data'
+ref table 'Strategic Funding'
+ref table 'Fact PMT Result'
+ref table Year
+ref table 'Strategy Indicator'
+ref table _Measures
+ref table Project
+ref table 'Project Funding Office'
+ref table 'Funding Office'
+ref table 'PRIME Refresh'
+ref table 'Fact PRIME Result'
+ref table 'Fact PRIME Disaggregation'
+

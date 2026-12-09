@@ -1,0 +1,291 @@
+expression 'AI Matched Indicators' =
+		let
+		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    olap_ai_matching = Source{[Schema="olap",Item="ai_matching"]}[Data],
+		    #"Renamed Columns" = Table.RenameColumns(olap_ai_matching,{{"PrimeIndicatorID", "PRIME Indicator ID"}, {"PrimeIndicatorName", "PRIME indicator name"}, {"MatchedGIIndicatorId", "GI Indicator ID"}, {"MatchedGIIndicatorName", "GI Indicator Name"}}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"PRIME Indicator ID", "PRIME indicator name", "GI Indicator ID", "GI Indicator Name"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"PRIME Indicator ID", type text}, {"PRIME indicator name", type text}, {"GI Indicator ID", type text}, {"GI Indicator Name", type text}}),
+		    #"Cleaned Text1" = Table.TransformColumns(#"Changed Type",{{"PRIME Indicator ID", Text.Clean, type text}, {"PRIME indicator name", Text.Clean, type text}, {"GI Indicator ID", Text.Clean, type text}, {"GI Indicator Name", Text.Clean, type text}}),
+		    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"PRIME Indicator ID", Text.Trim, type text}, {"PRIME indicator name", Text.Trim, type text}, {"GI Indicator ID", Text.Trim, type text}, {"GI Indicator Name", Text.Trim, type text}}),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Trimmed Text1",{{"PRIME Indicator ID", "Indicator_Id"}, {"GI Indicator ID", "Global Indicator ID"}}),
+		    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns1", {"Indicator_Id"}),
+		    #"Merged Queries" = Table.NestedJoin(#"Removed Duplicates", {"Global Indicator ID"}, #"Global Indicators", {"Global Indicator ID"}, "Global Indicators", JoinKind.LeftOuter),
+		    #"Expanded Global Indicators" = Table.ExpandTableColumn(#"Merged Queries", "Global Indicators", {"Strategy Indicator ID"}, {"Strategy Indicator ID"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Expanded Global Indicators", each ([Strategy Indicator ID] <> null))
+		in
+		    #"Filtered Rows"
+	lineageTag: 18358b02-ed4a-4bef-9d5f-7f2a2180e172
+	queryGroup: 'Helping Table'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'PRIME Joining' =
+		let
+		    Source = #"PRIME Indicator",
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"ProjectContext", "Strategy Indicator ID", "Country", "Mapping Key", "PMT PRIME Joining Key"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"Country", "Country Name Prime"}, {"ProjectContext", "Project Context"}}),
+		    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns", {"PMT PRIME Joining Key"})
+		in
+		    #"Removed Duplicates"
+	lineageTag: 2d0159b1-ff06-4577-8e9f-461cdb2dad75
+	queryGroup: 'PMT & PRIME Joining'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'PMT Joining' =
+		let
+		    Source = #"PMT Milestone",
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"Strategy Indicator ID", "HumanitarianText", "Country Name Mapped Prime", "Mapping Key", "PMT PRIME Joining Key"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"Country Name Mapped Prime", "Country Name Prime"}, {"HumanitarianText", "Project Context"}}),
+		    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns", {"PMT PRIME Joining Key"})
+		in
+		    #"Removed Duplicates"
+	lineageTag: 6fdf55b6-bde1-43df-87ce-a37b13d15492
+	queryGroup: 'PMT & PRIME Joining'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Manual Indicator Map' =
+		let
+		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    olap_strategy_unique_indicator = Source{[Schema="olap",Item="strategy_unique_indicator"]}[Data],
+		    #"Filtered Rows1" = Table.SelectRows(olap_strategy_unique_indicator, each [PrimeProjectID] <> null and [PrimeProjectID] <> ""),
+		    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each [PrimeIndicatorID] <> null and [PrimeIndicatorID] <> ""),
+		    #"Filtered Rows3" = Table.SelectRows(#"Filtered Rows2", each [LogframeLevel] <> null and [LogframeLevel] <> ""),
+		    #"Filtered Rows4" = Table.SelectRows(#"Filtered Rows3", each [UniqueStrategyIndicatorID] <> null and [UniqueStrategyIndicatorID] <> ""),
+		    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows4",{{"PrimeLogframeKey", "LogframeKey"}, {"UniqueStrategyIndicatorID", "PMT Mapping Key"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: b53d2460-71cd-4b7e-84a7-fc0361b4ca49
+	queryGroup: 'Helping Table'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Global Indicators' =
+		let
+		    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "strategy%20indicator%20IDs%20and%20global%20indicator%20IDs.xlsx"), null, false),
+		    #"Global Indicators_sheet" = Source{[Item="New Global Indicators",Kind="Sheet"]}[Data],
+		    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Global Indicators_sheet", List.Select(Table.ColumnNames(#"Global Indicators_sheet"), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(#"Global Indicators_sheet", _))) otherwise true)),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Other Columns", [PromoteAllScalars=true]),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Promoted Headers",{"PMT_Strategy_Indicator_ID", "Global_Indicator_ID"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns1", each ([PMT_Strategy_Indicator_ID] <> null and [Global_Indicator_ID] <> null)),
+		    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"PMT_Strategy_Indicator_ID", "Strategy Indicator ID"}, {"Global_Indicator_ID", "Global Indicator ID"}}),
+		    #"Appended Query" = Table.Combine({#"Renamed Columns", #"Base Strategy Indicators"}),
+		    #"Merged Columns" = Table.CombineColumns(#"Appended Query",{"Strategy Indicator ID", "PMT_Strategy_Indicator_ID"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"Strategy Indicator ID.1"),
+		    #"Merged Columns1" = Table.CombineColumns(#"Merged Columns",{"Global Indicator ID", "PRIME_Base_Indicator_ID"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"Global Indicator ID.1"),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Merged Columns1",{{"Strategy Indicator ID.1", "Strategy Indicator ID"}, {"Global Indicator ID.1", "Global Indicator ID"}}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Renamed Columns1", each [Global Indicator ID] <> null and [Global Indicator ID] <> ""),
+		    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each [Strategy Indicator ID] <> null and [Strategy Indicator ID] <> ""),
+		    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows2", {"Global Indicator ID"})
+		in
+		    #"Removed Duplicates"
+	lineageTag: e9bc478b-8408-46cd-b6e9-8912e4579bcb
+	queryGroup: 'Helping Table'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Humanitarian Split Data' =
+		let
+		    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "2025-2027%20Strategy%20Funding%20Results.xlsx"), null, true),
+		    Humanitarian_Split_Table = Source{[Item="Humanitarian_Split",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(Humanitarian_Split_Table,{{"Entity", type text}, {"Goal", type text}, {"Country", type text}, {"Region", type text}, {"Country and Goal", type text}, {"Strategic Goal", type text}, {"Final Global Goal", type text}, {"Sub-Theme", type text}, {"Subtheme %", type number}, {"Theme", type text}, {"Subtheme Corrected", type text}, {"Theme Corrected", type text}, {"Humanitarian", type number}, {"Development", type number}, {"Conflict", type number}, {"Climate Crisis", type number}, {"Equality and Gender Justice", type number}, {"25 Moderate", type number}, {"26 Moderate", type number}, {"27 Moderate", type number}, {"25 Stretch", type number}, {"26 Stretch", type number}, {"27 Stretch", type number}, {"Comparisons?", type text}, {"Match with CSP Workbook", type text}, {"CSP Strategic Goal", type text}, {"Global Goal Matches", type text}, {"CSP Global Goal2", type text}, {"Final Current", type text}}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Country", "Strategic Goal", "Humanitarian", "Development"}),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Removed Other Columns","DRC","Democratic Republic of the Congo",Replacer.ReplaceText,{"Country"}),
+		    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","NW Balkans","Northwest Balkans",Replacer.ReplaceText,{"Country"}),
+		    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","OPT","Occupied Palestinian Territory",Replacer.ReplaceText,{"Country"}),
+		    #"Cleaned Text" = Table.TransformColumns(#"Replaced Value3",{{"Country", Text.Clean, type text}, {"Strategic Goal", Text.Clean, type text}}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Country", Text.Trim, type text}, {"Strategic Goal", Text.Trim, type text}}),
+		    #"Merged Queries" = Table.NestedJoin(#"Trimmed Text", {"Country"}, #"Country", {"CountryName"}, "Implementing Office", JoinKind.LeftOuter),
+		    #"Expanded Implementing Office" = Table.ExpandTableColumn(#"Merged Queries", "Implementing Office", {"Country Name PMT"}, {"Country Name PMT"}),
+		    #"Inserted Merged Column" = Table.AddColumn(#"Expanded Implementing Office", "Country Strategy Key", each Text.Combine({[Country Name PMT], [Strategic Goal]}, ""), type text),
+		    #"Replaced Value" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"Country Strategy Key"}),
+		    #"Removed Duplicates" = Table.Distinct(#"Replaced Value", {"Country Strategy Key"})
+		in
+		    #"Removed Duplicates"
+	lineageTag: 82d22b91-e3b7-4e21-b51b-cfdf7ca41cc9
+	queryGroup: 'Strategic Funding'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Base Strategy Indicators' =
+		let
+		    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "strategy%20indicator%20IDs%20and%20global%20indicator%20IDs.xlsx"), null, false),
+		    #"Global Indicators_sheet" = Source{[Item="New Global Indicators",Kind="Sheet"]}[Data],
+		    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Global Indicators_sheet", List.Select(Table.ColumnNames(#"Global Indicators_sheet"), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(#"Global Indicators_sheet", _))) otherwise true)),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Other Columns", [PromoteAllScalars=true]),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Promoted Headers",{"PMT_Strategy_Indicator_ID", "PRIME_Base_Indicator_ID"}),
+		    #"Cleaned Text" = Table.TransformColumns(#"Removed Other Columns1",{{"PMT_Strategy_Indicator_ID", Text.Clean, type text}, {"PRIME_Base_Indicator_ID", Text.Clean, type text}}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"PMT_Strategy_Indicator_ID", Text.Trim, type text}, {"PRIME_Base_Indicator_ID", Text.Trim, type text}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Trimmed Text", each [PRIME_Base_Indicator_ID] <> null and [PRIME_Base_Indicator_ID] <> ""),
+		    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"PRIME_Base_Indicator_ID"})
+		in
+		    #"Removed Duplicates"
+	lineageTag: 8c7a2f69-925a-402b-85d5-08439799a804
+	queryGroup: 'Helping Table'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'PMT Lakehouse Address' = "de666n2rczjejn3b3qsbjpyecy-yk276uv7fldevpdztjg62donua.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fe6778f6-38ec-4025-bddc-09464653fa65
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'SharePoint Address' = "https://savethechildren1.sharepoint.com/sites/AIDataandDigital2-DataInsights/Shared%20Documents/Data%20Insights/Results%20Management/Strategy%20Dashboard/Manual%20files/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 70113e9b-4d4d-414a-a86d-a48176c94c7b
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'PMT API Address' = "https://spmt.azurewebsites.net/api/Fetch/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0ba676ff-41b6-4657-afb4-d90c25ba63ec
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'PRIME Server' = "powerbi://api.powerbi.com/v1.0/myorg/SCI%20PRIME%20Platinum%20%5BProduction%5D" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c474564b-24e6-4a6f-bce8-03fefa6bc9f6
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+expression 'PRIME Database' = "sm_self_service_prime" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: baae6f91-f636-44d4-911d-40db54f0c4ab
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+expression fnPRIMEQuery =
+		// Runs a DAX query against the PRIME semantic model (XMLA, import) and strips the Table[Column] prefixes.
+		(dax as text) as table =>
+		let
+		    Source = AnalysisServices.Database(#"PRIME Server", #"PRIME Database", [Query = dax]),
+		    Buffered = Table.Buffer(Source),
+		    Renamed = Table.TransformColumnNames(Buffered, each if Text.Contains(_, "[") then Text.BetweenDelimiters(_, "[", "]") else _)
+		in
+		    Renamed
+	lineageTag: 9fc2ad50-1dd4-460a-a8e4-d12c0482a156
+	queryGroup: PRIME
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'PRIME Logframe Source' =
+		let
+		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(Logframe, ""LogframeKey"", Logframe[LogframeKey], ""Indicator_Id"", Logframe[Indicator_ID], ""ProjectInstanceID"", Logframe[ProjectInstanceID], ""ProjectCode"", Logframe[ProjectCode], ""LogFrame_Level_Number"", Logframe[LogFrame_Level_Number])"),
+		    Typed = Table.TransformColumnTypes(Source, {{"LogframeKey", type text}, {"Indicator_Id", type text}, {"ProjectInstanceID", type text}, {"ProjectCode", type text}, {"LogFrame_Level_Number", type text}})
+		in
+		    Typed
+	lineageTag: 16a2e1f2-bd89-4a4e-a6ca-a1fb25e7bbc8
+	queryGroup: PRIME
+
+	annotation PBI_ResultType = Table
+
+expression 'PRIME Indicator Source' =
+		let
+		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(Indicator, ""Indicator_Id"", Indicator[Indicator_Id], ""BaseIndicatorId"", Indicator[BaseIndicatorId], ""Indicator_Category"", Indicator[Indicator_Category], ""IndicatorTheme"", Indicator[IndicatorTheme], ""IndicatorSubTheme"", Indicator[IndicatorSubTheme], ""Nature"", Indicator[Nature],""Type"", Indicator[Type], ""Data_Format"", Indicator[Data_Format], ""Indicator_State"", Indicator[Indicator_State],  ""Is_this_a_Total_Reach_Indicator"", IF(Indicator[Is_this_a_Total_Reach_Indicator?], 1, 0))"),
+		    Renamed = Source,
+		    Typed = Table.TransformColumnTypes(Renamed, {{"Indicator_Id", type text}, {"BaseIndicatorId", type text}, {"Indicator_Category", type text}, {"IndicatorTheme", type text}, {"IndicatorSubTheme", type text}, {"Nature", type text}, {"Type", type text}, {"Data_Format", type text}, {"Indicator_State", type text}, {"Is_this_a_Total_Reach_Indicator", type logical}})
+		in
+		    Typed
+	lineageTag: a2b26e13-a562-46b8-8ee7-f1773c4f4753
+	queryGroup: PRIME
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'PRIME Project Source' =
+		let
+		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(Project, ""ProjectInstanceID"", Project[ProjectInstanceID], ""ProjectCode"", Project[ProjectCode], ""ProjectName_ENG"", Project[ProjectName_ENG], ""ProjectContext"", Project[ProjectContext], ""ProjectImplementingOfficeName"", Project[ProjectImplementingOfficeName], ""ProjectDeliveryStartDate"", Project[ProjectDeliveryStartDate], ""ProjectEndDate"", Project[ProjectEndDate])"),
+		    Typed = Table.TransformColumnTypes(Source, {{"ProjectInstanceID", type text}, {"ProjectCode", type text}, {"ProjectName_ENG", type text}, {"ProjectContext", type text}, {"ProjectImplementingOfficeName", type text}, {"ProjectDeliveryStartDate", type datetime}, {"ProjectEndDate", type datetime}})
+		in
+		    Typed
+	lineageTag: 222c4124-65be-4ccd-bed5-0ffe9fa5b53a
+	queryGroup: PRIME
+
+	annotation PBI_ResultType = Table
+
+expression 'PRIME Project Location' =
+		// One implementing country per project. Used as "Location" for the PRIME country; projects with several countries fall back to the implementing office.
+		let
+		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(ProjectImplementingLocations, ""ProjectInstanceID"", ProjectImplementingLocations[ProjectInstanceID], ""CountryName"", ProjectImplementingLocations[CountryName])"),
+		    Typed = Table.TransformColumnTypes(Source, {{"ProjectInstanceID", type text}, {"CountryName", type text}}),
+		    NonBlank = Table.SelectRows(Typed, each [CountryName] <> null and [CountryName] <> ""),
+		    Distinct = Table.Distinct(NonBlank),
+		    Grouped = Table.Group(Distinct, {"ProjectInstanceID"}, {{"Countries", each [CountryName], type list}}),
+		    Location = Table.AddColumn(Grouped, "Location", each if List.Count([Countries]) = 1 then [Countries]{0} else null, type text),
+		    Result = Table.SelectColumns(Location, {"ProjectInstanceID", "Location"})
+		in
+		    Result
+	lineageTag: 24512131-c538-4173-8e0b-568088467d46
+	queryGroup: PRIME
+
+	annotation PBI_ResultType = Table
+
+expression 'PRIME Project Award Source' =
+		let
+		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(ProjectAMS, ""ProjectInstanceID"", ProjectAMS[ProjectInstanceID], ""AwardID"", ProjectAMS[AwardID])"),
+		    Typed = Table.TransformColumnTypes(Source, {{"ProjectInstanceID", type text}, {"AwardID", type text}})
+		in
+		    Typed
+	lineageTag: 600188d0-c2c2-4f58-8351-065a340b4795
+	queryGroup: PRIME
+
+	annotation PBI_ResultType = Table
+
+expression 'PRIME Award Source' =
+		let
+		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(AwardAMSDetail, ""AwardID"", AwardAMSDetail[AwardID], ""FundingOffice"", AwardAMSDetail[FundingOffice])"),
+		    Typed = Table.TransformColumnTypes(Source, {{"AwardID", type text}, {"FundingOffice", type text}})
+		in
+		    Typed
+	lineageTag: cb7a42a8-46ca-4e00-81c1-e219b91deffa
+	queryGroup: PRIME
+
+	annotation PBI_ResultType = Table
+
+expression 'Overlap Indicators' =
+		// Strategy indicators flagged Overlap = "Y" in the SI workbook (was a loaded table, now staging only).
+		let
+		    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "strategy%20indicator%20IDs%20and%20global%20indicator%20IDs.xlsx"), null, false),
+		    #"Global Indicators_sheet" = Source{[Item="New Global Indicators",Kind="Sheet"]}[Data],
+		    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Global Indicators_sheet", List.Select(Table.ColumnNames(#"Global Indicators_sheet"), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(#"Global Indicators_sheet", _))) otherwise true)),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Other Columns", [PromoteAllScalars=true]),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Promoted Headers",{"PMT_Strategy_Indicator_ID", "Overlap"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns1",{{"PMT_Strategy_Indicator_ID", "Strategy Indicator ID"}}),
+		    #"Cleaned Text" = Table.TransformColumns(#"Renamed Columns",{{"Strategy Indicator ID", Text.Clean, type text}, {"Overlap", Text.Clean, type text}}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Strategy Indicator ID", Text.Trim, type text}, {"Overlap", Text.Trim, type text}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Trimmed Text", each ([Overlap] = "Y")),
+		    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"Strategy Indicator ID"})
+		in
+		    #"Removed Duplicates"
+	lineageTag: 2b8c5447-5475-44b3-9536-958bc743a08f
+	queryGroup: 'Strategy Indicator'
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ed88fb7612f04baf5796",
+  "position": {
+    "x": 295,
+    "y": 163,
+    "z": 4000,
+    "height": 775,
+    "width": 1490,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "EnablerScorecardView",
+    "groupMode": "ScaleMode"
+  }
+}

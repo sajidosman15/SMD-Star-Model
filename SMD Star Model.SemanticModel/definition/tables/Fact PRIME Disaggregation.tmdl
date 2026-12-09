@@ -1,0 +1,220 @@
+table 'Fact PRIME Disaggregation'
+	lineageTag: 19c47eec-4e0d-4c06-a081-66b9f1e22a51
+
+	column LogframeKey
+		dataType: string
+		isHidden
+		lineageTag: d1772651-58e0-40a7-8de3-64c637522885
+		summarizeBy: none
+		sourceColumn: LogframeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogframeCompositeKey
+		dataType: string
+		isHidden
+		lineageTag: fd0a72bb-60fc-4e20-b57b-7fd7bf3f35f0
+		summarizeBy: none
+		sourceColumn: LogframeCompositeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectCode
+		dataType: string
+		lineageTag: e9bd73bb-baee-4fc6-b7a7-269730830f71
+		summarizeBy: none
+		sourceColumn: ProjectCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogFrame_Level_Number
+		dataType: string
+		lineageTag: f6efb0aa-cd08-4674-9857-dedf860e3535
+		summarizeBy: none
+		sourceColumn: LogFrame_Level_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator_ID
+		dataType: string
+		lineageTag: f4379e9f-700d-424e-88f9-c7ef42d65e6f
+		summarizeBy: none
+		sourceColumn: Indicator_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StrategyYear
+		dataType: int64
+		lineageTag: c72bd096-e82b-4867-b603-86cd0accff36
+		summarizeBy: none
+		sourceColumn: StrategyYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age / Gender Classifications'
+		dataType: string
+		lineageTag: caeeb34f-2109-4fe4-92bd-1bab8dbe8632
+		summarizeBy: none
+		sourceColumn: Age / Gender Classifications
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baseline
+		dataType: double
+		lineageTag: 878ef022-c2e2-430f-95e9-54424d08996e
+		summarizeBy: sum
+		sourceColumn: Baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target - latest prior year value'
+		dataType: double
+		lineageTag: 2ecdccf6-ff08-4f96-b05a-f9c31fb56842
+		summarizeBy: sum
+		sourceColumn: Target - latest prior year value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target - latest value (YTD)'
+		dataType: double
+		lineageTag: 304e7aef-9175-4d3e-8394-3daf2dc85493
+		summarizeBy: sum
+		sourceColumn: Target - latest value (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target - latest value (YTD) - Numerator'
+		dataType: double
+		lineageTag: 4ff7f656-18b7-416e-ab47-cf456636de09
+		summarizeBy: sum
+		sourceColumn: Target - latest value (YTD) - Numerator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target - latest value (YTD) - Denominator'
+		dataType: double
+		lineageTag: d3f43965-2bc7-4c5e-ac49-5ce1b33752d7
+		summarizeBy: sum
+		sourceColumn: Target - latest value (YTD) - Denominator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual - latest prior year value'
+		dataType: double
+		lineageTag: 480e75f4-9d74-47c8-9e4d-6cd86be06cff
+		summarizeBy: sum
+		sourceColumn: Actual - latest prior year value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual - latest value (YTD)'
+		dataType: double
+		lineageTag: 68535bb5-dfa5-41d2-9a4a-4c10770bd182
+		summarizeBy: sum
+		sourceColumn: Actual - latest value (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual - latest value (YTD) - Numerator'
+		dataType: double
+		lineageTag: 1cdc702f-106b-46f0-b18d-8ff26c693b59
+		summarizeBy: sum
+		sourceColumn: Actual - latest value (YTD) - Numerator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual - latest value (YTD) - Denominator'
+		dataType: double
+		lineageTag: d14329d7-26eb-4c1e-9870-783b543f5ff1
+		summarizeBy: sum
+		sourceColumn: Actual - latest value (YTD) - Denominator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Format'
+		dataType: string
+		lineageTag: e33f0137-cca4-474a-94c4-26f1d5d1c52a
+		summarizeBy: none
+		sourceColumn: Data Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Group Key'
+		dataType: string
+		isHidden
+		lineageTag: 9b8d2b8c-89bd-4c27-8dd5-9c722cfa42f6
+		summarizeBy: none
+		sourceColumn: Group Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Overlap SI'
+		dataType: boolean
+		isHidden
+		lineageTag: 2b687581-3b0c-4aac-936c-a1dea5b1e601
+		summarizeBy: none
+		sourceColumn: Is Overlap SI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual - Number (YTD)'
+		dataType: double
+		lineageTag: 79ea629e-0686-416c-8862-d81d3e3e7c0d
+		summarizeBy: sum
+		sourceColumn: Actual - Number (YTD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual - Percent (YTD) - Numerator'
+		dataType: double
+		lineageTag: 950d95c1-86ca-4257-b382-cfd60cc711ef
+		summarizeBy: sum
+		sourceColumn: Actual - Percent (YTD) - Numerator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator Nature'
+		dataType: string
+		lineageTag: d91bcbb0-9421-42dd-905d-3cf869d48ddd
+		summarizeBy: none
+		sourceColumn: Indicator Nature
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sex Age Group'
+		dataType: string
+		lineageTag: f4ff0598-817a-480c-81b6-2e06f6c1316f
+		summarizeBy: none
+		sourceColumn: Sex Age Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact PRIME Disaggregation' = m
+		mode: import
+		queryGroup: PRIME
+		source =
+				let
+				    Source = fnPRIMEQuery("EVALUATE FILTER(SELECTCOLUMNS(StrategyIPTTResultsDisaggregations, ""LogframeKey"", StrategyIPTTResultsDisaggregations[LogframeKey], ""LogframeCompositeKey"", StrategyIPTTResultsDisaggregations[LogframeCompositeKey], ""ProjectCode"", StrategyIPTTResultsDisaggregations[ProjectCode], ""LogFrame_Level_Number"", StrategyIPTTResultsDisaggregations[LogFrame_Level_Number], ""Indicator_ID"", StrategyIPTTResultsDisaggregations[Indicator_ID], ""StrategyYear"", StrategyIPTTResultsDisaggregations[StrategyYear], ""Age / Gender Classifications"", StrategyIPTTResultsDisaggregations[Age / Gender Classifications], ""Baseline"", StrategyIPTTResultsDisaggregations[Baseline], ""Target - latest prior year value"", StrategyIPTTResultsDisaggregations[Target - latest prior year value], ""Target - latest value (YTD)"", StrategyIPTTResultsDisaggregations[Target - latest value (YTD)], ""Target - latest value (YTD) - Numerator"", StrategyIPTTResultsDisaggregations[Target - latest value (YTD) - Numerator], ""Target - latest value (YTD) - Denominator"", StrategyIPTTResultsDisaggregations[Target - latest value (YTD) - Denominator], ""Actual - latest prior year value"", StrategyIPTTResultsDisaggregations[Actual - latest prior year value], ""Actual - latest value (YTD)"", StrategyIPTTResultsDisaggregations[Actual - latest value (YTD)], ""Actual - latest value (YTD) - Numerator"", StrategyIPTTResultsDisaggregations[Actual - latest value (YTD) - Numerator], ""Actual - latest value (YTD) - Denominator"", StrategyIPTTResultsDisaggregations[Actual - latest value (YTD) - Denominator]), [StrategyYear] >= 2024)"),
+				    Typed = Table.TransformColumnTypes(Source, {{"LogframeKey", type text}, {"LogframeCompositeKey", type text}, {"ProjectCode", type text}, {"LogFrame_Level_Number", type text}, {"Indicator_ID", type text}, {"StrategyYear", Int64.Type}, {"Age / Gender Classifications", type text}, {"Baseline", type number}, {"Target - latest prior year value", type number}, {"Target - latest value (YTD)", type number}, {"Target - latest value (YTD) - Numerator", type number}, {"Target - latest value (YTD) - Denominator", type number}, {"Actual - latest prior year value", type number}, {"Actual - latest value (YTD)", type number}, {"Actual - latest value (YTD) - Numerator", type number}, {"Actual - latest value (YTD) - Denominator", type number}}),
+				    // Data format, country, mapping key and overlap flag come from PRIME Indicator (one row per LogframeKey)
+				    Merged = Table.NestedJoin(Typed, {"LogframeKey"}, #"PRIME Indicator", {"LogframeKey"}, "PI", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "PI", {"Data_Format", "Country", "Mapping Key", "Is Overlap SI", "Nature"}, {"Data Format", "PI Country", "PI Mapping Key", "Is Overlap SI", "Indicator Nature"}),
+				    IsNumber = (f) => Text.Lower(f ?? "") = "number",
+				    IsPercent = (f) => Text.Lower(f ?? "") = "percent",
+				    IsCumulative = (n) => Text.Lower(n ?? "") = "cumulative",
+				    // DAX semantics: blank - x = -x, blank - blank = blank
+				    Diff = (latest, prior) => if latest = null and prior = null then null else (latest ?? 0) - (prior ?? 0),
+				    #"Group Key" = Table.AddColumn(Expanded, "Group Key", each Text.Upper(Text.Combine({[PI Country] ?? "", [PI Mapping Key] ?? "", [ProjectCode] ?? ""}, "|")), type text),
+				    #"Actual Number" = Table.AddColumn(#"Group Key", "Actual - Number (YTD)", each if IsNumber([Data Format]) then (if IsCumulative([Indicator Nature]) then Diff([#"Actual - latest value (YTD)"], [#"Actual - latest prior year value"]) else [#"Actual - latest value (YTD)"]) else null, type number),
+				    #"Actual Percent Numerator" = Table.AddColumn(#"Actual Number", "Actual - Percent (YTD) - Numerator", each if IsPercent([Data Format]) then [#"Actual - latest value (YTD)"] * [#"Actual - latest value (YTD) - Denominator"] else null, type number),
+				    SexAge = [#"Males < 18" = "Boy<18", #"Females < 18" = "Girl<18", #"Males >= 18" = "Men>18", #"Females >= 18" = "Women>18", #"Other gender < 18" = "Other Gender<18", #"Other gender >= 18" = "Other Gender>18"],
+				    #"Sex Age Group" = Table.AddColumn(#"Actual Percent Numerator", "Sex Age Group", each Record.FieldOrDefault(SexAge, [#"Age / Gender Classifications"] ?? "", "Unknown"), type text),
+				    #"Overlap Flag" = Table.ReplaceValue(#"Sex Age Group", null, false, Replacer.ReplaceValue, {"Is Overlap SI"}),
+				    Result = Table.RemoveColumns(#"Overlap Flag", {"PI Country", "PI Mapping Key"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,158 @@
+table 'Enablers Data'
+	lineageTag: cfd55424-5e68-4fcb-b9b2-0bea6c461204
+
+	column CountryEnablerIndicatorKey
+		dataType: string
+		lineageTag: 19fa3e79-1a2a-407e-b8f9-4f13439dfead
+		summarizeBy: none
+		sourceColumn: CountryEnablerIndicatorKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: f3731008-e626-4cdc-8f75-d1fddb834b32
+		summarizeBy: none
+		sourceColumn: Strategic Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual_Q1_Q2
+		dataType: double
+		lineageTag: 41d6bd00-8946-414a-a2ce-10ffc1af5ce6
+		summarizeBy: sum
+		sourceColumn: Actual_Q1_Q2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_Q1_Q4
+		dataType: double
+		lineageTag: 9c285bba-b5f8-448b-a385-66e997b31ea5
+		summarizeBy: sum
+		sourceColumn: Actual_Q1_Q4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data Format'
+		dataType: string
+		lineageTag: b3c8fe90-f77a-4d21-be7a-608b1122175d
+		summarizeBy: none
+		sourceColumn: Data Format
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target
+		dataType: double
+		lineageTag: 230160ef-789d-4f95-9977-608189953ba8
+		summarizeBy: sum
+		sourceColumn: Target
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual
+		dataType: double
+		lineageTag: 99bec9f0-378f-4911-99c5-997a224a43e2
+		summarizeBy: sum
+		sourceColumn: Actual
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsGlobal
+		dataType: string
+		lineageTag: d68fbd80-80c0-4ea4-8954-4566126a396f
+		summarizeBy: none
+		sourceColumn: IsGlobal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target exp'
+		dataType: double
+		lineageTag: c56e8574-fd69-40b5-bb84-5e507d1cd987
+		summarizeBy: sum
+		sourceColumn: Target exp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual exp'
+		dataType: double
+		lineageTag: eeda7388-2c6d-469d-a00a-1e3672df84a7
+		summarizeBy: sum
+		sourceColumn: Actual exp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Enablers Data' = m
+		mode: import
+		queryGroup: Enabler
+		source =
+				let
+				    Source = Json.Document(Web.Contents(#"PMT API Address" & "GetAllEnablers")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded ApiPacket" = Table.ExpandRecordColumn(#"Converted to Table", "ApiPacket", {"PacketList"}, {"PacketList"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Expanded ApiPacket",{"PacketList"}),
+				    #"Expanded ApiPacket.PacketList" = Table.ExpandListColumn(#"Removed Other Columns", "PacketList"),
+				    #"Expanded PacketList" = Table.ExpandRecordColumn(#"Expanded ApiPacket.PacketList", "PacketList", {"EnablingObjectiveId", "Indicator", "IsGlobal", "YearlyTarget", "Year", "Actual_Q1_Q2", "Actual_Q1_Q4"}, {"EnablingObjectiveId", "Indicator", "IsGlobal", "YearlyTarget", "Year", "Actual_Q1_Q2", "Actual_Q1_Q4"}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Expanded PacketList",{{"Indicator", Text.Clean, type text}, {"IsGlobal", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"Indicator", Text.Trim, type text}, {"IsGlobal", Text.Trim, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Trimmed Text1",{{"EnablingObjectiveId", Int64.Type}, {"YearlyTarget", type number}, {"Year", Int64.Type}, {"Actual_Q1_Q2", type number}, {"Actual_Q1_Q4", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"EnablingObjectiveId", "CountryEnablerKey"}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Renamed Columns", each ([Indicator] <> null)),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Filtered Rows1", "CountryEnablerIndicatorKey", each Text.Combine({Text.From([CountryEnablerKey], "en-US"), [IsGlobal], [Indicator]}, ""), type text),
+				    #"Replaced Value" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"CountryEnablerIndicatorKey"}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Replaced Value", "Indicator", "Indicator - Copy"),
+				    #"Extracted First Characters" = Table.TransformColumns(#"Duplicated Column", {{"Indicator", each Text.Start(_, 1), type text}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Extracted First Characters", "Data Format", each if [#"Indicator"] = "%" then "Percent" else "Number"),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Added Conditional Column", "Yearly Actual", each if [Actual_Q1_Q4] <> null then [Actual_Q1_Q4] else [Actual_Q1_Q2]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"Data Format", type text}, {"Yearly Actual", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type2", "Target", each if [Data Format] = "Percent" then [YearlyTarget] * 100 else [YearlyTarget]),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom", "Actual", each if [Data Format] = "Percent" then [Yearly Actual] * 100 else [Yearly Actual]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom2",{{"Target", type number}, {"Data Format", type text}, {"Actual", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"CountryEnablerKey", "Indicator", "YearlyTarget", "Yearly Actual"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"Year", "Strategic Year"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns1", each ([Strategic Year] <> null)),
+				    #"Added Custom1" = Table.AddColumn(#"Filtered Rows", "Target exp", each if [#"Indicator - Copy"] = "% of projects that are off track against output targets"
+				then [Actual]
+				else [Target]),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom1", "Actual exp", each if [#"Indicator - Copy"] = "% of projects that are off track against output targets"
+				then [Target]
+				else [Actual]),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom3",{{"Target exp", type number}, {"Actual exp", type number}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type3",{"Indicator - Copy"})
+				in
+				    #"Removed Columns1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

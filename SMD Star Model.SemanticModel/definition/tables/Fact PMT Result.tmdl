@@ -1,0 +1,508 @@
+table 'Fact PMT Result'
+	lineageTag: cc3c327a-0789-4d09-9f63-d3024606b810
+
+	column 'Data Format'
+		dataType: string
+		lineageTag: 1413558c-d9f9-4df3-baed-429bab80f21c
+		summarizeBy: none
+		sourceColumn: Data Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3231427b-8b65-45a2-8dc5-d920a2539100
+		summarizeBy: none
+		sourceColumn: Strategic Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column N_Equality_Focus_2_Actual_Q1_Q2
+		dataType: double
+		isHidden
+		lineageTag: f6977028-e9e1-4184-a154-619894145d0a
+		summarizeBy: sum
+		sourceColumn: N_Equality_Focus_2_Actual_Q1_Q2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column N_Equality_Focus_2_Actual_Q1_Q4
+		dataType: double
+		isHidden
+		lineageTag: 29f6b14a-b7eb-4708-a9e8-dcf62fc92e5b
+		summarizeBy: sum
+		sourceColumn: N_Equality_Focus_2_Actual_Q1_Q4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column D_Equality_Focus_2_Actual_Q1_Q2
+		dataType: double
+		isHidden
+		lineageTag: 7a1a473b-dbb8-42ab-aa43-fd50ad81d4bf
+		summarizeBy: sum
+		sourceColumn: D_Equality_Focus_2_Actual_Q1_Q2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column D_Equality_Focus_2_Actual_Q1_Q4
+		dataType: double
+		isHidden
+		lineageTag: 18fdce62-af11-4023-9933-70f37d8f189b
+		summarizeBy: sum
+		sourceColumn: D_Equality_Focus_2_Actual_Q1_Q4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column N_Equality_Focus_3_Actual_Q1_Q2
+		dataType: double
+		isHidden
+		lineageTag: e7229789-0e1f-4bf9-a1d0-3f2c4ea26273
+		summarizeBy: sum
+		sourceColumn: N_Equality_Focus_3_Actual_Q1_Q2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column N_Equality_Focus_3_Actual_Q1_Q4
+		dataType: double
+		isHidden
+		lineageTag: 5ce95438-a4a0-459c-9af7-96c722e72c38
+		summarizeBy: sum
+		sourceColumn: N_Equality_Focus_3_Actual_Q1_Q4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column D_Equality_Focus_3_Actual_Q1_Q2
+		dataType: double
+		isHidden
+		lineageTag: 3cc5af5f-44e8-47cf-a18d-0b415c90052c
+		summarizeBy: sum
+		sourceColumn: D_Equality_Focus_3_Actual_Q1_Q2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column D_Equality_Focus_3_Actual_Q1_Q4
+		dataType: double
+		isHidden
+		lineageTag: 2c592a2e-173a-45d9-aeab-026a8e375ce5
+		summarizeBy: sum
+		sourceColumn: D_Equality_Focus_3_Actual_Q1_Q4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column N_ChildParticipation_Q1_Q2
+		dataType: double
+		isHidden
+		lineageTag: ca50bb7a-8f68-44e7-9629-535ba1fe1658
+		summarizeBy: sum
+		sourceColumn: N_ChildParticipation_Q1_Q2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column N_ChildParticipation_Q1_Q4
+		dataType: double
+		isHidden
+		lineageTag: 04fc7662-cbfa-4259-8532-ae3683461972
+		summarizeBy: sum
+		sourceColumn: N_ChildParticipation_Q1_Q4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column D_ChildParticipation_Q1_Q2
+		dataType: double
+		isHidden
+		lineageTag: 181d49cf-51eb-45af-a0ef-bf635ed20ff3
+		summarizeBy: sum
+		sourceColumn: D_ChildParticipation_Q1_Q2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column D_ChildParticipation_Q1_Q4
+		dataType: double
+		isHidden
+		lineageTag: fc730f19-f057-4fc1-bac9-1b3801a9dee4
+		summarizeBy: sum
+		sourceColumn: D_ChildParticipation_Q1_Q4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Target
+		dataType: double
+		lineageTag: 6d762e71-2c2e-4dfd-84ba-78f0b04ad1dd
+		summarizeBy: sum
+		sourceColumn: Target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Numerator Total'
+		dataType: double
+		isHidden
+		lineageTag: b1b9643d-9ded-4037-aed1-9be7859c2f66
+		summarizeBy: sum
+		sourceColumn: Numerator Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Denominator Total'
+		dataType: double
+		isHidden
+		lineageTag: d9b1acb2-e164-4c7b-a2ef-254fcd7de2ab
+		summarizeBy: sum
+		sourceColumn: Denominator Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual YTD'
+		dataType: double
+		lineageTag: c5416ecb-2570-460b-9d5b-92d2813396fe
+		summarizeBy: sum
+		sourceColumn: Actual YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Numerator Boy<18 Total'
+		dataType: double
+		lineageTag: 4dbb3581-2150-4e3f-a0c6-5405829b4319
+		summarizeBy: sum
+		sourceColumn: Numerator Boy<18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Denominator Boy<18 Total'
+		dataType: double
+		lineageTag: 12d861b3-86f8-4647-b6a3-5b192959d19b
+		summarizeBy: sum
+		sourceColumn: Denominator Boy<18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Numerator Girl<18 Total'
+		dataType: double
+		lineageTag: f67aa144-4e49-4fce-8449-731d170b73df
+		summarizeBy: sum
+		sourceColumn: Numerator Girl<18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Denominator Girl<18 Total'
+		dataType: double
+		lineageTag: 84bb8312-7789-421c-9955-1514f8ae9f82
+		summarizeBy: sum
+		sourceColumn: Denominator Girl<18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Numerator Men>18 Total'
+		dataType: double
+		lineageTag: 77d8e13d-d4eb-42b9-acf1-c7c072407a05
+		summarizeBy: sum
+		sourceColumn: Numerator Men>18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Denominator Men>18 Total'
+		dataType: double
+		lineageTag: dd8a9e13-d417-421b-b3ee-2fc978a97735
+		summarizeBy: sum
+		sourceColumn: Denominator Men>18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Numerator Women>18 Total'
+		dataType: double
+		lineageTag: f56c8e27-1d1a-4b4c-8c5f-f1d20b33a359
+		summarizeBy: sum
+		sourceColumn: Numerator Women>18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Denominator Women>18 Total'
+		dataType: double
+		lineageTag: 59befe46-2b92-4032-a281-65c9c303fc2a
+		summarizeBy: sum
+		sourceColumn: Denominator Women>18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Numerator Other Gender<18 Total'
+		dataType: double
+		lineageTag: aed8ffd7-720a-4c52-b403-07e91840b0f6
+		summarizeBy: sum
+		sourceColumn: Numerator Other Gender<18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Denominator Other Gender<18 Total'
+		dataType: double
+		lineageTag: 6abace9b-2788-46b1-9576-dcf0b266ef5c
+		summarizeBy: sum
+		sourceColumn: Denominator Other Gender<18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Numerator Other Gender>18 Total'
+		dataType: double
+		lineageTag: d1733d61-685b-47d8-b524-0ca0b231380f
+		summarizeBy: sum
+		sourceColumn: Numerator Other Gender>18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Denominator Other Gender>18 Total'
+		dataType: double
+		lineageTag: a8727c6c-afca-42e4-a170-b38f4e6fd895
+		summarizeBy: sum
+		sourceColumn: Denominator Other Gender>18 Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Boy<18
+		dataType: double
+		lineageTag: 79867ed4-f944-463f-ae2d-da5ecd29552c
+		summarizeBy: sum
+		sourceColumn: Boy<18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Girl<18
+		dataType: double
+		lineageTag: 39118a98-7615-4f14-9d55-c445bfa554fb
+		summarizeBy: sum
+		sourceColumn: Girl<18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Men>18
+		dataType: double
+		lineageTag: 76f9c60b-c44f-4154-8ef4-b193f8a74699
+		summarizeBy: sum
+		sourceColumn: Men>18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Women>18
+		dataType: double
+		lineageTag: f639836d-efd2-49cf-9107-9be62a738bfa
+		summarizeBy: sum
+		sourceColumn: Women>18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Other Gender<18'
+		dataType: double
+		lineageTag: cadfd94b-63ca-44be-9684-bfb231092996
+		summarizeBy: sum
+		sourceColumn: Other Gender<18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Other Gender>18'
+		dataType: double
+		lineageTag: 6b14a6a9-29e6-4b03-8382-69936799fa90
+		summarizeBy: sum
+		sourceColumn: Other Gender>18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PMT Scorecard ID'
+		dataType: string
+		lineageTag: ebbd5e93-99ed-49a3-900f-adbd10737fd3
+		summarizeBy: none
+		sourceColumn: PMT Scorecard ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact PMT Result' = m
+		mode: import
+		queryGroup: 'Strategic Goal'
+		source = ```
+				let
+				    Source = Json.Document(Web.Contents(#"PMT API Address" & "GetAllStrategicGoals")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Converted to Table",{"ApiPacket"}),
+				    #"Expanded ApiPacket" = Table.ExpandRecordColumn(#"Removed Other Columns", "ApiPacket", {"PacketList"}, {"ApiPacket.PacketList"}),
+				    #"Expanded ApiPacket.PacketList" = Table.ExpandListColumn(#"Expanded ApiPacket", "ApiPacket.PacketList"),
+				    #"Expanded ApiPacket.PacketList1" = Table.ExpandRecordColumn(#"Expanded ApiPacket.PacketList", "ApiPacket.PacketList", {"MilestoneId", "CountryName", "Global Goal", "Goal", "OutcomeOrMilestoneTypeName", "Indicator Code", "Indicator", "IsGlobal", "Unit", "ThemeName", "SectorName", "HumanitarianText", "Area", "BaselineForMilestone", "BaseLineForMilestoneYear", "Equality_Focus_1", "EQ2FocusName", "EQ3FocusName", "Gender", "BaselineForMilestone1", "WhereApply", "WhereApplyId", "Comment", "CommonApproachNames", "SourceEvidence", "ChallengesLearning", "CommentFurtherDetails", "ModifiedBy", "SubmissionStatus", "MilestoneWhereApply", "YearlyTarget", "year", "NumeratorTotal_Q1_Q2", "NumeratorTotal_Q1_Q4", "N_Women_Q1_Q2", "N_Women_Q1_Q4", "N_Men_Q1_Q2", "N_Men_Q1_Q4", "N_AdultOther_Q1_Q2", "N_AdultOther_Q1_Q4", "N_Girl_Q1_Q2", "N_Girl_Q1_Q4", "N_Boys_Q1_Q2", "N_Boys_Q1_Q4", "N_ChildOther_Q1_Q2", "N_ChildOther_Q1_Q4", "DenominatorTotal_Q1_Q2", "DenominatorTotal_Q1_Q4", "D_Women_Q1_Q2", "D_Women_Q1_Q4", "D_Men_Q1_Q2", "D_Men_Q1_Q4", "D_AdultOther_Q1_Q2", "D_AdultOther_Q1_Q4", "D_Girl_Q1_Q2", "D_Girl_Q1_Q4", "D_Boys_Q1_Q2", "D_Boys_Q1_Q4", "D_ChildOther_Q1_Q2", "D_ChildOther_Q1_Q4", "N_Equality_Focus_2_Actual_Q1_Q2", "N_Equality_Focus_2_Actual_Q1_Q4", "D_Equality_Focus_2_Actual_Q1_Q2", "D_Equality_Focus_2_Actual_Q1_Q4", "N_Equality_Focus_3_Actual_Q1_Q2", "N_Equality_Focus_3_Actual_Q1_Q4", "D_Equality_Focus_3_Actual_Q1_Q2", "D_Equality_Focus_3_Actual_Q1_Q4", "N_ChildParticipation_Q1_Q2", "N_ChildParticipation_Q1_Q4", "D_ChildParticipation_Q1_Q2", "D_ChildParticipation_Q1_Q4"}, {"MilestoneId", "CountryName", "Global Goal", "Goal", "OutcomeOrMilestoneTypeName", "Indicator Code", "Indicator", "IsGlobal", "Unit", "ThemeName", "SectorName", "HumanitarianText", "Area", "BaselineForMilestone", "BaseLineForMilestoneYear", "Equality_Focus_1", "EQ2FocusName", "EQ3FocusName", "Gender", "BaselineForMilestone1", "WhereApply", "WhereApplyId", "Comment", "CommonApproachNames", "SourceEvidence", "ChallengesLearning", "CommentFurtherDetails", "ModifiedBy", "SubmissionStatus", "MilestoneWhereApply", "YearlyTarget", "year", "NumeratorTotal_Q1_Q2", "NumeratorTotal_Q1_Q4", "N_Women_Q1_Q2", "N_Women_Q1_Q4", "N_Men_Q1_Q2", "N_Men_Q1_Q4", "N_AdultOther_Q1_Q2", "N_AdultOther_Q1_Q4", "N_Girl_Q1_Q2", "N_Girl_Q1_Q4", "N_Boys_Q1_Q2", "N_Boys_Q1_Q4", "N_ChildOther_Q1_Q2", "N_ChildOther_Q1_Q4", "DenominatorTotal_Q1_Q2", "DenominatorTotal_Q1_Q4", "D_Women_Q1_Q2", "D_Women_Q1_Q4", "D_Men_Q1_Q2", "D_Men_Q1_Q4", "D_AdultOther_Q1_Q2", "D_AdultOther_Q1_Q4", "D_Girl_Q1_Q2", "D_Girl_Q1_Q4", "D_Boys_Q1_Q2", "D_Boys_Q1_Q4", "D_ChildOther_Q1_Q2", "D_ChildOther_Q1_Q4", "N_Equality_Focus_2_Actual_Q1_Q2", "N_Equality_Focus_2_Actual_Q1_Q4", "D_Equality_Focus_2_Actual_Q1_Q2", "D_Equality_Focus_2_Actual_Q1_Q4", "N_Equality_Focus_3_Actual_Q1_Q2", "N_Equality_Focus_3_Actual_Q1_Q4", "D_Equality_Focus_3_Actual_Q1_Q2", "D_Equality_Focus_3_Actual_Q1_Q4", "N_ChildParticipation_Q1_Q2", "N_ChildParticipation_Q1_Q4", "D_ChildParticipation_Q1_Q2", "D_ChildParticipation_Q1_Q4"}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Expanded ApiPacket.PacketList1",{{"CountryName", Text.Clean, type text}, {"Goal", Text.Clean, type text}, {"OutcomeOrMilestoneTypeName", Text.Clean, type text}, {"Indicator Code", Text.Clean, type text}, {"Indicator", Text.Clean, type text}, {"Unit", Text.Clean, type text}, {"ThemeName", Text.Clean, type text}, {"SectorName", Text.Clean, type text}, {"HumanitarianText", Text.Clean, type text}, {"Area", Text.Clean, type text}, {"Gender", Text.Clean, type text}, {"IsGlobal", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"CountryName", Text.Trim, type text}, {"Goal", Text.Trim, type text}, {"OutcomeOrMilestoneTypeName", Text.Trim, type text}, {"Indicator Code", Text.Trim, type text}, {"Indicator", Text.Trim, type text}, {"Unit", Text.Trim, type text}, {"ThemeName", Text.Trim, type text}, {"SectorName", Text.Trim, type text}, {"HumanitarianText", Text.Trim, type text}, {"Area", Text.Trim, type text}, {"Gender", Text.Trim, type text}, {"IsGlobal", Text.Trim, type text}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Trimmed Text1", each ([Indicator] <> null)),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Filtered Rows1",{{"MilestoneId", "Index"}}),
+				    #"Removed Other Columns2" = Table.SelectColumns(#"Renamed Columns2",{"Index", "Indicator", "YearlyTarget", "year", "NumeratorTotal_Q1_Q2", "NumeratorTotal_Q1_Q4", "N_Women_Q1_Q2", "N_Women_Q1_Q4", "N_Men_Q1_Q2", "N_Men_Q1_Q4", "N_AdultOther_Q1_Q2", "N_AdultOther_Q1_Q4", "N_Girl_Q1_Q2", "N_Girl_Q1_Q4", "N_Boys_Q1_Q2", "N_Boys_Q1_Q4", "N_ChildOther_Q1_Q2", "N_ChildOther_Q1_Q4", "DenominatorTotal_Q1_Q2", "DenominatorTotal_Q1_Q4", "D_Women_Q1_Q2", "D_Men_Q1_Q2", "D_Women_Q1_Q4", "D_Men_Q1_Q4", "D_AdultOther_Q1_Q2", "D_AdultOther_Q1_Q4", "D_Girl_Q1_Q2", "D_Girl_Q1_Q4", "D_Boys_Q1_Q2", "D_Boys_Q1_Q4", "D_ChildOther_Q1_Q2", "D_ChildOther_Q1_Q4", "N_Equality_Focus_2_Actual_Q1_Q2", "N_Equality_Focus_2_Actual_Q1_Q4", "D_Equality_Focus_2_Actual_Q1_Q2", "D_Equality_Focus_2_Actual_Q1_Q4", "N_Equality_Focus_3_Actual_Q1_Q2", "N_Equality_Focus_3_Actual_Q1_Q4", "D_Equality_Focus_3_Actual_Q1_Q2", "D_Equality_Focus_3_Actual_Q1_Q4", "N_ChildParticipation_Q1_Q2", "N_ChildParticipation_Q1_Q4", "D_ChildParticipation_Q1_Q2", "D_ChildParticipation_Q1_Q4"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns2",{{"Index", "PMT Scorecard ID"}, {"Indicator", "PMT Indicator Name"}, {"YearlyTarget", "Target"}, {"year", "Strategic Year"}}),
+				    #"Extracted First Characters" = Table.TransformColumns(#"Renamed Columns", {{"PMT Indicator Name", each Text.Start(_, 1), type text}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Extracted First Characters", "Data Format", each if [#"PMT Indicator Name"] = "%" then "Percent" else "Number"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Target", type number}, {"Strategic Year", Int64.Type}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{{"Target", "Target Unclean"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns1", "Target", each if [Data Format] = "Percent" then [Target Unclean] * 100 else [Target Unclean]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"PMT Indicator Name", "Target Unclean"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns",{{"Target", type number}, {"Data Format", type text}, {"PMT Scorecard ID", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each ([Strategic Year] <> null)),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Filtered Rows",{{"NumeratorTotal_Q1_Q2", type number}, {"NumeratorTotal_Q1_Q4", type number}, {"N_Women_Q1_Q2", type number}, {"N_Women_Q1_Q4", type number}, {"N_Men_Q1_Q2", type number}, {"N_Men_Q1_Q4", type number}, {"N_AdultOther_Q1_Q2", type number}, {"N_AdultOther_Q1_Q4", type number}, {"N_Girl_Q1_Q2", type number}, {"N_Girl_Q1_Q4", type number}, {"N_Boys_Q1_Q2", type number}, {"N_Boys_Q1_Q4", type number}, {"N_ChildOther_Q1_Q2", type number}, {"N_ChildOther_Q1_Q4", type number}, {"DenominatorTotal_Q1_Q2", type number}, {"DenominatorTotal_Q1_Q4", type number}, {"D_Women_Q1_Q2", type number}, {"D_Men_Q1_Q2", type number}, {"D_Women_Q1_Q4", type number}, {"D_Men_Q1_Q4", type number}, {"D_AdultOther_Q1_Q2", type number}, {"D_AdultOther_Q1_Q4", type number}, {"D_Girl_Q1_Q2", type number}, {"D_Girl_Q1_Q4", type number}, {"D_Boys_Q1_Q2", type number}, {"D_Boys_Q1_Q4", type number}, {"D_ChildOther_Q1_Q2", type number}, {"D_ChildOther_Q1_Q4", type number}, {"N_Equality_Focus_2_Actual_Q1_Q2", type number}, {"N_Equality_Focus_2_Actual_Q1_Q4", type number}, {"D_Equality_Focus_2_Actual_Q1_Q2", type number}, {"D_Equality_Focus_2_Actual_Q1_Q4", type number}, {"N_Equality_Focus_3_Actual_Q1_Q2", type number}, {"N_Equality_Focus_3_Actual_Q1_Q4", type number}, {"D_Equality_Focus_3_Actual_Q1_Q2", type number}, {"D_Equality_Focus_3_Actual_Q1_Q4", type number}, {"N_ChildParticipation_Q1_Q2", type number}, {"N_ChildParticipation_Q1_Q4", type number}, {"D_ChildParticipation_Q1_Q2", type number}, {"D_ChildParticipation_Q1_Q4", type number}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Changed Type2", "Numerator Total", each if [NumeratorTotal_Q1_Q4] <> null then [NumeratorTotal_Q1_Q4] else [NumeratorTotal_Q1_Q2]),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Added Conditional Column1", "Denominator Total", each if [DenominatorTotal_Q1_Q4] <> null then [DenominatorTotal_Q1_Q4] else [DenominatorTotal_Q1_Q2]),
+				    #"Added Conditional Column3" = Table.AddColumn(#"Added Conditional Column2", "Numerator Boy<18 Total", each if [N_Boys_Q1_Q4] <> null then [N_Boys_Q1_Q4] else [N_Boys_Q1_Q2]),
+				    #"Added Conditional Column4" = Table.AddColumn(#"Added Conditional Column3", "Denominator Boy<18 Total", each if [D_Boys_Q1_Q4] <> null then [D_Boys_Q1_Q4] else [D_Boys_Q1_Q2]),
+				    #"Added Conditional Column5" = Table.AddColumn(#"Added Conditional Column4", "Numerator Girl<18 Total", each if [N_Girl_Q1_Q4] <> null then [N_Girl_Q1_Q4] else [N_Girl_Q1_Q2]),
+				    #"Added Conditional Column6" = Table.AddColumn(#"Added Conditional Column5", "Denominator Girl<18 Total", each if [D_Girl_Q1_Q4] <> null then [D_Girl_Q1_Q4] else [D_Girl_Q1_Q2]),
+				    #"Added Conditional Column7" = Table.AddColumn(#"Added Conditional Column6", "Numerator Men>18 Total", each if [N_Men_Q1_Q4] <> null then [N_Men_Q1_Q4] else [N_Men_Q1_Q2]),
+				    #"Added Conditional Column8" = Table.AddColumn(#"Added Conditional Column7", "Denominator Men>18 Total", each if [D_Men_Q1_Q4] <> null then [D_Men_Q1_Q4] else [D_Men_Q1_Q2]),
+				    #"Added Conditional Column9" = Table.AddColumn(#"Added Conditional Column8", "Numerator Women>18 Total", each if [N_Women_Q1_Q4] <> null then [N_Women_Q1_Q4] else [N_Women_Q1_Q2]),
+				    #"Added Conditional Column10" = Table.AddColumn(#"Added Conditional Column9", "Denominator Women>18 Total", each if [D_Women_Q1_Q4] <> null then [D_Women_Q1_Q4] else [D_Women_Q1_Q2]),
+				    #"Added Conditional Column11" = Table.AddColumn(#"Added Conditional Column10", "Numerator Other Gender<18 Total", each if [N_ChildOther_Q1_Q4] <> null then [N_ChildOther_Q1_Q4] else [N_ChildOther_Q1_Q2]),
+				    #"Added Conditional Column12" = Table.AddColumn(#"Added Conditional Column11", "Denominator Other Gender<18 Total", each if [D_ChildOther_Q1_Q4] <> null then [D_ChildOther_Q1_Q4] else [D_ChildOther_Q1_Q2]),
+				    #"Added Conditional Column13" = Table.AddColumn(#"Added Conditional Column12", "Numerator Other Gender>18 Total", each if [N_AdultOther_Q1_Q4] <> null then [N_AdultOther_Q1_Q4] else [N_AdultOther_Q1_Q2]),
+				    #"Added Conditional Column14" = Table.AddColumn(#"Added Conditional Column13", "Denominator Other Gender>18 Total", each if [D_AdultOther_Q1_Q4] <> null then [D_AdultOther_Q1_Q4] else [D_AdultOther_Q1_Q2]),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Conditional Column14",{"NumeratorTotal_Q1_Q2", "NumeratorTotal_Q1_Q4", "DenominatorTotal_Q1_Q2", "DenominatorTotal_Q1_Q4", "N_Women_Q1_Q2", "N_Women_Q1_Q4", "N_Men_Q1_Q2", "N_Men_Q1_Q4", "N_Girl_Q1_Q2", "N_Girl_Q1_Q4", "N_Boys_Q1_Q2", "N_Boys_Q1_Q4", "D_Women_Q1_Q2", "D_Men_Q1_Q2", "D_Women_Q1_Q4", "D_Men_Q1_Q4", "D_Girl_Q1_Q2", "D_Girl_Q1_Q4", "D_Boys_Q1_Q2", "D_Boys_Q1_Q4", "N_AdultOther_Q1_Q2", "N_AdultOther_Q1_Q4", "N_ChildOther_Q1_Q2", "N_ChildOther_Q1_Q4", "D_AdultOther_Q1_Q2", "D_AdultOther_Q1_Q4", "D_ChildOther_Q1_Q2", "D_ChildOther_Q1_Q4"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Removed Columns1",{{"Numerator Total", type number}, {"Denominator Total", type number}, {"Numerator Boy<18 Total", type number}, {"Denominator Boy<18 Total", type number}, {"Numerator Girl<18 Total", type number}, {"Denominator Girl<18 Total", type number}, {"Numerator Men>18 Total", type number}, {"Denominator Men>18 Total", type number}, {"Numerator Women>18 Total", type number}, {"Denominator Women>18 Total", type number}, {"Numerator Other Gender<18 Total", type number}, {"Denominator Other Gender<18 Total", type number}, {"Numerator Other Gender>18 Total", type number}, {"Denominator Other Gender>18 Total", type number}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type3", "Actual YTD Unclean", each if [Data Format] = "Number" then [Numerator Total] else 
+				if [Denominator Total] <> null and [Denominator Total] <> 0 then [Numerator Total] / [Denominator Total] else null),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom1", "Boy<18 Unclean", each if [Data Format] = "Number" then [#"Numerator Boy<18 Total"] else 
+				if [#"Denominator Boy<18 Total"] <> null and [#"Denominator Boy<18 Total"] <> 0 then [#"Numerator Boy<18 Total"] / [#"Denominator Boy<18 Total"] else null),
+				    #"Added Custom4" = Table.AddColumn(#"Added Custom3", "Girl<18 Unclean", each if [Data Format] = "Number" then [#"Numerator Girl<18 Total"] else 
+				if [#"Denominator Girl<18 Total"] <> null and [#"Denominator Girl<18 Total"] <> 0 then [#"Numerator Girl<18 Total"] / [#"Denominator Girl<18 Total"] else null),
+				    #"Added Custom5" = Table.AddColumn(#"Added Custom4", "Men>18 Unclean", each if [Data Format] = "Number" then [#"Numerator Men>18 Total"] else 
+				if [#"Denominator Men>18 Total"] <> null and [#"Denominator Men>18 Total"] <> 0 then [#"Numerator Men>18 Total"] / [#"Denominator Men>18 Total"] else null),
+				    #"Added Custom6" = Table.AddColumn(#"Added Custom5", "Women>18 Unclean", each if [Data Format] = "Number" then [#"Numerator Women>18 Total"] else 
+				if [#"Denominator Women>18 Total"] <> null and [#"Denominator Women>18 Total"] <> 0 then [#"Numerator Women>18 Total"] / [#"Denominator Women>18 Total"] else null),
+				    #"Added Custom7" = Table.AddColumn(#"Added Custom6", "Other Gender<18 Unclean", each if [Data Format] = "Number" then [#"Numerator Other Gender<18 Total"] else 
+				if [#"Denominator Other Gender<18 Total"] <> null and [#"Denominator Other Gender<18 Total"] <> 0 then [#"Numerator Other Gender<18 Total"] / [#"Denominator Other Gender<18 Total"] else null),
+				    #"Added Custom8" = Table.AddColumn(#"Added Custom7", "Other Gender>18 Unclean", each if [Data Format] = "Number" then [#"Numerator Other Gender>18 Total"] else 
+				if [#"Denominator Other Gender>18 Total"] <> null and [#"Denominator Other Gender>18 Total"] <> 0 then [#"Numerator Other Gender>18 Total"] / [#"Denominator Other Gender>18 Total"] else null),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Custom8",{{"Actual YTD Unclean", type number}, {"Boy<18 Unclean", type number}, {"Girl<18 Unclean", type number}, {"Men>18 Unclean", type number}, {"Women>18 Unclean", type number}, {"Other Gender<18 Unclean", type number}, {"Other Gender>18 Unclean", type number}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type4", "Actual YTD", each if [Data Format] = "Percent" then [Actual YTD Unclean] * 100 else [Actual YTD Unclean]),
+				    #"Added Custom9" = Table.AddColumn(#"Added Custom2", "Boy<18", each if [Data Format] = "Percent" then [#"Boy<18 Unclean"] * 100 else [#"Boy<18 Unclean"]),
+				    #"Added Custom10" = Table.AddColumn(#"Added Custom9", "Girl<18", each if [Data Format] = "Percent" then [#"Girl<18 Unclean"] * 100 else [#"Girl<18 Unclean"]),
+				    #"Added Custom11" = Table.AddColumn(#"Added Custom10", "Men>18", each if [Data Format] = "Percent" then [#"Men>18 Unclean"] * 100 else [#"Men>18 Unclean"]),
+				    #"Added Custom12" = Table.AddColumn(#"Added Custom11", "Women>18", each if [Data Format] = "Percent" then [#"Women>18 Unclean"] * 100 else [#"Women>18 Unclean"]),
+				    #"Added Custom13" = Table.AddColumn(#"Added Custom12", "Other Gender<18", each if [Data Format] = "Percent" then [#"Other Gender<18 Unclean"] * 100 else [#"Other Gender<18 Unclean"]),
+				    #"Added Custom14" = Table.AddColumn(#"Added Custom13", "Other Gender>18", each if [Data Format] = "Percent" then [#"Other Gender>18 Unclean"] * 100 else [#"Other Gender>18 Unclean"]),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Custom14",{{"Actual YTD", type number}, {"Boy<18", type number}, {"Girl<18", type number}, {"Men>18", type number}, {"Women>18", type number}, {"Other Gender<18", type number}, {"Other Gender>18", type number}}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Changed Type5",{"Actual YTD Unclean", "Boy<18 Unclean", "Girl<18 Unclean", "Men>18 Unclean", "Women>18 Unclean", "Other Gender<18 Unclean", "Other Gender>18 Unclean"})
+				in
+				    #"Removed Columns2"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

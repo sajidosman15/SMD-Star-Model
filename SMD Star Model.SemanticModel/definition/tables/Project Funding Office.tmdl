@@ -1,0 +1,40 @@
+table 'Project Funding Office'
+	isHidden
+	lineageTag: 23ccad66-4fbc-41d8-ace8-5afe2e7304c5
+
+	column ProjectInstanceID
+		dataType: string
+		isHidden
+		lineageTag: 8d8795f3-1d9b-4888-a59d-446adcb20e23
+		summarizeBy: none
+		sourceColumn: ProjectInstanceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FundingOffice
+		dataType: string
+		isHidden
+		lineageTag: a3d2139f-ca0c-40f6-a308-5947c71966b5
+		summarizeBy: none
+		sourceColumn: FundingOffice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Project Funding Office' = m
+		mode: import
+		queryGroup: PRIME
+		source =
+				let
+				    Awards = #"PRIME Project Award Source",
+				    Merged = Table.NestedJoin(Awards, {"AwardID"}, #"PRIME Award Source", {"AwardID"}, "Award", JoinKind.Inner),
+				    Expanded = Table.ExpandTableColumn(Merged, "Award", {"FundingOffice"}),
+				    Selected = Table.SelectColumns(Expanded, {"ProjectInstanceID", "FundingOffice"}),
+				    NonBlank = Table.SelectRows(Selected, each [FundingOffice] <> null and [FundingOffice] <> ""),
+				    Distinct = Table.Distinct(NonBlank)
+				in
+				    Distinct
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

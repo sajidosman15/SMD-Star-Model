@@ -1,0 +1,32 @@
+table 'Last refresh'
+	isHidden
+	lineageTag: cbfd5e6c-1cc9-4f0c-a905-186bb8ba911b
+
+	column 'Last refreshed date and time'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 571d9360-5f6b-4667-aeff-29a8e48f1dd5
+		summarizeBy: none
+		sourceColumn: Last refreshed date and time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last refresh' = m
+		mode: import
+		queryGroup: 'Helping Table'
+		source =
+				let
+				    Source = #table(type table[LastRefresh=datetime], {{DateTime.LocalNow()}}),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"LastRefresh", "Last refreshed date and time"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

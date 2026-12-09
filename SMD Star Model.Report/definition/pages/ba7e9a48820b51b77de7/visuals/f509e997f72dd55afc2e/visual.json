@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "f509e997f72dd55afc2e",
+  "position": {
+    "x": 640,
+    "y": 64,
+    "z": 10750,
+    "height": 40,
+    "width": 151.21651785714278,
+    "tabOrder": 17000
+  },
+  "visualGroup": {
+    "displayName": "OffTrack",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "9ade908e0d98acd2303c"
+}

@@ -1,0 +1,56 @@
+table 'Global Enabler Indicator Key'
+	lineageTag: a83d6925-1156-4c13-a52c-62688fc9713e
+
+	column IndicatorCode
+		dataType: string
+		lineageTag: 992c27b2-a002-4f1d-83d5-008e69dda824
+		summarizeBy: none
+		sourceColumn: IndicatorCode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategy Period'
+		dataType: string
+		lineageTag: edf5edcd-7a23-42e8-bbbd-9a008e1ab7b9
+		summarizeBy: none
+		sourceColumn: Strategy Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global Enabler'
+		dataType: string
+		lineageTag: 483027fe-fe3d-41e6-91bc-e55141dcce70
+		summarizeBy: none
+		sourceColumn: Global Enabler
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global Enabler Indicator'
+		dataType: string
+		lineageTag: 7e57c397-a202-4003-bff6-b419f3a9190a
+		summarizeBy: none
+		sourceColumn: Global Enabler Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Global Enabler Indicator Key' = m
+		mode: import
+		queryGroup: Enabler
+		source =
+				let
+				    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+				    global_enabler_indicator_mapping = Source{[Schema="olap",Item="global_enabler_indicator_mapping"]}[Data],
+				    #"Renamed Columns1" = Table.RenameColumns(global_enabler_indicator_mapping,{{"StrategyPeriod", "Strategy Period"}, {"GlobalEnablerName", "Global Enabler"}, {"GlobalEnablerDescription", "Global Enabler Indicator"}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Renamed Columns1",{{"IndicatorCode", Text.Clean, type text}, {"Global Enabler", Text.Clean, type text}, {"Global Enabler Indicator", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"IndicatorCode", Text.Trim, type text}, {"Global Enabler", Text.Trim, type text}, {"Global Enabler Indicator", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

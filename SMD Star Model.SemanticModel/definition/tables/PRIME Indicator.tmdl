@@ -1,0 +1,257 @@
+table 'PRIME Indicator'
+	lineageTag: cc1e6b11-dada-4017-9d8a-185f07c0b1dc
+
+	column LogframeKey
+		dataType: string
+		lineageTag: ff95aaae-8b4f-48d7-b9ec-9da2b74b260a
+		summarizeBy: none
+		sourceColumn: LogframeKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nature
+		dataType: string
+		lineageTag: 72294863-94e7-4748-a5ef-8b56d0f3baf3
+		summarizeBy: none
+		sourceColumn: Nature
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 4e0f12e6-ffd3-4d36-88c4-0e1e75fba689
+		summarizeBy: none
+		sourceColumn: Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectImplementingOfficeName
+		dataType: string
+		lineageTag: 53f20fb7-9c0f-4ee1-8143-daecf83a8cb7
+		summarizeBy: none
+		sourceColumn: ProjectImplementingOfficeName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectContext
+		dataType: string
+		lineageTag: 9fb9b1ba-ad78-45cd-a211-ab5f05bb52dd
+		summarizeBy: none
+		sourceColumn: ProjectContext
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PMT PRIME Joining Key'
+		dataType: string
+		lineageTag: 4a9b28b6-b559-4943-9238-b92172ecabc1
+		summarizeBy: none
+		sourceColumn: PMT PRIME Joining Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectCode
+		dataType: string
+		lineageTag: abc16ac9-802d-4822-9e2c-5dca5070b673
+		summarizeBy: none
+		sourceColumn: ProjectCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Format
+		dataType: string
+		lineageTag: a7b94782-dac2-4b61-9a04-9d1073ec92e0
+		summarizeBy: none
+		sourceColumn: Data_Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 5b998bfc-7557-44d5-bfa5-f754e2641b43
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator_Id
+		dataType: string
+		lineageTag: bd7b6b3a-baee-42f4-b2b3-451727683c35
+		summarizeBy: none
+		sourceColumn: Indicator_Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndicatorTheme
+		dataType: string
+		lineageTag: 2d3a4b64-aa87-4217-8739-386e63783f79
+		summarizeBy: none
+		sourceColumn: IndicatorTheme
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectName_ENG
+		dataType: string
+		lineageTag: 7ef5277f-9891-4d21-bedc-2d910bc224a1
+		summarizeBy: none
+		sourceColumn: ProjectName_ENG
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator_State
+		dataType: string
+		lineageTag: 94b80a0c-c267-4da4-b654-dfaf1286c71a
+		summarizeBy: none
+		sourceColumn: Indicator_State
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogFrame_Level_Number
+		dataType: string
+		lineageTag: 21d58eb8-b44b-4500-b026-4c8abc1ed00a
+		summarizeBy: none
+		sourceColumn: LogFrame_Level_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Adjusted from Cumulative to Incremental'
+		dataType: string
+		lineageTag: 00ca1ce3-1483-461a-916b-e27110c2b3e3
+		summarizeBy: none
+		sourceColumn: Data Adjusted from Cumulative to Incremental
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mapping Key'
+		dataType: string
+		lineageTag: f24f96d7-ad97-4141-8eda-d0d806765311
+		summarizeBy: none
+		sourceColumn: Mapping Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndicatorSubTheme
+		dataType: string
+		lineageTag: 11a2084b-95c3-4b5a-bf77-8157af016a2a
+		summarizeBy: none
+		sourceColumn: IndicatorSubTheme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_this_a_Total_Reach_Indicator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e1a81920-94c8-4fa1-be87-6bd6e1acec30
+		summarizeBy: none
+		sourceColumn: Is_this_a_Total_Reach_Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base Strategy Indicator ID'
+		dataType: string
+		lineageTag: b73f7700-c610-4b04-8fa0-c786c2709d65
+		summarizeBy: none
+		sourceColumn: Base Strategy Indicator ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PMT_Strategy_Indicator_ID
+		dataType: string
+		lineageTag: f22e1d8c-03a1-4858-b786-7c9cb877c023
+		summarizeBy: none
+		sourceColumn: PMT_Strategy_Indicator_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategy Indicator ID'
+		dataType: string
+		lineageTag: efae335c-a899-4e32-ab53-ca149cc920a8
+		summarizeBy: none
+		sourceColumn: Strategy Indicator ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectInstanceID
+		dataType: string
+		isHidden
+		lineageTag: 6d3bae81-99ef-45be-b418-736163a552e1
+		summarizeBy: none
+		sourceColumn: ProjectInstanceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Overlap SI'
+		dataType: boolean
+		isHidden
+		lineageTag: 6b2c35e8-26ce-4e64-b229-adbfc5b323d9
+		summarizeBy: none
+		sourceColumn: Is Overlap SI
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PRIME Indicator' = m
+		mode: import
+		queryGroup: 'PMT & PRIME Joining'
+		source =
+				let
+				    // Same columns as the old "IPTT Logframe Static Export.csv", built from PRIME directly
+				    Logframe = #"PRIME Logframe Source",
+				    #"Merged Indicator" = Table.NestedJoin(Logframe, {"Indicator_Id"}, #"PRIME Indicator Source", {"Indicator_Id"}, "Indicator", JoinKind.LeftOuter),
+				    #"Expanded Indicator" = Table.ExpandTableColumn(#"Merged Indicator", "Indicator", {"BaseIndicatorId", "Indicator_Category", "IndicatorTheme", "IndicatorSubTheme", "Nature", "Type", "Data_Format", "Indicator_State", "Is_this_a_Total_Reach_Indicator"}),
+				    #"Merged Project" = Table.NestedJoin(#"Expanded Indicator", {"ProjectInstanceID"}, #"PRIME Project Source", {"ProjectInstanceID"}, "Project", JoinKind.LeftOuter),
+				    #"Expanded Project" = Table.ExpandTableColumn(#"Merged Project", "Project", {"ProjectName_ENG", "ProjectContext", "ProjectImplementingOfficeName"}),
+				    #"Merged Location" = Table.NestedJoin(#"Expanded Project", {"ProjectInstanceID"}, #"PRIME Project Location", {"ProjectInstanceID"}, "Loc", JoinKind.LeftOuter),
+				    #"Expanded Location" = Table.ExpandTableColumn(#"Merged Location", "Loc", {"Location"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded Location", each [Indicator_Category] <> null and [Indicator_Category] <> ""),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows", {{"Location", type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"Indicator_Id"}, #"AI Matched Indicators", {"Indicator_Id"}, "AI Matched Indicators", JoinKind.LeftOuter),
+				    #"Expanded AI Matched Indicators" = Table.ExpandTableColumn(#"Merged Queries", "AI Matched Indicators", {"Strategy Indicator ID"}, {"Strategy Indicator ID"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded AI Matched Indicators",{{"Strategy Indicator ID", "AI Match Strategy Indicator ID"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","",null,Replacer.ReplaceValue,{"BaseIndicatorId"}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Value", "Base Strategy Indicator ID", each if [BaseIndicatorId] <> null then [BaseIndicatorId] else if [AI Match Strategy Indicator ID] <> null then [AI Match Strategy Indicator ID] else if [Indicator_Category] = "Global Indicator" then [Indicator_Id] else null),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Base Strategy Indicator ID", type text}}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Changed Type1", {"Base Strategy Indicator ID"}, #"Base Strategy Indicators", {"PRIME_Base_Indicator_ID"}, "Base Strategy Indicators", JoinKind.LeftOuter),
+				    #"Expanded Base Strategy Indicators" = Table.ExpandTableColumn(#"Merged Queries2", "Base Strategy Indicators", {"PMT_Strategy_Indicator_ID"}, {"PMT_Strategy_Indicator_ID"}),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Expanded Base Strategy Indicators", "Strategy Indicator ID", each if [PMT_Strategy_Indicator_ID] <> null then [PMT_Strategy_Indicator_ID] else [Base Strategy Indicator ID]),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Added Conditional Column2","Development","Non-humanitarian",Replacer.ReplaceText,{"ProjectContext"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value1","",null,Replacer.ReplaceValue,{"Location"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Replaced Value3", "Country", each if [Location] <> null then [Location] else [ProjectImplementingOfficeName]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Country", type text}, {"Strategy Indicator ID", type text}}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Changed Type2", {"Strategy Indicator ID"}, #"Strategy Indicator", {"Strategy Indicator ID"}, "Strategy Indicators", JoinKind.LeftOuter),
+				    #"Expanded Strategy Indicators" = Table.ExpandTableColumn(#"Merged Queries3", "Strategy Indicators", {"Strategy Indicator ID"}, {"Strategy Indicator ID.1"}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Expanded Strategy Indicators",{"Strategy Indicator ID"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns2",{{"Strategy Indicator ID.1", "Strategy Indicator ID"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns1",{"BaseIndicatorId", "Indicator_Category", "AI Match Strategy Indicator ID","Location"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Removed Columns", {"LogframeKey"}, #"Manual Indicator Map", {"LogframeKey"}, "Manual Indicator Map", JoinKind.LeftOuter),
+				    #"Expanded Manual Indicator Map" = Table.ExpandTableColumn(#"Merged Queries1", "Manual Indicator Map", {"PMT Mapping Key"}, {"PMT Mapping Key"}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Expanded Manual Indicator Map", "Mapping Key", each if [Strategy Indicator ID] <> null then [Strategy Indicator ID] else [PMT Mapping Key]),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"Mapping Key", type text}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Changed Type4", "PMT PRIME Joining Key", each Text.Combine({[Country], [ProjectContext], [Mapping Key]}, ""), type text),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"PMT PRIME Joining Key"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Replaced Value2",{"PMT Mapping Key"}),
+				    #"Added Custom1" = Table.AddColumn(#"Removed Columns1", "Data Adjusted from Cumulative to Incremental", each if [Data_Format] = "Number" then if [Nature] = "Cumulative" then "Yes" else "No" else "N/A"),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom1",{{"Data Adjusted from Cumulative to Incremental", type text}}),
+				    OverlapList = List.Buffer(#"Overlap Indicators"[Strategy Indicator ID]),
+				    #"Overlap Flag" = Table.AddColumn(#"Changed Type3", "Is Overlap SI", each List.Contains(OverlapList, [Strategy Indicator ID]), type logical),
+				    #"One Row per Logframe" = Table.Distinct(#"Overlap Flag", {"LogframeKey"}),
+				    #"Uppercased Text" = Table.TransformColumns(#"One Row per Logframe",{{"PMT PRIME Joining Key", Text.Upper, type text}})
+				in
+				    #"Uppercased Text"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

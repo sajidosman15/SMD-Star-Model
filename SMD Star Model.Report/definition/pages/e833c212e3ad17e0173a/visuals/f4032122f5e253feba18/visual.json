@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "f4032122f5e253feba18",
+  "position": {
+    "x": 21.002048420765128,
+    "y": 52.683174920793732,
+    "z": 2000,
+    "height": 100,
+    "width": 241.023508066876,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "View buttons",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "8e91aee8ce52066efd29"
+}

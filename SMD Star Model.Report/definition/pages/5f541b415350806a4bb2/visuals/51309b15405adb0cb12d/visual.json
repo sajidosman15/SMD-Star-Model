@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "51309b15405adb0cb12d",
+  "position": {
+    "x": 753,
+    "y": 79.75005112039571,
+    "z": 3000,
+    "height": 550,
+    "width": 712.99999999999989,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Safe School",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "b4cb9a2ea0e413de6ca1"
+}

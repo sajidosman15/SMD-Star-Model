@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "647360c325432362c6ed",
+  "position": {
+    "x": 15,
+    "y": 175,
+    "z": 2000,
+    "height": 85.86619846620178,
+    "width": 1455.9090984380434,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "CRSA",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "ef2e91c46acec108a063"
+}

@@ -1,0 +1,127 @@
+table 'Global Indicator'
+	lineageTag: 5c3b0314-2dfd-436f-8601-702dd7900d8d
+
+	column 'PMT Strategy Indicator ID'
+		dataType: string
+		lineageTag: 389f918c-3df5-4f45-85a2-88713d0c5343
+		summarizeBy: none
+		sourceColumn: PMT Strategy Indicator ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRIME Base Indicator ID'
+		dataType: string
+		lineageTag: 48748a5c-2b39-4852-9870-6e3e8f687e11
+		summarizeBy: none
+		sourceColumn: PRIME Base Indicator ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global Indicator ID'
+		dataType: string
+		lineageTag: 198a9d8b-6c96-461a-9b76-daf3ec71f772
+		summarizeBy: none
+		sourceColumn: Global Indicator ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global Indicator Name'
+		dataType: string
+		lineageTag: 9b362084-3790-4101-a746-4e9e1d57795f
+		summarizeBy: none
+		sourceColumn: Global Indicator Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Level of Indicator'
+		dataType: string
+		lineageTag: b8441e9b-7212-4949-b464-cb6b5a3f678e
+		summarizeBy: none
+		sourceColumn: Level of Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Theme
+		dataType: string
+		lineageTag: 49f233e0-5d85-4b72-b714-401e5bd0aedf
+		summarizeBy: none
+		sourceColumn: Theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Theme'
+		dataType: string
+		lineageTag: b48205a0-6825-4a44-9d16-b295b6b6c50e
+		summarizeBy: none
+		sourceColumn: Sub Theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Format'
+		dataType: string
+		lineageTag: a772e202-7378-48c3-b086-75155c56396d
+		summarizeBy: none
+		sourceColumn: Data Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nature
+		dataType: string
+		lineageTag: 37edfbd9-3355-4537-b864-784fcd8419a1
+		summarizeBy: none
+		sourceColumn: Nature
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GI on PRIME'
+		dataType: string
+		lineageTag: 3ac19d25-b169-448d-a58c-1f76cdd2fea1
+		summarizeBy: none
+		sourceColumn: GI on PRIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Library Link'
+		dataType: string
+		lineageTag: 798183ac-1c8e-4aa5-8e74-1212a3e4d355
+		summarizeBy: none
+		sourceColumn: Library Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search in library'
+		dataType: string
+		lineageTag: c0f2a078-cd1a-44aa-93f4-1d84756d6b85
+		summarizeBy: none
+		sourceColumn: Search in library
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Global Indicator' = m
+		mode: import
+		queryGroup: 'Strategy Indicator'
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "strategy%20indicator%20IDs%20and%20global%20indicator%20IDs.xlsx"), null, false),
+				    #"Global Indicators_sheet" = Source{[Item="New Global Indicators",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Global Indicators_sheet", List.Select(Table.ColumnNames(#"Global Indicators_sheet"), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(#"Global Indicators_sheet", _))) otherwise true)),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Other Columns", [PromoteAllScalars=true]),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Promoted Headers",{"PMT_Strategy_Indicator_ID", "PRIME_Base_Indicator_ID", "Global_Indicator_ID", "Global_Indicator_Name", "Level_of_Indicator", "Theme", "Sub_Theme", "Data_Format", "Nature", "GI_on_PRIME"}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Removed Other Columns1",{{"PMT_Strategy_Indicator_ID", Text.Clean, type text}, {"PRIME_Base_Indicator_ID", Text.Clean, type text}, {"Global_Indicator_ID", Text.Clean, type text}, {"Global_Indicator_Name", Text.Clean, type text}, {"Level_of_Indicator", Text.Clean, type text}, {"Theme", Text.Clean, type text}, {"Sub_Theme", Text.Clean, type text}, {"Data_Format", Text.Clean, type text}, {"Nature", Text.Clean, type text}, {"GI_on_PRIME", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"PMT_Strategy_Indicator_ID", Text.Trim, type text}, {"PRIME_Base_Indicator_ID", Text.Trim, type text}, {"Global_Indicator_ID", Text.Trim, type text}, {"Global_Indicator_Name", Text.Trim, type text}, {"Level_of_Indicator", Text.Trim, type text}, {"Theme", Text.Trim, type text}, {"Sub_Theme", Text.Trim, type text}, {"Data_Format", Text.Trim, type text}, {"Nature", Text.Trim, type text}, {"GI_on_PRIME", Text.Trim, type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Trimmed Text",{{"PMT_Strategy_Indicator_ID", "PMT Strategy Indicator ID"}, {"PRIME_Base_Indicator_ID", "PRIME Base Indicator ID"}, {"Global_Indicator_ID", "Global Indicator ID"}, {"Global_Indicator_Name", "Global Indicator Name"}, {"Level_of_Indicator", "Level of Indicator"}, {"Sub_Theme", "Sub Theme"}, {"Data_Format", "Data Format"}, {"GI_on_PRIME", "GI on PRIME"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [PMT Strategy Indicator ID] <> null and [PMT Strategy Indicator ID] <> ""),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [PRIME Base Indicator ID] <> null and [PRIME Base Indicator ID] <> ""),
+				    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each [Global Indicator ID] <> null and [Global Indicator ID] <> ""),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows2", {"Global Indicator ID"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Duplicates", "Library Link", each "https://indicators.savethechildren.net/search?search=" & [Global Indicator ID]),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Search in library", each "Search in Library"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom1",{{"Library Link", type text}, {"Search in library", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

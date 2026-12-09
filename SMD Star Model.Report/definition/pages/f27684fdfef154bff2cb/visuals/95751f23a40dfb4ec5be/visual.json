@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "95751f23a40dfb4ec5be",
+  "position": {
+    "x": 16.525957136912211,
+    "y": 514,
+    "z": 3000,
+    "height": 409.55056179775283,
+    "width": 1461.2359550561798,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Progress Bar",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "ee73308a3120b4f789d7"
+}

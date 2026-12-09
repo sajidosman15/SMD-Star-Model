@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "d85a7e63ba77787322be",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 375,
+    "width": 1490.1453403304781,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Global Enabler Table",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "c015d383aefa7dd1cc6e"
+}

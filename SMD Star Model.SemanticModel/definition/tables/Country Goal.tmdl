@@ -1,0 +1,71 @@
+table 'Country Goal'
+	lineageTag: e1259041-c1be-473f-babe-29567fb9eae4
+
+	column 'Country Strategy Key'
+		dataType: string
+		lineageTag: e93db183-dc42-4ef0-9691-bbbf7c1edf21
+		summarizeBy: none
+		sourceColumn: Country Strategy Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name PMT'
+		dataType: string
+		lineageTag: ee1104f2-d0c2-4f4d-8cab-c96238c2cbe2
+		summarizeBy: none
+		sourceColumn: Country Name PMT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic goals'
+		dataType: string
+		lineageTag: 3ebaabdb-ac0e-4985-8309-0d5219930fde
+		summarizeBy: none
+		sourceColumn: Strategic goals
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global goals'
+		dataType: string
+		lineageTag: 8202334a-4fdd-40e9-a717-b752e667f37e
+		summarizeBy: none
+		sourceColumn: Global goals
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Country Goal' = m
+		mode: import
+		queryGroup: 'Strategic Goal'
+		source =
+				let
+				    Source = Json.Document(Web.Contents(#"PMT API Address" & "GetAllStrategicGoals")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Converted to Table",{"ApiPacket"}),
+				    #"Expanded ApiPacket" = Table.ExpandRecordColumn(#"Removed Other Columns", "ApiPacket", {"PacketList"}, {"ApiPacket.PacketList"}),
+				    #"Expanded ApiPacket.PacketList" = Table.ExpandListColumn(#"Expanded ApiPacket", "ApiPacket.PacketList"),
+				    #"Expanded ApiPacket.PacketList1" = Table.ExpandRecordColumn(#"Expanded ApiPacket.PacketList", "ApiPacket.PacketList", {"CountryName", "Global Goal", "Goal"}, {"CountryName", "Global Goal", "Goal"}),
+				    #"Cleaned Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Expanded ApiPacket.PacketList1", {{"Global Goal", type text}}, "en-US"),{{"Goal", Text.Clean, type text}, {"CountryName", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Goal", Text.Trim, type text}, {"CountryName", Text.Trim, type text}, {"Global Goal", Text.Trim, type text}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Trimmed Text",{"CountryName", "Goal", "Global Goal"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Removed Other Columns1",{{"Global Goal", Text.Proper, type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Capitalized Each Word",{{"CountryName", "Country Name PMT"}, {"Goal", "Strategic goals"}, {"Global Goal", "Global goals"}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Renamed Columns", "Country Strategy Key", each Text.Combine({[Country Name PMT], [Strategic goals]}, ""), type text),
+				    #"Replaced Value" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"Country Strategy Key"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Replaced Value", {"Country Strategy Key"})
+				in
+				    #"Removed Duplicates"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

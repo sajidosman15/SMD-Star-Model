@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "b23cfb03e716e142d96d",
+  "position": {
+    "x": 20,
+    "y": 217,
+    "z": 1000,
+    "height": 173.46671346111486,
+    "width": 239.80136694872746,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Sidebar Footer Button",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "e3366b260475c75200cc"
+}

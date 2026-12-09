@@ -1,0 +1,36 @@
+// Same shape as "Result Calculate.dax" (the query behind PMT PRIME Result.csv), but on the live measures of the new model.
+// Run it in DAX query view, export, and compare row by row with the last PMT PRIME Result.csv.
+DEFINE
+	VAR __Year = TREATAS({2026}, 'Year'[Strategic Year])
+	VAR __Country = FILTER(KEEPFILTERS(VALUES('Country'[CountryName])), NOT('Country'[CountryName] IN {BLANK(), "SCI Centre"}))
+	VAR __Start = TREATAS({TRUE}, 'Project'[Project Delivery Start Date Check])
+	VAR __End = TREATAS({TRUE}, 'Project'[Project End Date Check])
+	VAR __State = TREATAS({"Approved", "Archived"}, 'PRIME Indicator'[Indicator_State])
+	VAR __MappingKey = FILTER(KEEPFILTERS(VALUES('PRIME Indicator'[Mapping Key])), NOT('PRIME Indicator'[Mapping Key] IN {BLANK()}))
+
+EVALUATE
+	SUMMARIZECOLUMNS(
+		'PMT Milestone'[PMT Scorecard ID],
+		'Year'[Strategic Year],
+		__Year, __Country, __Start, __End, __State, __MappingKey,
+		"Result", [Temp Sum Results],
+		"Target_PMT", [Temp Sum PMT Targets],
+		"Percent Target", [Temp % to Target],
+		"Target_Prime", [Scorecard Target (PRIME)],
+		"Denominator", [Scorecard Denominator],
+		"Numerator", [Scorecard Numerator],
+		"Disaggregation_Boy", [Scorecard Disaggregation Boy<18],
+		"Disaggregation_Men", [Scorecard Disaggregation Men>18],
+		"Disaggregation_Girl", [Scorecard Disaggregation Girl<18],
+		"Disaggregation_Women", [Scorecard Disaggregation Women>18],
+		"Disaggregation_Other_Less_18", [Scorecard Disaggregation Other Gender<18],
+		"Disaggregation_Other_Grater_18", [Scorecard Disaggregation Other Gender>18],
+		"Disaggregation_Unknown", [Scorecard Disaggregation Unknown],
+		"Baseline", [Scorecard Baseline],
+		"Baseline Year", [Scorecard Baseline Year],
+		"BG_Color", [Scorecard BG Color],
+		"Font_Color", [Scorecard Font Color],
+		"Actual BG Color", [Scorecard Actual BG Color],
+		"PMT Indicator Status", [Scorecard Status]
+	)
+	ORDER BY 'PMT Milestone'[PMT Scorecard ID]

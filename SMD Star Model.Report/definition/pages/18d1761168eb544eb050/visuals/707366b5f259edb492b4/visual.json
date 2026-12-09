@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "707366b5f259edb492b4",
+  "position": {
+    "x": 1048.8669142464967,
+    "y": 572.42647058823536,
+    "z": 6000,
+    "height": 363.46291866028713,
+    "width": 736.866862851907,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Income Type",
+    "groupMode": "ScaleMode"
+  }
+}

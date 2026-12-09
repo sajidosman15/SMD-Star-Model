@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0bde66ccccc6ce7896cd",
+  "displayName": "PRIME Tooltip",
+  "displayOption": "FitToPage",
+  "height": 600,
+  "width": 600,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

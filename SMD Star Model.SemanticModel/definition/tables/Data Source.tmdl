@@ -1,0 +1,77 @@
+table 'Data Source'
+	isHidden
+	lineageTag: 39cc833c-7acd-443d-a4e6-b7fd60046941
+
+	column SL
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 36bcabee-b791-47ec-86ea-95808df1a760
+		summarizeBy: sum
+		sourceColumn: SL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Source'
+		dataType: string
+		isHidden
+		lineageTag: 04962ece-bd61-4b7b-819d-7b7d6b25dd3f
+		summarizeBy: none
+		sourceColumn: Data Source
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Source Type'
+		dataType: string
+		isHidden
+		lineageTag: c8897f22-09eb-4f68-8ea9-fb35daafa810
+		summarizeBy: none
+		sourceColumn: Data Source Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		isHidden
+		lineageTag: 25f88329-bce5-4379-8e1e-4b71e75888ab
+		summarizeBy: none
+		sourceColumn: Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Updated'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 7d360223-f80c-4207-88c4-e9b3b16c25ad
+		summarizeBy: none
+		sourceColumn: Last Updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Source' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "Data%20Source%20List.xlsx"), null, true),
+				    DataSource_Table = Source{[Item="DataSource",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(DataSource_Table,{{"SL", Int64.Type}, {"Data Source", type text}, {"Data Source Type", type text}, {"Description", type text}, {"Last Updated", type datetime}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

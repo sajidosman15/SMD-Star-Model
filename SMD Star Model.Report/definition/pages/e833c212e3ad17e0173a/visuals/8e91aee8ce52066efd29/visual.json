@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "8e91aee8ce52066efd29",
+  "position": {
+    "x": 180.1755789227258,
+    "y": 100,
+    "z": 7000,
+    "height": 170.99999999999997,
+    "width": 279.63374379204652,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Report Type",
+    "groupMode": "ScaleMode"
+  }
+}

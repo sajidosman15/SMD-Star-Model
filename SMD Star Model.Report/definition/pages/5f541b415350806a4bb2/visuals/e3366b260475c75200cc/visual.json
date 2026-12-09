@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "e3366b260475c75200cc",
+  "position": {
+    "x": 180,
+    "y": 283,
+    "z": 2000,
+    "height": 2979,
+    "width": 280.42426087580031,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Sidebar",
+    "groupMode": "ScaleMode"
+  }
+}

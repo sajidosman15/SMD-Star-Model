@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "21bde7612d0482aab7f1",
+  "position": {
+    "x": 13.401481472460659,
+    "y": 495.99464486194961,
+    "z": 4000,
+    "height": 409.55056179775283,
+    "width": 1461.3784896310888,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Enabler Progress",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "a29da8efd435117cdde8"
+}

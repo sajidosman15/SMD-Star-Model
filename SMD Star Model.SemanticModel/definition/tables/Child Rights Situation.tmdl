@@ -1,0 +1,63 @@
+table 'Child Rights Situation'
+	isHidden
+	lineageTag: b5dde401-a90e-437c-a5dc-ffae66d267b8
+
+	column StrategyPeriod
+		dataType: string
+		lineageTag: 52a64862-b1a0-4523-9fd9-165c912e3430
+		summarizeBy: none
+		sourceColumn: StrategyPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfficeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bcee6e5-20f7-43c9-a42f-f5ec28b5edf7
+		summarizeBy: count
+		sourceColumn: OfficeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfficeName
+		dataType: string
+		lineageTag: fbfc0d9d-116c-4387-8519-bc019f9ae7f5
+		summarizeBy: none
+		sourceColumn: OfficeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChildRightSituationDescription
+		dataType: string
+		lineageTag: 588487ed-7892-4a3d-b9c0-e06ee9f5be9c
+		summarizeBy: none
+		sourceColumn: ChildRightSituationDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChildRightSituationAddedOn
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6a4a444c-1e18-40ec-9670-38a5c8e5281e
+		summarizeBy: none
+		sourceColumn: ChildRightSituationAddedOn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Child Rights Situation' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+				    olap_child_rights_situation = Source{[Schema="olap",Item="child_rights_situation"]}[Data]
+				in
+				    olap_child_rights_situation
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

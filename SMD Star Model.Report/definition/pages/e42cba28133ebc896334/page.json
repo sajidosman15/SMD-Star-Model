@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e42cba28133ebc896334",
+  "displayName": "Strategy Tooltip",
+  "displayOption": "FitToPage",
+  "height": 600,
+  "width": 600,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

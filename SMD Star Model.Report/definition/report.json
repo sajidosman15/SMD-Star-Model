@@ -1,0 +1,1107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU10",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom7094608580922342.json",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "004237db0d45cb0e83f5",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country"
+              }
+            },
+            "Property": "CountryName"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "Country",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "i"
+                              }
+                            },
+                            "Property": "CountryName"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'SCI Centre'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "8afd176278b994ea47fc",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Project"
+              }
+            },
+            "Property": "Project Delivery Start Date Check"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "Project",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Project Delivery Start Date Check"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "98cdf52f268cd5665781",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Project"
+              }
+            },
+            "Property": "Project End Date Check"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "Project",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Project End Date Check"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "40db61c25b1219085dc2",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PRIME Indicator"
+              }
+            },
+            "Property": "Indicator_State"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "PRIME Indicator",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "i"
+                          }
+                        },
+                        "Property": "Indicator_State"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Approved'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Archived'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "a20155265c9021bce938",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PRIME Indicator"
+              }
+            },
+            "Property": "Mapping Key"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "PRIME Indicator",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "i"
+                              }
+                            },
+                            "Property": "Mapping Key"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "PowerSlicerA96234ADB8D143D1837FEC426BB34781",
+    "SmartFilterBySQLBI1458262140625",
+    "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "PBI_CV_9272D058_BEA0_476A_B090_A712545F92FA"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU10",
+          "path": "BaseThemes/CY25SU10.json",
+          "type": "BaseTheme"
+        },
+        {
+          "name": "usa.states.topo",
+          "path": "Shapemaps/usa.states.topo.json",
+          "type": "ShapeMap"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "arrow5547345114136853.png",
+          "path": "arrow5547345114136853.png",
+          "type": "Image"
+        },
+        {
+          "name": "close04398578267545683.png",
+          "path": "close04398578267545683.png",
+          "type": "Image"
+        },
+        {
+          "name": "Container626106688617184.png",
+          "path": "Container626106688617184.png",
+          "type": "Image"
+        },
+        {
+          "name": "Custom7094608580922342.json",
+          "path": "Custom7094608580922342.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Enablers_(country_and_global)1536837245868813.png",
+          "path": "Enablers_(country_and_global)1536837245868813.png",
+          "type": "Image"
+        },
+        {
+          "name": "Goals_(country_and_global)32770299953514936.png",
+          "path": "Goals_(country_and_global)32770299953514936.png",
+          "type": "Image"
+        },
+        {
+          "name": "Group_1505823187985091641.png",
+          "path": "Group_1505823187985091641.png",
+          "type": "Image"
+        },
+        {
+          "name": "hint28015401209217394.png",
+          "path": "hint28015401209217394.png",
+          "type": "Image"
+        },
+        {
+          "name": "hint30856477524910786.png",
+          "path": "hint30856477524910786.png",
+          "type": "Image"
+        },
+        {
+          "name": "hint4758560827885904.png",
+          "path": "hint4758560827885904.png",
+          "type": "Image"
+        },
+        {
+          "name": "hint4955783285915365.png",
+          "path": "hint4955783285915365.png",
+          "type": "Image"
+        },
+        {
+          "name": "hint6006166101829258.png",
+          "path": "hint6006166101829258.png",
+          "type": "Image"
+        },
+        {
+          "name": "hint6397795615107043.png",
+          "path": "hint6397795615107043.png",
+          "type": "Image"
+        },
+        {
+          "name": "hint6931175889836554.png",
+          "path": "hint6931175889836554.png",
+          "type": "Image"
+        },
+        {
+          "name": "hint8349978381306205.png",
+          "path": "hint8349978381306205.png",
+          "type": "Image"
+        },
+        {
+          "name": "Icon_(1)5177957138426.png",
+          "path": "Icon_(1)5177957138426.png",
+          "type": "Image"
+        },
+        {
+          "name": "Icon_(2)18768779331449115.png",
+          "path": "Icon_(2)18768779331449115.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_399419358970324145.png",
+          "path": "image_399419358970324145.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_403519511876919452.png",
+          "path": "image_403519511876919452.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_4118830042596290286.png",
+          "path": "image_4118830042596290286.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_4239531122901935223.png",
+          "path": "image_4239531122901935223.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_44605904830235109.png",
+          "path": "image_44605904830235109.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_45672053852753207.png",
+          "path": "image_45672053852753207.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_46_(1)8204573467928302.png",
+          "path": "image_46_(1)8204573467928302.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_476874305084272088.png",
+          "path": "image_476874305084272088.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_488138541154713392.png",
+          "path": "image_488138541154713392.png",
+          "type": "Image"
+        },
+        {
+          "name": "information8890606910467829.png",
+          "path": "information8890606910467829.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(1)36542809180351055.png",
+          "path": "output-onlinepngtools_(1)36542809180351055.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(1)9095824008202661.png",
+          "path": "output-onlinepngtools_(1)9095824008202661.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(10)02757799257628235.png",
+          "path": "output-onlinepngtools_(10)02757799257628235.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(10)11298076661507106.png",
+          "path": "output-onlinepngtools_(10)11298076661507106.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(10)44795373903863334.png",
+          "path": "output-onlinepngtools_(10)44795373903863334.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(10)9740625029783245.png",
+          "path": "output-onlinepngtools_(10)9740625029783245.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(11)06008633088935511.png",
+          "path": "output-onlinepngtools_(11)06008633088935511.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(11)5252172177236163.png",
+          "path": "output-onlinepngtools_(11)5252172177236163.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(11)7585454845484635.png",
+          "path": "output-onlinepngtools_(11)7585454845484635.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(12)07232802381017345.png",
+          "path": "output-onlinepngtools_(12)07232802381017345.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(12)7608130472108935.png",
+          "path": "output-onlinepngtools_(12)7608130472108935.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(12)7691383289121284.png",
+          "path": "output-onlinepngtools_(12)7691383289121284.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(13)9300988784611256.png",
+          "path": "output-onlinepngtools_(13)9300988784611256.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(13)9389198409725746.png",
+          "path": "output-onlinepngtools_(13)9389198409725746.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(14)31897850000335326.png",
+          "path": "output-onlinepngtools_(14)31897850000335326.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(15)0350415922610251.png",
+          "path": "output-onlinepngtools_(15)0350415922610251.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(15)5116171614944163.png",
+          "path": "output-onlinepngtools_(15)5116171614944163.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(15)6956266630495468.png",
+          "path": "output-onlinepngtools_(15)6956266630495468.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(16)27490447779132077.png",
+          "path": "output-onlinepngtools_(16)27490447779132077.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(16)42062099814716714.png",
+          "path": "output-onlinepngtools_(16)42062099814716714.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(17)9712879307014851.png",
+          "path": "output-onlinepngtools_(17)9712879307014851.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(18)27894232232264515.png",
+          "path": "output-onlinepngtools_(18)27894232232264515.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(19)4732353076881892.png",
+          "path": "output-onlinepngtools_(19)4732353076881892.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(2)39494790199957075.png",
+          "path": "output-onlinepngtools_(2)39494790199957075.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(2)46814463796849426.png",
+          "path": "output-onlinepngtools_(2)46814463796849426.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(20)21022647803080252.png",
+          "path": "output-onlinepngtools_(20)21022647803080252.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(21)13806769410463926.png",
+          "path": "output-onlinepngtools_(21)13806769410463926.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(21)1810107328783993.png",
+          "path": "output-onlinepngtools_(21)1810107328783993.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(21)37041365683650274.png",
+          "path": "output-onlinepngtools_(21)37041365683650274.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(23)278063372973653.png",
+          "path": "output-onlinepngtools_(23)278063372973653.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(23)3858289508178522.png",
+          "path": "output-onlinepngtools_(23)3858289508178522.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(23)8396175223831744.png",
+          "path": "output-onlinepngtools_(23)8396175223831744.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(24)40979336699420454.png",
+          "path": "output-onlinepngtools_(24)40979336699420454.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(24)5672291952894101.png",
+          "path": "output-onlinepngtools_(24)5672291952894101.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(24)9510187427747222.png",
+          "path": "output-onlinepngtools_(24)9510187427747222.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(25)014165181218206646.png",
+          "path": "output-onlinepngtools_(25)014165181218206646.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(25)25792353372273147.png",
+          "path": "output-onlinepngtools_(25)25792353372273147.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(25)32948876660060744.png",
+          "path": "output-onlinepngtools_(25)32948876660060744.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(25)33317896110462164.png",
+          "path": "output-onlinepngtools_(25)33317896110462164.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(25)3577924402886936.png",
+          "path": "output-onlinepngtools_(25)3577924402886936.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(26)020051787594286608.png",
+          "path": "output-onlinepngtools_(26)020051787594286608.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(26)23832667108406358.png",
+          "path": "output-onlinepngtools_(26)23832667108406358.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(26)379143195227866.png",
+          "path": "output-onlinepngtools_(26)379143195227866.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(26)7935672878827745.png",
+          "path": "output-onlinepngtools_(26)7935672878827745.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(26)8011483562830338.png",
+          "path": "output-onlinepngtools_(26)8011483562830338.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(26)8780892705512663.png",
+          "path": "output-onlinepngtools_(26)8780892705512663.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(27)3410519886050043.png",
+          "path": "output-onlinepngtools_(27)3410519886050043.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(27)6731947175378458.png",
+          "path": "output-onlinepngtools_(27)6731947175378458.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(28)16233891407322087.png",
+          "path": "output-onlinepngtools_(28)16233891407322087.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(28)8359323808785374.png",
+          "path": "output-onlinepngtools_(28)8359323808785374.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(28)8881831890943109.png",
+          "path": "output-onlinepngtools_(28)8881831890943109.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(28)9798149018853632.png",
+          "path": "output-onlinepngtools_(28)9798149018853632.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(29)20074061856327785.png",
+          "path": "output-onlinepngtools_(29)20074061856327785.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(29)27142261537039614.png",
+          "path": "output-onlinepngtools_(29)27142261537039614.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(29)42218280629893556.png",
+          "path": "output-onlinepngtools_(29)42218280629893556.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(29)858172545839275.png",
+          "path": "output-onlinepngtools_(29)858172545839275.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(3)5137039581365846.png",
+          "path": "output-onlinepngtools_(3)5137039581365846.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(30)39342958115618964.png",
+          "path": "output-onlinepngtools_(30)39342958115618964.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(30)5605102708810863.png",
+          "path": "output-onlinepngtools_(30)5605102708810863.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(30)9362311569080268.png",
+          "path": "output-onlinepngtools_(30)9362311569080268.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(31)837411284700684.png",
+          "path": "output-onlinepngtools_(31)837411284700684.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(32)677755465096574.png",
+          "path": "output-onlinepngtools_(32)677755465096574.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(4)15067410332382813.png",
+          "path": "output-onlinepngtools_(4)15067410332382813.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(4)9256944313355451.png",
+          "path": "output-onlinepngtools_(4)9256944313355451.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(5)2598811063064427.png",
+          "path": "output-onlinepngtools_(5)2598811063064427.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(5)567317082968018.png",
+          "path": "output-onlinepngtools_(5)567317082968018.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(5)5818159875048121.png",
+          "path": "output-onlinepngtools_(5)5818159875048121.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(52)6065382282904449.png",
+          "path": "output-onlinepngtools_(52)6065382282904449.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(52)9813315538009961.png",
+          "path": "output-onlinepngtools_(52)9813315538009961.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(53)6008446986527478.png",
+          "path": "output-onlinepngtools_(53)6008446986527478.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(53)8694246355903521.png",
+          "path": "output-onlinepngtools_(53)8694246355903521.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(56)4498825892439373.png",
+          "path": "output-onlinepngtools_(56)4498825892439373.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(6)014365175853512935.png",
+          "path": "output-onlinepngtools_(6)014365175853512935.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(6)21589275724041967.png",
+          "path": "output-onlinepngtools_(6)21589275724041967.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(6)3734581149929056.png",
+          "path": "output-onlinepngtools_(6)3734581149929056.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(62)05418640436316757.png",
+          "path": "output-onlinepngtools_(62)05418640436316757.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(67)4293126348689006.png",
+          "path": "output-onlinepngtools_(67)4293126348689006.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(68)9330987317650751.png",
+          "path": "output-onlinepngtools_(68)9330987317650751.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(7)7326968058153709.png",
+          "path": "output-onlinepngtools_(7)7326968058153709.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(7)9057679085182323.png",
+          "path": "output-onlinepngtools_(7)9057679085182323.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(7)937112567063355.png",
+          "path": "output-onlinepngtools_(7)937112567063355.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(70)32235970789026447.png",
+          "path": "output-onlinepngtools_(70)32235970789026447.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(71)6042176169991019.png",
+          "path": "output-onlinepngtools_(71)6042176169991019.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(72)10312396474528684.png",
+          "path": "output-onlinepngtools_(72)10312396474528684.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(76)28603337388582084.png",
+          "path": "output-onlinepngtools_(76)28603337388582084.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(8)2672485388985346.png",
+          "path": "output-onlinepngtools_(8)2672485388985346.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(8)36384361851052527.png",
+          "path": "output-onlinepngtools_(8)36384361851052527.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(9)1693188898683643.png",
+          "path": "output-onlinepngtools_(9)1693188898683643.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(9)20041689705574084.png",
+          "path": "output-onlinepngtools_(9)20041689705574084.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools_(9)41118984847553686.png",
+          "path": "output-onlinepngtools_(9)41118984847553686.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools5062564927237476.png",
+          "path": "output-onlinepngtools5062564927237476.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools5250968928618225.png",
+          "path": "output-onlinepngtools5250968928618225.png",
+          "type": "Image"
+        },
+        {
+          "name": "output-onlinepngtools6384519605031693.png",
+          "path": "output-onlinepngtools6384519605031693.png",
+          "type": "Image"
+        },
+        {
+          "name": "pin6334071396039508.png",
+          "path": "pin6334071396039508.png",
+          "type": "Image"
+        },
+        {
+          "name": "PRIME_graphs_(global)08526860845523643.png",
+          "path": "PRIME_graphs_(global)08526860845523643.png",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md10711705042834063.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md10711705042834063.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md18526529370574263.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md18526529370574263.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md5141825505333515.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md5141825505333515.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md5237068694096858.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md5237068694096858.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md6168267015562655.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md6168267015562655.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md6440283074675444.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md6440283074675444.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md689851223178161.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md689851223178161.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md7759650882946616.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md7759650882946616.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md8093861983486738.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md8093861983486738.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md8625374936153514.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md8625374936153514.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_23-10-2025_11140_md9170042630561425.jpeg",
+          "path": "Screenshot_23-10-2025_11140_md9170042630561425.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "scus-logo4769702811507448.png",
+          "path": "scus-logo4769702811507448.png",
+          "type": "Image"
+        },
+        {
+          "name": "world11791156946648385.png",
+          "path": "world11791156946648385.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "queryLimitOption": "None",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}

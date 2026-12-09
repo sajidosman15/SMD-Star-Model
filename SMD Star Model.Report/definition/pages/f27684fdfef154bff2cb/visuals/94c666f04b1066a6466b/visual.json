@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "94c666f04b1066a6466b",
+  "position": {
+    "x": 983.73044998017838,
+    "y": 76,
+    "z": 4000,
+    "height": 425,
+    "width": 495,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Funding",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "ee73308a3120b4f789d7"
+}
