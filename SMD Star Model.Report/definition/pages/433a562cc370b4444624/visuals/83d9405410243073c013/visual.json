@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Dynamic PMT Indicators Count"
+                  "Property": "Scorecard # Indicators (Status Slicer)"
                 }
               },
-              "queryRef": "_Measures.Dynamic PMT Indicators Count",
-              "nativeQueryRef": "# Indicators",
+              "queryRef": "_Measures.Scorecard # Indicators (Status Slicer)",
+              "nativeQueryRef": "Scorecard # Indicators (Status Slicer)",
               "displayName": "# Indicators"
             }
           ]
@@ -62,7 +62,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Dynamic PMT Indicators Count"
+                "Property": "Scorecard # Indicators (Status Slicer)"
               }
             },
             "direction": "Descending"
@@ -864,7 +864,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp On Track"
+            "Property": "Scorecard # On Track"
           }
         },
         "type": "Advanced",
@@ -880,7 +880,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp In Progress"
+            "Property": "Scorecard # In Progress"
           }
         },
         "type": "Advanced",
@@ -896,7 +896,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Off Track"
+            "Property": "Scorecard # Off Track"
           }
         },
         "type": "Advanced",
@@ -912,7 +912,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Actual Entered but no Target"
+            "Property": "Scorecard # Actual Entered but no Target"
           }
         },
         "type": "Advanced",
@@ -928,7 +928,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp In Use in Project(s), no Actuals"
+            "Property": "Scorecard # In Use in Project(s), no Actuals"
           }
         },
         "type": "Advanced",
@@ -944,7 +944,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Indicator not currently in use"
+            "Property": "Scorecard # Indicator not currently in use"
           }
         },
         "type": "Advanced",

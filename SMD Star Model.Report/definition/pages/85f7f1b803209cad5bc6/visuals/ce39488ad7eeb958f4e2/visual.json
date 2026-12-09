@@ -57,11 +57,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp On Track"
+                  "Property": "Scorecard # On Track"
                 }
               },
-              "queryRef": "_Measures.Temp On Track",
-              "nativeQueryRef": "Indicators On Track",
+              "queryRef": "_Measures.Scorecard # On Track",
+              "nativeQueryRef": "Scorecard # On Track",
               "displayName": "Indicators On Track"
             }
           ]
@@ -271,7 +271,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp On Track"
+            "Property": "Scorecard # On Track"
           }
         },
         "type": "Advanced"

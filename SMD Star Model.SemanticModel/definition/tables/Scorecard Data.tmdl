@@ -1,0 +1,259 @@
+table 'Scorecard Data'
+	isHidden
+	lineageTag: 3b0309aa-dda8-4c09-af2e-2b4d8cf20c74
+
+	column 'PMT Scorecard ID'
+		dataType: string
+		isHidden
+		lineageTag: c2172d5d-1698-4e48-96b8-ab1d75aadd03
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [PMT Scorecard ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47aabc0f-09e6-4bef-b889-0ec66a64198d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Strategic Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual
+		dataType: double
+		isHidden
+		lineageTag: 91f3b40b-abc3-4fd1-917d-f58026e1ff96
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Actual]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target PMT'
+		dataType: double
+		isHidden
+		lineageTag: a6af4974-f086-4363-913a-724911c5bb8c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Target PMT]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target PRIME'
+		dataType: double
+		isHidden
+		lineageTag: 6eb49cd2-3361-4c5f-ac3c-97854d204429
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Target PRIME]
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% to Target'
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 495bb4e5-0ab8-4b0d-ba38-2a7dae32d6a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [% to Target]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Numerator
+		dataType: double
+		isHidden
+		lineageTag: 2b0c49bf-fa25-4399-9bc6-3c3210f3413b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Numerator]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Denominator
+		dataType: double
+		isHidden
+		lineageTag: 0fe456fd-3ea9-4873-8c1d-f0142f2fa442
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Denominator]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Boy<18
+		dataType: double
+		isHidden
+		lineageTag: 35b3c0bf-b5a0-4e43-9d87-cbdf457e91fc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Boy<18]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Girl<18
+		dataType: double
+		isHidden
+		lineageTag: 7690419b-d6b3-46bf-a421-c91f200d183a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Girl<18]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Men>18
+		dataType: double
+		isHidden
+		lineageTag: 7c676b99-8626-48c4-bddb-ead7aead2d02
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Men>18]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Women>18
+		dataType: double
+		isHidden
+		lineageTag: e6c7e97f-a635-41a3-86bc-1be0b1c51e7b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Women>18]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Other Gender<18'
+		dataType: double
+		isHidden
+		lineageTag: a869045c-6432-411e-92ef-9853e403ea0a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Other Gender<18]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Other Gender>18'
+		dataType: double
+		isHidden
+		lineageTag: 642c7187-2782-4eaa-bfd1-9a4a1c4dc307
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Other Gender>18]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unknown
+		dataType: double
+		isHidden
+		lineageTag: 38878c52-048b-474a-85cd-e0105a613c53
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Unknown]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Source'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48298d56-36ce-4ab2-a9c8-833800f7665d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Actual Source]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Projects Using GI'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbcb5c60-3eca-481d-8abe-2630f48bb49f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Projects Using GI]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		isHidden
+		lineageTag: 48f18a6c-c412-4bee-b71c-4e8582b28140
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Scorecard Data' = calculated
+		mode: import
+		source =
+				-- Pre-combined PRIME + PMT results per PMT Scorecard ID and Strategic Year.
+				-- Same query the old Power Automate flow ran for PMT PRIME Result.csv, now computed inside the model at refresh.
+				-- PMT-wins, overlap (MAX within SI and project), % numerator/denominator and disaggregation all come from the
+				-- existing measures, so the business rules live in one place.
+				-- A calculated table does not see report filters, so the report-level filters are repeated here.
+				VAR Core =
+				    CALCULATETABLE (
+				        SUMMARIZECOLUMNS (
+				            'PMT Milestone'[PMT Scorecard ID],
+				            'Year'[Strategic Year],
+				            "@Count", DISTINCTCOUNTNOBLANK ( 'PMT Milestone'[PMT Scorecard ID] ), -- keeps every ID x year
+				            "@Actual", [Actual - Latest Value (Prime & PMT)],
+				            "@TargetPMT", [Strategic Goal Target (PMT)],
+				            "@TargetPRIME", [Target - Latest Value (YTD) (Prime)],
+				            "@Numerator", [Aggregated Actual Percent Numerator (PRIME & PMT)],
+				            "@Denominator", [Aggregated Actual Percent Denominator (PRIME & PMT)],
+				            "@Boy", [Disaggregation Boy<18 (Prime & PMT)],
+				            "@Girl", [Disaggregation Girl<18 (Prime & PMT)],
+				            "@Men", [Disaggregation Men>18 (Prime & PMT)],
+				            "@Women", [Disaggregation Women>18 (Prime & PMT)],
+				            "@OtherU18", [Disaggregation Other Gender<18 (Prime & PMT)],
+				            "@OtherO18", [Disaggregation Other Gender>18 (Prime & PMT)],
+				            "@Unknown", [Disaggregation Unknown (Prime)],
+				            "@ActualSource", [Actual Value Data Source],
+				            "@Projects", [# Projects in Prime Using a GI]
+				        ),
+				        'Project'[Project Delivery Start Date Check] = TRUE (),
+				        'Project'[Project End Date Check] = TRUE (),
+				        'PRIME Indicator'[Indicator_State] IN { "Approved", "Archived" },
+				        NOT ISBLANK ( 'PRIME Indicator'[Mapping Key] ),
+				        NOT 'Country'[CountryName] IN { BLANK (), "SCI Centre" }
+				    )
+				VAR WithPct =
+				    ADDCOLUMNS ( Core, "@Pct", DIVIDE ( [@Actual], [@TargetPMT] ) )
+				RETURN
+				    SELECTCOLUMNS (
+				        WithPct,
+				        "PMT Scorecard ID", 'PMT Milestone'[PMT Scorecard ID],
+				        "Strategic Year", 'Year'[Strategic Year],
+				        "Actual", [@Actual],
+				        "Target PMT", [@TargetPMT],
+				        "Target PRIME", [@TargetPRIME],
+				        "% to Target", [@Pct],
+				        "Numerator", [@Numerator],
+				        "Denominator", [@Denominator],
+				        "Boy<18", [@Boy],
+				        "Girl<18", [@Girl],
+				        "Men>18", [@Men],
+				        "Women>18", [@Women],
+				        "Other Gender<18", [@OtherU18],
+				        "Other Gender>18", [@OtherO18],
+				        "Unknown", [@Unknown],
+				        "Actual Source", [@ActualSource],
+				        "Projects Using GI", [@Projects],
+				        "Status",
+				            SWITCH (
+				                TRUE (),
+				                [@Pct] >= 0.95 || ( NOT ISBLANK ( [@Actual] ) && [@TargetPMT] == 0 ), "On Track",
+				                [@Pct] >= 0.70, "In Progress",
+				                NOT ISBLANK ( [@Pct] ), "Off Track",
+				                NOT ISBLANK ( [@Actual] ) && ISBLANK ( [@TargetPMT] ), "Actual Entered but no Target",
+				                ISBLANK ( [@Actual] ) && NOT ISBLANK ( [@Projects] ), "In Use in Project(s), no Actuals",
+				                "Indicator not currently in use"
+				            )
+				    )
+
+	annotation PBI_Id = 06262b698c9c4b61812693d2b064f9d2
+

@@ -696,7 +696,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp On Track"
+                      "Property": "Scorecard # On Track"
                     }
                   },
                   "howCreated": 0
@@ -711,7 +711,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Progress"
+                      "Property": "Scorecard # In Progress"
                     }
                   },
                   "howCreated": 0
@@ -726,7 +726,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Off Track"
+                      "Property": "Scorecard # Off Track"
                     }
                   },
                   "howCreated": 0
@@ -741,7 +741,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Actual Entered but no Target"
+                      "Property": "Scorecard # Actual Entered but no Target"
                     }
                   },
                   "howCreated": 0
@@ -756,7 +756,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Use in Project(s), no Actuals"
+                      "Property": "Scorecard # In Use in Project(s), no Actuals"
                     }
                   },
                   "howCreated": 0
@@ -771,7 +771,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Indicator not currently in use"
+                      "Property": "Scorecard # Indicator not currently in use"
                     }
                   },
                   "howCreated": 0
@@ -2422,7 +2422,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp On Track"
+                      "Property": "Scorecard # On Track"
                     }
                   },
                   "howCreated": 0
@@ -2437,7 +2437,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Progress"
+                      "Property": "Scorecard # In Progress"
                     }
                   },
                   "howCreated": 0
@@ -2452,7 +2452,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Off Track"
+                      "Property": "Scorecard # Off Track"
                     }
                   },
                   "howCreated": 0
@@ -2467,7 +2467,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Actual Entered but no Target"
+                      "Property": "Scorecard # Actual Entered but no Target"
                     }
                   },
                   "howCreated": 0
@@ -2482,7 +2482,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Use in Project(s), no Actuals"
+                      "Property": "Scorecard # In Use in Project(s), no Actuals"
                     }
                   },
                   "howCreated": 0
@@ -2497,7 +2497,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Indicator not currently in use"
+                      "Property": "Scorecard # Indicator not currently in use"
                     }
                   },
                   "howCreated": 0
@@ -2669,7 +2669,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp On Track"
+                      "Property": "Scorecard # On Track"
                     }
                   },
                   "howCreated": 0
@@ -2684,7 +2684,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Progress"
+                      "Property": "Scorecard # In Progress"
                     }
                   },
                   "howCreated": 0
@@ -2699,7 +2699,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Off Track"
+                      "Property": "Scorecard # Off Track"
                     }
                   },
                   "howCreated": 0
@@ -2714,7 +2714,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Actual Entered but no Target"
+                      "Property": "Scorecard # Actual Entered but no Target"
                     }
                   },
                   "howCreated": 0
@@ -2729,7 +2729,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Use in Project(s), no Actuals"
+                      "Property": "Scorecard # In Use in Project(s), no Actuals"
                     }
                   },
                   "howCreated": 0
@@ -2744,7 +2744,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Indicator not currently in use"
+                      "Property": "Scorecard # Indicator not currently in use"
                     }
                   },
                   "howCreated": 0
@@ -5307,7 +5307,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp On Track"
+                      "Property": "Scorecard # On Track"
                     }
                   },
                   "howCreated": 0
@@ -5322,7 +5322,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Progress"
+                      "Property": "Scorecard # In Progress"
                     }
                   },
                   "howCreated": 0
@@ -5337,7 +5337,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Off Track"
+                      "Property": "Scorecard # Off Track"
                     }
                   },
                   "howCreated": 0
@@ -5352,7 +5352,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Actual Entered but no Target"
+                      "Property": "Scorecard # Actual Entered but no Target"
                     }
                   },
                   "howCreated": 0
@@ -5367,7 +5367,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Use in Project(s), no Actuals"
+                      "Property": "Scorecard # In Use in Project(s), no Actuals"
                     }
                   },
                   "howCreated": 0
@@ -5382,7 +5382,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Indicator not currently in use"
+                      "Property": "Scorecard # Indicator not currently in use"
                     }
                   },
                   "howCreated": 0

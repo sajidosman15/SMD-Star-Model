@@ -83,4 +83,5 @@ ref table 'Funding Office'
 ref table 'PRIME Refresh'
 ref table 'Fact PRIME Result'
 ref table 'Fact PRIME Disaggregation'
+ref table 'Scorecard Data'
 

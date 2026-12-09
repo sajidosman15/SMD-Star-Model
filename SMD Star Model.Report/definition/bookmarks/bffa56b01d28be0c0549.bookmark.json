@@ -1045,7 +1045,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "PMT Table Row Visible"
+                      "Property": "Scorecard Row Visible (Status Slicer)"
                     }
                   },
                   "howCreated": 1
@@ -1075,7 +1075,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Sum Results"
+                      "Property": "Scorecard Result"
                     }
                   },
                   "howCreated": 0
@@ -1240,7 +1240,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp % to Target"
+                      "Property": "Scorecard % to Target"
                     }
                   },
                   "howCreated": 0
@@ -1255,7 +1255,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2025 Target (PMT)"
+                      "Property": "Scorecard 2025 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -1270,7 +1270,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2026 Target (PMT)"
+                      "Property": "Scorecard 2026 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -1285,7 +1285,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2027 Target (PMT)"
+                      "Property": "Scorecard 2027 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -1444,7 +1444,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "PMT Table Row Visible"
+                      "Property": "Scorecard Row Visible (Status Slicer)"
                     }
                   },
                   "howCreated": 1
@@ -1524,7 +1524,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Sum Results"
+                      "Property": "Scorecard Result"
                     }
                   },
                   "howCreated": 0
@@ -1704,7 +1704,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp % to Target"
+                      "Property": "Scorecard % to Target"
                     }
                   },
                   "howCreated": 0
@@ -1719,7 +1719,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2025 Target (PMT)"
+                      "Property": "Scorecard 2025 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -1734,7 +1734,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2026 Target (PMT)"
+                      "Property": "Scorecard 2026 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -1749,7 +1749,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2027 Target (PMT)"
+                      "Property": "Scorecard 2027 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -1986,7 +1986,7 @@
                                     "Source": "m1"
                                   }
                                 },
-                                "Property": "PMT Table Row Visible"
+                                "Property": "Scorecard Row Visible (Status Slicer)"
                               }
                             },
                             "Right": {
@@ -2006,7 +2006,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "PMT Table Row Visible"
+                      "Property": "Scorecard Row Visible (Status Slicer)"
                     }
                   },
                   "howCreated": 1
@@ -2021,7 +2021,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "PMT Table Row Visible"
+                      "Property": "Scorecard Row Visible (Status Slicer)"
                     }
                   },
                   "howCreated": 1
@@ -2101,7 +2101,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Sum Results"
+                      "Property": "Scorecard Result"
                     }
                   },
                   "howCreated": 0
@@ -2116,7 +2116,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Sum PMT Targets"
+                      "Property": "Scorecard Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -2131,7 +2131,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp % to Target"
+                      "Property": "Scorecard % to Target"
                     }
                   },
                   "howCreated": 0
@@ -2146,7 +2146,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2025 Target (PMT)"
+                      "Property": "Scorecard 2025 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -2161,7 +2161,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2026 Target (PMT)"
+                      "Property": "Scorecard 2026 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -2176,7 +2176,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Strategic Goal 2027 Target (PMT)"
+                      "Property": "Scorecard 2027 Target (PMT)"
                     }
                   },
                   "howCreated": 0
@@ -2575,7 +2575,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp On Track"
+                      "Property": "Scorecard # On Track"
                     }
                   },
                   "howCreated": 1
@@ -2590,7 +2590,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Progress"
+                      "Property": "Scorecard # In Progress"
                     }
                   },
                   "howCreated": 1
@@ -2605,7 +2605,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Off Track"
+                      "Property": "Scorecard # Off Track"
                     }
                   },
                   "howCreated": 1
@@ -2620,7 +2620,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Actual Entered but no Target"
+                      "Property": "Scorecard # Actual Entered but no Target"
                     }
                   },
                   "howCreated": 1
@@ -2635,7 +2635,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Use in Project(s), no Actuals"
+                      "Property": "Scorecard # In Use in Project(s), no Actuals"
                     }
                   },
                   "howCreated": 1
@@ -2650,7 +2650,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Indicator not currently in use"
+                      "Property": "Scorecard # Indicator not currently in use"
                     }
                   },
                   "howCreated": 1
@@ -2680,7 +2680,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Dynamic PMT Indicators Count"
+                      "Property": "Scorecard # Indicators (Status Slicer)"
                     }
                   },
                   "howCreated": 0
@@ -2700,7 +2700,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Dynamic PMT Indicators Count"
+                      "Property": "Scorecard # Indicators (Status Slicer)"
                     }
                   }
                 }
@@ -3636,7 +3636,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp On Track"
+                      "Property": "Scorecard # On Track"
                     }
                   },
                   "howCreated": 1
@@ -3651,7 +3651,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Progress"
+                      "Property": "Scorecard # In Progress"
                     }
                   },
                   "howCreated": 1
@@ -3666,7 +3666,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Off Track"
+                      "Property": "Scorecard # Off Track"
                     }
                   },
                   "howCreated": 1
@@ -3681,7 +3681,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Actual Entered but no Target"
+                      "Property": "Scorecard # Actual Entered but no Target"
                     }
                   },
                   "howCreated": 1
@@ -3696,7 +3696,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp In Use in Project(s), no Actuals"
+                      "Property": "Scorecard # In Use in Project(s), no Actuals"
                     }
                   },
                   "howCreated": 1
@@ -3711,7 +3711,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Temp Indicator not currently in use"
+                      "Property": "Scorecard # Indicator not currently in use"
                     }
                   },
                   "howCreated": 1
@@ -3741,7 +3741,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Dynamic PMT Indicators Count"
+                      "Property": "Scorecard # Indicators (Status Slicer)"
                     }
                   },
                   "howCreated": 0

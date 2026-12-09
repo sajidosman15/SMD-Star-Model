@@ -13,5 +13,6 @@
     "displayName": "outcome show",
     "groupMode": "ScaleMode"
   },
-  "parentGroupName": "7724cc5f0cccb3802246"
+  "parentGroupName": "7724cc5f0cccb3802246",
+  "isHidden": true
 }

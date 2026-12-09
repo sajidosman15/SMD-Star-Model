@@ -44,7 +44,7 @@
               },
               "queryRef": "Country Goal.Strategic goals",
               "nativeQueryRef": "Goal",
-              "active": false,
+              "active": true,
               "displayName": "Goal"
             },
             {
@@ -60,7 +60,7 @@
               },
               "queryRef": "PMT Milestone.HumanitarianText",
               "nativeQueryRef": "Context",
-              "active": false,
+              "active": true,
               "displayName": "Context"
             },
             {
@@ -76,7 +76,7 @@
               },
               "queryRef": "PMT Milestone.Strategy Indicator ID",
               "nativeQueryRef": "Strategy Indicator ID",
-              "active": false,
+              "active": true,
               "displayName": "Strategy Indicator ID"
             },
             {
@@ -92,7 +92,7 @@
               },
               "queryRef": "PMT Milestone.PMT Indicator Name",
               "nativeQueryRef": "Indicator",
-              "active": false,
+              "active": true,
               "displayName": "Indicator"
             },
             {
@@ -108,7 +108,7 @@
               },
               "queryRef": "PMT Milestone.CountryIndex",
               "nativeQueryRef": "#",
-              "active": false,
+              "active": true,
               "displayName": "#"
             }
           ]
@@ -143,11 +143,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Sum Results"
+                  "Property": "Scorecard Result"
                 }
               },
-              "queryRef": "_Measures.Temp Sum Results",
-              "nativeQueryRef": "Result",
+              "queryRef": "_Measures.Scorecard Result",
+              "nativeQueryRef": "Scorecard Result",
               "displayName": "Result"
             },
             {
@@ -158,11 +158,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Sum PMT Targets"
+                  "Property": "Scorecard Target (PMT)"
                 }
               },
-              "queryRef": "_Measures.Temp Sum PMT Targets",
-              "nativeQueryRef": "Target",
+              "queryRef": "_Measures.Scorecard Target (PMT)",
+              "nativeQueryRef": "Scorecard Target (PMT)",
               "displayName": "Target"
             },
             {
@@ -173,11 +173,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp % to Target"
+                  "Property": "Scorecard % to Target"
                 }
               },
-              "queryRef": "_Measures.Temp % to Target",
-              "nativeQueryRef": "% to Target",
+              "queryRef": "_Measures.Scorecard % to Target",
+              "nativeQueryRef": "Scorecard % to Target",
               "displayName": "% to Target"
             },
             {
@@ -188,11 +188,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Strategic Goal 2025 Target (PMT)"
+                  "Property": "Scorecard 2025 Target (PMT)"
                 }
               },
-              "queryRef": "_Measures.Temp Strategic Goal 2025 Target (PMT)",
-              "nativeQueryRef": "2025 Target",
+              "queryRef": "_Measures.Scorecard 2025 Target (PMT)",
+              "nativeQueryRef": "Scorecard 2025 Target (PMT)",
               "displayName": "2025 Target"
             },
             {
@@ -203,11 +203,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Strategic Goal 2026 Target (PMT)"
+                  "Property": "Scorecard 2026 Target (PMT)"
                 }
               },
-              "queryRef": "_Measures.Temp Strategic Goal 2026 Target (PMT)",
-              "nativeQueryRef": "2026 Target",
+              "queryRef": "_Measures.Scorecard 2026 Target (PMT)",
+              "nativeQueryRef": "Scorecard 2026 Target (PMT)",
               "displayName": "2026 Target"
             },
             {
@@ -218,11 +218,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Strategic Goal 2027 Target (PMT)"
+                  "Property": "Scorecard 2027 Target (PMT)"
                 }
               },
-              "queryRef": "_Measures.Temp Strategic Goal 2027 Target (PMT)",
-              "nativeQueryRef": "2027 Target",
+              "queryRef": "_Measures.Scorecard 2027 Target (PMT)",
+              "nativeQueryRef": "Scorecard 2027 Target (PMT)",
               "displayName": "2027 Target"
             }
           ]
@@ -385,7 +385,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Temp % to Target"
+            "metadata": "_Measures.Scorecard % to Target"
           }
         },
         {
@@ -415,7 +415,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Temp Sum Results"
+            "metadata": "_Measures.Scorecard Result"
           }
         }
       ],
@@ -874,7 +874,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Sum Results"
+            "metadata": "_Measures.Scorecard Result"
           }
         },
         {
@@ -888,7 +888,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Sum PMT Targets"
+            "metadata": "_Measures.Scorecard Target (PMT)"
           }
         },
         {
@@ -902,7 +902,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp % to Target"
+            "metadata": "_Measures.Scorecard % to Target"
           }
         },
         {
@@ -916,7 +916,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Strategic Goal 2025 Target (PMT)"
+            "metadata": "_Measures.Scorecard 2025 Target (PMT)"
           }
         },
         {
@@ -930,7 +930,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Strategic Goal 2026 Target (PMT)"
+            "metadata": "_Measures.Scorecard 2026 Target (PMT)"
           }
         },
         {
@@ -944,7 +944,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Strategic Goal 2027 Target (PMT)"
+            "metadata": "_Measures.Scorecard 2027 Target (PMT)"
           }
         },
         {
@@ -1426,7 +1426,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Outcome Indicators'"
+                          "Value": "'Milestone'"
                         }
                       }
                     ]
@@ -1463,10 +1463,44 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "PMT Table Row Visible"
+            "Property": "Scorecard Row Visible (Status Slicer)"
           }
         },
         "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m1",
+              "Entity": "_Measures",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m1"
+                        }
+                      },
+                      "Property": "Scorecard Row Visible (Status Slicer)"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "User"
       },
       {
@@ -1479,7 +1513,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "PMT Table Row Visible"
+            "Property": "Scorecard Row Visible (Status Slicer)"
           }
         },
         "type": "Advanced",
@@ -1560,7 +1594,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Sum Results"
+            "Property": "Scorecard Result"
           }
         },
         "type": "Advanced"
@@ -1575,7 +1609,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Sum PMT Targets"
+            "Property": "Scorecard Target (PMT)"
           }
         },
         "type": "Advanced"
@@ -1590,7 +1624,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp % to Target"
+            "Property": "Scorecard % to Target"
           }
         },
         "type": "Advanced"
@@ -1605,7 +1639,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Strategic Goal 2025 Target (PMT)"
+            "Property": "Scorecard 2025 Target (PMT)"
           }
         },
         "type": "Advanced"
@@ -1620,7 +1654,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Strategic Goal 2026 Target (PMT)"
+            "Property": "Scorecard 2026 Target (PMT)"
           }
         },
         "type": "Advanced"
@@ -1635,7 +1669,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Strategic Goal 2027 Target (PMT)"
+            "Property": "Scorecard 2027 Target (PMT)"
           }
         },
         "type": "Advanced"
@@ -1656,6 +1690,5 @@
       }
     ],
     "filterSortOrder": "Custom"
-  },
-  "isHidden": true
+  }
 }

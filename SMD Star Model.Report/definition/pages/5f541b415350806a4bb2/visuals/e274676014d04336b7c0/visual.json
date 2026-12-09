@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp On Track"
+                  "Property": "Scorecard # On Track"
                 }
               },
-              "queryRef": "_Measures.Temp On Track",
-              "nativeQueryRef": "On Track",
+              "queryRef": "_Measures.Scorecard # On Track",
+              "nativeQueryRef": "Scorecard # On Track",
               "displayName": "On Track"
             },
             {
@@ -38,11 +38,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp In Progress"
+                  "Property": "Scorecard # In Progress"
                 }
               },
-              "queryRef": "_Measures.Temp In Progress",
-              "nativeQueryRef": "In Progress",
+              "queryRef": "_Measures.Scorecard # In Progress",
+              "nativeQueryRef": "Scorecard # In Progress",
               "displayName": "In Progress"
             },
             {
@@ -53,11 +53,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Off Track"
+                  "Property": "Scorecard # Off Track"
                 }
               },
-              "queryRef": "_Measures.Temp Off Track",
-              "nativeQueryRef": "Off Track",
+              "queryRef": "_Measures.Scorecard # Off Track",
+              "nativeQueryRef": "Scorecard # Off Track",
               "displayName": "Off Track"
             },
             {
@@ -68,11 +68,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Actual Entered but no Target"
+                  "Property": "Scorecard # Actual Entered but no Target"
                 }
               },
-              "queryRef": "_Measures.Temp Actual Entered but no Target",
-              "nativeQueryRef": "Actual Entered but no Target",
+              "queryRef": "_Measures.Scorecard # Actual Entered but no Target",
+              "nativeQueryRef": "Scorecard # Actual Entered but no Target",
               "displayName": "Actual Entered but no Target"
             },
             {
@@ -83,11 +83,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp In Use in Project(s), no Actuals"
+                  "Property": "Scorecard # In Use in Project(s), no Actuals"
                 }
               },
-              "queryRef": "_Measures.Temp In Use in Project(s), no Actuals",
-              "nativeQueryRef": "In Use in Project(s), no Actuals",
+              "queryRef": "_Measures.Scorecard # In Use in Project(s), no Actuals",
+              "nativeQueryRef": "Scorecard # In Use in Project(s), no Actuals",
               "displayName": "In Use in Project(s), no Actuals"
             },
             {
@@ -98,11 +98,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Indicator not currently in use"
+                  "Property": "Scorecard # Indicator not currently in use"
                 }
               },
-              "queryRef": "_Measures.Temp Indicator not currently in use",
-              "nativeQueryRef": "Indicator not currently in use",
+              "queryRef": "_Measures.Scorecard # Indicator not currently in use",
+              "nativeQueryRef": "Scorecard # Indicator not currently in use",
               "displayName": "Indicator not currently in use"
             }
           ]
@@ -264,7 +264,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Off Track"
+            "metadata": "_Measures.Scorecard # Off Track"
           }
         },
         {
@@ -283,7 +283,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Indicator not currently in use"
+            "metadata": "_Measures.Scorecard # Indicator not currently in use"
           }
         }
       ],
@@ -401,7 +401,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp On Track"
+            "metadata": "_Measures.Scorecard # On Track"
           }
         },
         {
@@ -419,7 +419,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp In Progress"
+            "metadata": "_Measures.Scorecard # In Progress"
           }
         },
         {
@@ -437,7 +437,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Off Track"
+            "metadata": "_Measures.Scorecard # Off Track"
           }
         },
         {
@@ -455,7 +455,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Actual Entered but no Target"
+            "metadata": "_Measures.Scorecard # Actual Entered but no Target"
           }
         },
         {
@@ -473,7 +473,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp In Use in Project(s), no Actuals"
+            "metadata": "_Measures.Scorecard # In Use in Project(s), no Actuals"
           }
         },
         {
@@ -491,7 +491,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Indicator not currently in use"
+            "metadata": "_Measures.Scorecard # Indicator not currently in use"
           }
         }
       ],
@@ -689,7 +689,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp On Track"
+            "Property": "Scorecard # On Track"
           }
         },
         "type": "Advanced"
@@ -704,7 +704,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp In Progress"
+            "Property": "Scorecard # In Progress"
           }
         },
         "type": "Advanced"
@@ -719,7 +719,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Off Track"
+            "Property": "Scorecard # Off Track"
           }
         },
         "type": "Advanced"
@@ -734,7 +734,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Actual Entered but no Target"
+            "Property": "Scorecard # Actual Entered but no Target"
           }
         },
         "type": "Advanced"
@@ -749,7 +749,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp In Use in Project(s), no Actuals"
+            "Property": "Scorecard # In Use in Project(s), no Actuals"
           }
         },
         "type": "Advanced"
@@ -764,7 +764,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Indicator not currently in use"
+            "Property": "Scorecard # Indicator not currently in use"
           }
         },
         "type": "Advanced"

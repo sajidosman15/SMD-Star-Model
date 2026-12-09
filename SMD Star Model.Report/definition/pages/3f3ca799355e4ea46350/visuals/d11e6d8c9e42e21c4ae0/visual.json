@@ -141,11 +141,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Sum Results"
+                  "Property": "Scorecard Result"
                 }
               },
-              "queryRef": "_Measures.Temp Sum Results",
-              "nativeQueryRef": "Result",
+              "queryRef": "_Measures.Scorecard Result",
+              "nativeQueryRef": "Scorecard Result",
               "displayName": "Result"
             },
             {
@@ -156,11 +156,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Temp Sum PMT Targets"
+                  "Property": "Scorecard Target (PMT)"
                 }
               },
-              "queryRef": "_Measures.Temp Sum PMT Targets",
-              "nativeQueryRef": "Target",
+              "queryRef": "_Measures.Scorecard Target (PMT)",
+              "nativeQueryRef": "Scorecard Target (PMT)",
               "displayName": "Target"
             },
             {
@@ -171,11 +171,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Target Population"
+                  "Property": "Aggregated Actual Percent Denominator (PRIME)"
                 }
               },
-              "queryRef": "_Measures.Target Population",
-              "nativeQueryRef": "Target Population",
+              "queryRef": "_Measures.Aggregated Actual Percent Denominator (PRIME)",
+              "nativeQueryRef": "Aggregated Actual Percent Denominator (PRIME)",
               "displayName": "Target Population"
             }
           ]
@@ -446,7 +446,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Temp Sum Results"
+            "metadata": "_Measures.Scorecard Result"
           }
         }
       ],
@@ -3247,7 +3247,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Target Population"
+            "metadata": "_Measures.Aggregated Actual Percent Denominator (PRIME)"
           }
         },
         {
@@ -3359,7 +3359,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Sum Results"
+            "metadata": "_Measures.Scorecard Result"
           }
         },
         {
@@ -3373,7 +3373,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Temp Sum PMT Targets"
+            "metadata": "_Measures.Scorecard Target (PMT)"
           }
         }
       ],
@@ -3755,7 +3755,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Target Population"
+            "Property": "Aggregated Actual Percent Denominator (PRIME)"
           }
         },
         "type": "Advanced"
@@ -3880,7 +3880,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Sum Results"
+            "Property": "Scorecard Result"
           }
         },
         "type": "Advanced"
@@ -3895,7 +3895,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Temp Sum PMT Targets"
+            "Property": "Scorecard Target (PMT)"
           }
         },
         "type": "Advanced"

@@ -298,7 +298,7 @@ table _Measures
 	measure 'HTML Strategic Goal Bar Chart' =
 			VAR TotalNumber = [# PMT Indicators]
 			VAR CategoryName = SELECTEDVALUE('Country Goal'[Strategic goals])
-			VAR AchievedNumber = [Temp On Track]
+			VAR AchievedNumber = [Scorecard # On Track]
 			VAR MAXGoalValue = [Max Value for Strategic Goal]
 			VAR Width = 595
 			VAR TotalBoxWidth = DIVIDE(TotalNumber, MAXGoalValue, 0) * Width
@@ -364,7 +364,7 @@ table _Measures
 			    SourceType,
 			    "Manual", MAX ( 'Data Source'[Last Updated] ),
 			    "API", MAX ( 'Last refresh'[Last refreshed date and time]),
-			    "Semantic Model", [LastRefresh],
+			    "Semantic Model", MAX ( 'PRIME Refresh'[LastRefresh] ),
 			    BLANK ()
 			)
 		formatString: General Date
@@ -377,91 +377,34 @@ table _Measures
 		displayFolder: Enabler Scorecard Data
 		lineageTag: e36bc127-b4ba-44c7-995b-1b5d683c399b
 
-	measure '2025 Target Enabler Scorecard' =
-			CALCULATE(
-			    SUM('Enabler Scorecard Data'[Target]),
-			    'Enabler Scorecard Data'[Year] = 2025,
-			    REMOVEFILTERS('Year'[Strategic Year])
-			)
-		displayFolder: Enabler Scorecard Data
-		lineageTag: fb9afe0e-89cc-403c-a76c-6cce16b474c5
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure '2025 Target Enabler Scorecard Display' =
-			VAR _value =
-			    [2025 Target Enabler Scorecard]
-			VAR _dataFormat =
-			    MAX ('Enabler Scorecard Data'[Data Format] )
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( SUM ( 'Enabler Scorecard Data'[Target] ), 'Enabler Scorecard Data'[Year] = 2025, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF (
-			            _dataFormat = "Percent",
-			            FORMAT ( _value, "0" ) & "%",
-			            _value
-			        )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Enabler Scorecard Data
 		lineageTag: cae7b00e-6f78-4c6f-9330-f5560c03f616
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure '2026 Target Enabler Scorecard' =
-			CALCULATE(
-			    SUM('Enabler Scorecard Data'[Target]),
-			    'Enabler Scorecard Data'[Year] = 2026,
-			    REMOVEFILTERS('Year'[Strategic Year])
-			)
-		displayFolder: Enabler Scorecard Data
-		lineageTag: f6b582f4-ac25-4b3d-ae29-dc28d6e98719
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure '2026 Target Enabler Scorecard Display' =
-			VAR _value =
-			    [2026 Target Enabler Scorecard]
-			VAR _dataFormat =
-			    MAX ('Enabler Scorecard Data'[Data Format] )
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( SUM ( 'Enabler Scorecard Data'[Target] ), 'Enabler Scorecard Data'[Year] = 2026, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF (
-			            _dataFormat = "Percent",
-			            FORMAT ( _value, "0" ) & "%",
-			            _value
-			        )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Enabler Scorecard Data
 		lineageTag: 1b5bd772-638b-4033-b6b1-3a05a35fc478
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure '2027 Target Enabler Scorecard' =
-			CALCULATE(
-			    SUM('Enabler Scorecard Data'[Target]),
-			    'Enabler Scorecard Data'[Year] = 2027,
-			    REMOVEFILTERS('Year'[Strategic Year])
-			)
-		displayFolder: Enabler Scorecard Data
-		lineageTag: 5305b3a5-7a70-48cc-b66c-fc32484d10a1
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure '2027 Target Enabler Scorecard Display' =
-			VAR _value =
-			    [2027 Target Enabler Scorecard]
-			VAR _dataFormat =
-			    MAX ('Enabler Scorecard Data'[Data Format] )
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( SUM ( 'Enabler Scorecard Data'[Target] ), 'Enabler Scorecard Data'[Year] = 2027, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF (
-			            _dataFormat = "Percent",
-			            FORMAT ( _value, "0" ) & "%",
-			            _value
-			        )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Enabler Scorecard Data
 		lineageTag: 6ae5f34a-6018-478b-81cb-9db33df8f614
 
@@ -636,91 +579,34 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Enabler 2025 Target' =
-			CALCULATE(
-			    SUM('Enablers Data'[Target]),
-			    'Enablers Data'[Strategic Year] = 2025,
-			    REMOVEFILTERS('Year'[Strategic Year])
-			)
-		displayFolder: Enablers Data
-		lineageTag: 5dd3b336-181d-4deb-bcb9-eaa8de37147a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Enabler 2025 Target (PMT)' =
-			VAR _value =
-			    [Enabler 2025 Target]
-			VAR _dataFormat =
-			    MAX ('Enablers Data'[Data Format] )
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( SUM ( 'Enablers Data'[Target] ), 'Enablers Data'[Strategic Year] = 2025, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF (
-			            _dataFormat = "Percent",
-			            FORMAT ( _value, "0" ) & "%",
-			            _value
-			        )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Enablers Data
 		lineageTag: b95e8905-1d52-4ffe-af4f-dec410776358
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Enabler 2026 Target' =
-			CALCULATE(
-			    SUM('Enablers Data'[Target]),
-			    'Enablers Data'[Strategic Year] = 2026,
-			    REMOVEFILTERS('Year'[Strategic Year])
-			)
-		displayFolder: Enablers Data
-		lineageTag: 46e7e4be-9825-4b77-8d4f-3bec31623e7c
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Enabler 2026 Target (PMT)' =
-			VAR _value =
-			    [Enabler 2026 Target]
-			VAR _dataFormat =
-			    MAX ('Enablers Data'[Data Format] )
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( SUM ( 'Enablers Data'[Target] ), 'Enablers Data'[Strategic Year] = 2026, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF (
-			            _dataFormat = "Percent",
-			            FORMAT ( _value, "0" ) & "%",
-			            _value
-			        )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Enablers Data
 		lineageTag: fa7896d8-b960-472a-b23b-0359ae729ed0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Enabler 2027 Target' =
-			CALCULATE(
-			    SUM('Enablers Data'[Target]),
-			    'Enablers Data'[Strategic Year] = 2027,
-			    REMOVEFILTERS('Year'[Strategic Year])
-			)
-		displayFolder: Enablers Data
-		lineageTag: 87dcda61-51a8-48cc-adc3-b0918636212f
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Enabler 2027 Target (PMT)' =
-			VAR _value =
-			    [Enabler 2027 Target]
-			VAR _dataFormat =
-			    MAX ('Enablers Data'[Data Format] )
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( SUM ( 'Enablers Data'[Target] ), 'Enablers Data'[Strategic Year] = 2027, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF (
-			            _dataFormat = "Percent",
-			            FORMAT ( _value, "0" ) & "%",
-			            _value
-			        )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Enablers Data
 		lineageTag: 3aecbf8c-9a75-4901-bcd7-475761bc1e38
 
@@ -1054,44 +940,6 @@ table _Measures
 		displayFolder: Enablers\2. Enabler Bar Chart
 		lineageTag: 9a3792a8-a608-485a-89f4-74c97e7fee0e
 
-	measure 'BG Color Strategic Goal Target Achieved' =
-			VAR _val = [% Target Achieved (Prime/PMT)]
-			VAR _target = [Target (Prime/PMT)]
-			VAR _actual = [Actual (Prime/PMT)]
-			VAR UsedInPrime = [# Projects in Prime Using a GI]
-			
-			VAR bg_color = IF(
-			    _val >= 0.95 || (NOT (ISBLANK(_actual)) && _target == 0), "#015C61",
-			    IF(
-			        _val >= 0.70 && _val < 0.95, "#00A6B5",
-			        IF(
-			            NOT ISBLANK(_val) && _val < 0.70, "#8FDDE7",
-			            IF(
-			                NOT ISBLANK(_actual) && ISBLANK(_target), "#71401B",
-			                IF(
-			                    ISBLANK(_actual) && NOT ISBLANK(UsedInPrime), "#CD8D4F",
-			                    "#EEDFC2"
-			                )
-			            )
-			        )
-			    )
-			)
-			
-			RETURN bg_color
-		displayFolder: Fact PMT Result
-		lineageTag: 81c9e7de-0cec-4903-aebe-7deb13b00997
-
-	measure 'Font Color Strategic Goal Target Achieved' =
-			VAR _val = [% Target Achieved (Prime/PMT)]
-			RETURN
-			    IF(
-			        _val < 0.7,
-			        "#000000",
-			        "#FFFFFF"
-			    )
-		displayFolder: Fact PMT Result
-		lineageTag: 83f8fa95-dd0b-428b-94bf-b9df9bc1a108
-
 	measure '% Target Achieved (Prime/PMT)' = ```
 			VAR ActualVSTarget = 
 			    SUMMARIZECOLUMNS(
@@ -1194,164 +1042,159 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Boy<18 (PMT)' = SUM('Fact PMT Result'[Boy<18])
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
-		lineageTag: 8e243e87-8772-4ba9-980a-1f3c0589f975
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Boy<18 (Prime & PMT)' = ```
-			VAR SummaryTable = 
-					ADDCOLUMNS(
-						SUMMARIZECOLUMNS(
-							'Country'[Country Name Mapped Prime],
-							'Country Indicator'[Mapping Key],
-							"Actual_Prime", [Disaggregation Boy<18 (Prime)],
-							"Actual_PMT", [Disaggregation Boy<18 (PMT)]
-						),
-						"Actual_Prime_and_PMT", COALESCE([Actual_PMT],[Actual_Prime])
-					)
-			
-			RETURN SUMX(SummaryTable,[Actual_Prime_and_PMT])
-			```
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
+	measure 'Disaggregation Boy<18 (Prime & PMT)' =
+			-- PMT wins: per country + mapping key take the PMT value, else PRIME (Number or Percent).
+			VAR SummaryTable =
+			    ADDCOLUMNS (
+			        SUMMARIZECOLUMNS (
+			            'Country'[Country Name Mapped Prime],
+			            'Country Indicator'[Mapping Key],
+			            "@Prime",
+			                CALCULATE (
+			                    COALESCE (
+			                        [PRIME Disaggregation Number SL],
+			                        DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] )
+			                    ),
+			                    'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18"
+			                ),
+			            "@PMT", SUM ( 'Fact PMT Result'[Boy<18] )
+			        ),
+			        "@Value", COALESCE ( [@PMT], [@Prime] )
+			    )
+			RETURN
+			    SUMX ( SummaryTable, [@Value] )
+		displayFolder: Disaggregation\Boy<18
 		lineageTag: bd588ee6-9d54-46fb-88a9-92a544625173
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Girl<18 (PMT)' = SUM('Fact PMT Result'[Girl<18])
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
-		lineageTag: a08ec439-f98b-4acd-8386-31623cdbc56f
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Girl<18 (Prime & PMT)' = ```
-			VAR SummaryTable = 
-					ADDCOLUMNS(
-						SUMMARIZECOLUMNS(
-							'Country'[Country Name Mapped Prime],
-							'Country Indicator'[Mapping Key],
-							"Actual_Prime", [Disaggregation Girl<18 (Prime)],
-							"Actual_PMT", [Disaggregation Girl<18 (PMT)]
-						),
-						"Actual_Prime_and_PMT", COALESCE([Actual_PMT],[Actual_Prime])
-					)
-			
-			RETURN SUMX(SummaryTable,[Actual_Prime_and_PMT])
-			```
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
+	measure 'Disaggregation Girl<18 (Prime & PMT)' =
+			-- PMT wins: per country + mapping key take the PMT value, else PRIME (Number or Percent).
+			VAR SummaryTable =
+			    ADDCOLUMNS (
+			        SUMMARIZECOLUMNS (
+			            'Country'[Country Name Mapped Prime],
+			            'Country Indicator'[Mapping Key],
+			            "@Prime",
+			                CALCULATE (
+			                    COALESCE (
+			                        [PRIME Disaggregation Number SL],
+			                        DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] )
+			                    ),
+			                    'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18"
+			                ),
+			            "@PMT", SUM ( 'Fact PMT Result'[Girl<18] )
+			        ),
+			        "@Value", COALESCE ( [@PMT], [@Prime] )
+			    )
+			RETURN
+			    SUMX ( SummaryTable, [@Value] )
+		displayFolder: Disaggregation\Girl<18
 		lineageTag: e97bcfe9-c89b-460b-b0b3-4206f71b1ef1
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Men>18 (PMT)' = SUM('Fact PMT Result'[Men>18])
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
-		lineageTag: 82945d25-e11c-4c5d-be96-3ba04e4be28d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Men>18 (Prime & PMT)' = ```
-			VAR SummaryTable = 
-					ADDCOLUMNS(
-						SUMMARIZECOLUMNS(
-							'Country'[Country Name Mapped Prime],
-							'Country Indicator'[Mapping Key],
-							"Actual_Prime", [Disaggregation Men>18 (Prime)],
-							"Actual_PMT", [Disaggregation Men>18 (PMT)]
-						),
-						"Actual_Prime_and_PMT", COALESCE([Actual_PMT],[Actual_Prime])
-					)
-			
-			RETURN SUMX(SummaryTable,[Actual_Prime_and_PMT])
-			```
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
+	measure 'Disaggregation Men>18 (Prime & PMT)' =
+			-- PMT wins: per country + mapping key take the PMT value, else PRIME (Number or Percent).
+			VAR SummaryTable =
+			    ADDCOLUMNS (
+			        SUMMARIZECOLUMNS (
+			            'Country'[Country Name Mapped Prime],
+			            'Country Indicator'[Mapping Key],
+			            "@Prime",
+			                CALCULATE (
+			                    COALESCE (
+			                        [PRIME Disaggregation Number SL],
+			                        DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] )
+			                    ),
+			                    'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18"
+			                ),
+			            "@PMT", SUM ( 'Fact PMT Result'[Men>18] )
+			        ),
+			        "@Value", COALESCE ( [@PMT], [@Prime] )
+			    )
+			RETURN
+			    SUMX ( SummaryTable, [@Value] )
+		displayFolder: Disaggregation\Men>18
 		lineageTag: c76bdada-6255-4bd6-a63b-d811b05ee03c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Other Gender<18 (PMT)' = SUM('Fact PMT Result'[Other Gender<18])
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
-		lineageTag: 0de49ed1-83ae-4c73-ba21-3500d5c474a6
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Other Gender<18 (Prime & PMT)' = ```
-			VAR SummaryTable = 
-					ADDCOLUMNS(
-						SUMMARIZECOLUMNS(
-							'Country'[Country Name Mapped Prime],
-							'Country Indicator'[Mapping Key],
-							"Actual_Prime", [Disaggregation Other Gender<18 (Prime)],
-							"Actual_PMT", [Disaggregation Other Gender<18 (PMT)]
-						),
-						"Actual_Prime_and_PMT", COALESCE([Actual_PMT],[Actual_Prime])
-					)
-			
-			RETURN SUMX(SummaryTable,[Actual_Prime_and_PMT])
-			```
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
+	measure 'Disaggregation Other Gender<18 (Prime & PMT)' =
+			-- PMT wins: per country + mapping key take the PMT value, else PRIME (Number or Percent).
+			VAR SummaryTable =
+			    ADDCOLUMNS (
+			        SUMMARIZECOLUMNS (
+			            'Country'[Country Name Mapped Prime],
+			            'Country Indicator'[Mapping Key],
+			            "@Prime",
+			                CALCULATE (
+			                    COALESCE (
+			                        [PRIME Disaggregation Number SL],
+			                        DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] )
+			                    ),
+			                    'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18"
+			                ),
+			            "@PMT", SUM ( 'Fact PMT Result'[Other Gender<18] )
+			        ),
+			        "@Value", COALESCE ( [@PMT], [@Prime] )
+			    )
+			RETURN
+			    SUMX ( SummaryTable, [@Value] )
+		displayFolder: Disaggregation\Other Gender<18
 		lineageTag: 2185a8c5-2692-4233-850c-8d3c22d988f4
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Other Gender>18 (PMT)' = SUM('Fact PMT Result'[Other Gender>18])
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
-		lineageTag: d33e3ccf-9087-4787-bb46-d6cd6bea0461
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Other Gender>18 (Prime & PMT)' = ```
-			VAR SummaryTable = 
-					ADDCOLUMNS(
-						SUMMARIZECOLUMNS(
-							'Country'[Country Name Mapped Prime],
-							'Country Indicator'[Mapping Key],
-							"Actual_Prime", [Disaggregation Other Gender>18 (Prime)],
-							"Actual_PMT", [Disaggregation Other Gender>18 (PMT)]
-						),
-						"Actual_Prime_and_PMT", COALESCE([Actual_PMT],[Actual_Prime])
-					)
-			
-			RETURN SUMX(SummaryTable,[Actual_Prime_and_PMT])
-			```
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
+	measure 'Disaggregation Other Gender>18 (Prime & PMT)' =
+			-- PMT wins: per country + mapping key take the PMT value, else PRIME (Number or Percent).
+			VAR SummaryTable =
+			    ADDCOLUMNS (
+			        SUMMARIZECOLUMNS (
+			            'Country'[Country Name Mapped Prime],
+			            'Country Indicator'[Mapping Key],
+			            "@Prime",
+			                CALCULATE (
+			                    COALESCE (
+			                        [PRIME Disaggregation Number SL],
+			                        DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] )
+			                    ),
+			                    'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18"
+			                ),
+			            "@PMT", SUM ( 'Fact PMT Result'[Other Gender>18] )
+			        ),
+			        "@Value", COALESCE ( [@PMT], [@Prime] )
+			    )
+			RETURN
+			    SUMX ( SummaryTable, [@Value] )
+		displayFolder: Disaggregation\Other Gender>18
 		lineageTag: adb07b53-0f0a-403f-9c35-70208cc35fe3
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Women>18 (PMT)' = SUM('Fact PMT Result'[Women>18])
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
-		lineageTag: eca63c5f-e85a-4b42-9d16-7b884ec3ec25
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Women>18 (Prime & PMT)' = ```
-			VAR SummaryTable = 
-					ADDCOLUMNS(
-						SUMMARIZECOLUMNS(
-							'Country'[Country Name Mapped Prime],
-							'Country Indicator'[Mapping Key],
-							"Actual_Prime", [Disaggregation Women>18 (Prime)],
-							"Actual_PMT", [Disaggregation Women>18 (PMT)]
-						),
-						"Actual_Prime_and_PMT", COALESCE([Actual_PMT],[Actual_Prime])
-					)
-			
-			RETURN SUMX(SummaryTable,[Actual_Prime_and_PMT])
-			```
-		displayFolder: Fact PMT Result\2. PMT Scorecard Disaggregation Measure
+	measure 'Disaggregation Women>18 (Prime & PMT)' =
+			-- PMT wins: per country + mapping key take the PMT value, else PRIME (Number or Percent).
+			VAR SummaryTable =
+			    ADDCOLUMNS (
+			        SUMMARIZECOLUMNS (
+			            'Country'[Country Name Mapped Prime],
+			            'Country Indicator'[Mapping Key],
+			            "@Prime",
+			                CALCULATE (
+			                    COALESCE (
+			                        [PRIME Disaggregation Number SL],
+			                        DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] )
+			                    ),
+			                    'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18"
+			                ),
+			            "@PMT", SUM ( 'Fact PMT Result'[Women>18] )
+			        ),
+			        "@Value", COALESCE ( [@PMT], [@Prime] )
+			    )
+			RETURN
+			    SUMX ( SummaryTable, [@Value] )
+		displayFolder: Disaggregation\Women>18
 		lineageTag: b4b36757-a5bc-42e3-a894-7d1fe5a23328
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure '% to Target' = [% Target Achieved (Prime/PMT)]
-		formatString: 0%;-0%;0%
-		displayFolder: Fact PMT Result\Mahabub
-		lineageTag: f0211427-e2e0-4a32-acdc-3667487d4fc6
-
-	measure Result = [Actual - Latest Value (Prime & PMT)]
-		displayFolder: Fact PMT Result\Mahabub
-		lineageTag: 030f719c-42e7-4312-81b2-13e0e2db5ba6
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -1364,157 +1207,17 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Number Boy<18 Strategy Level' = CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 805fd776-c8bb-469d-a3ca-d057507003cb
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Girl<18 Strategy Level' = CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 31b39e1b-a1aa-4c12-a4c7-b4012d1fa91e
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Men>18 Strategy Level' = CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: c9075347-3a2f-45c9-bbb0-0825a4860740
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Other Gender<18 Strategy Level' = CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 0d71c664-af98-449a-80dc-2bce80e6c772
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Other Gender>18 Strategy Level' = CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: b0b29765-df19-4cbd-8c79-b6bdd784934a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Unknown Strategy Level' = CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Unknown" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: ac2327ff-3e87-4f14-bfa8-23f98ff5edd5
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Women>18 Strategy Level' = CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: c049652e-3a39-4504-954c-9af913a57726
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Boy<18 Strategy Level' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 24e1d5f7-b72d-4ab4-83e9-98903f0216af
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Girl<18 Strategy Level' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 704dd8da-c033-491e-9c27-3238e47b1a67
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Men>18 Strategy Level' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: e57a0879-4681-4e84-8fdc-dfb310d96509
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Other Gender<18 Strategy Level' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 60c72e8e-0a40-455b-8da8-ee67c42357b9
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Other Gender>18 Strategy Level' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 898c624d-ca04-4d4a-a153-8f4f67eea541
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Unknown Strategy Level' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Unknown" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 531bda77-18d2-4cbe-8318-f82dcfe7f97d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Women>18 Strategy Level' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
-		displayFolder: Fact PRIME Disaggregation\3. Disaggregation Aggregation - Level 3
-		lineageTag: 2438ea89-d942-4009-a977-984e871251a6
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Boy<18 (Prime)' =
-			COALESCE(
-			    [Disaggregation Number Boy<18 Strategy Level],
-			    [Disaggregation Percent Boy<18 Strategy Level]
-			)
-		displayFolder: Fact PRIME Disaggregation\4. Disaggregation Aggregation - Level 4
-		lineageTag: 54fd1b13-8695-49d6-be60-0d398b40ac90
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Girl<18 (Prime)' =
-			COALESCE(
-			    [Disaggregation Number Girl<18 Strategy Level],
-			    [Disaggregation Percent Girl<18 Strategy Level]
-			)
-		displayFolder: Fact PRIME Disaggregation\4. Disaggregation Aggregation - Level 4
-		lineageTag: 0f3c6e5b-0f66-4be5-b2e1-2e4936d6f13d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Men>18 (Prime)' =
-			COALESCE(
-			    [Disaggregation Number Men>18 Strategy Level],
-			    [Disaggregation Percent Men>18 Strategy Level]
-			)
-		displayFolder: Fact PRIME Disaggregation\4. Disaggregation Aggregation - Level 4
-		lineageTag: f6f9f4d6-9669-4321-b2a1-98738e8befe9
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Other Gender<18 (Prime)' =
-			COALESCE(
-			    [Disaggregation Number Other Gender<18 Strategy Level],
-			    [Disaggregation Percent Other Gender<18 Strategy Level]
-			)
-		displayFolder: Fact PRIME Disaggregation\4. Disaggregation Aggregation - Level 4
-		lineageTag: 66e1a8b6-41a4-455e-a990-fff6bb3d143e
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Other Gender>18 (Prime)' =
-			COALESCE(
-			    [Disaggregation Number Other Gender>18 Strategy Level],
-			    [Disaggregation Percent Other Gender>18 Strategy Level]
-			)
-		displayFolder: Fact PRIME Disaggregation\4. Disaggregation Aggregation - Level 4
-		lineageTag: 97289e75-d36f-4eec-84d8-f29fd7a1b446
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Disaggregation Unknown (Prime)' =
-			COALESCE(
-			    [Disaggregation Number Unknown Strategy Level],
-			    [Disaggregation Percent Unknown Strategy Level]
+			-- PRIME only: results whose age/sex classification is none of the six groups
+			CALCULATE (
+			    COALESCE (
+			        [PRIME Disaggregation Number SL],
+			        DIVIDE ( [PRIME Disaggregation Percent Numerator SL], [PRIME Disaggregation Population SL] )
+			    ),
+			    'Fact PRIME Disaggregation'[Sex Age Group] = "Unknown"
 			)
-		displayFolder: Fact PRIME Disaggregation\4. Disaggregation Aggregation - Level 4
+		displayFolder: Disaggregation\Unknown
 		lineageTag: ec51014b-7bf2-421a-b671-065515244e0c
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Women>18 (Prime)' =
-			COALESCE(
-			    [Disaggregation Number Women>18 Strategy Level],
-			    [Disaggregation Percent Women>18 Strategy Level]
-			)
-		displayFolder: Fact PRIME Disaggregation\4. Disaggregation Aggregation - Level 4
-		lineageTag: dee3b524-4865-4efc-8298-fc7837b90aae
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -1613,39 +1316,21 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Aggregated Actual Number Strategy Level' = [PRIME Actual Number SL]
-		displayFolder: Fact PRIME Result\3. Strategy Aggregation - Level 3
-		lineageTag: 70118ade-0778-463e-bf19-369127810f80
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Aggregated Actual Percent Strategy Level' = DIVIDE ( [PRIME Actual Percent Numerator SL], [PRIME Population SL] )
+	measure 'Aggregated Actual Percent Strategy Level' = DIVIDE ( [PRIME Actual Percent Numerator SL], [Aggregated Actual Percent Denominator (PRIME)] )
 		displayFolder: Fact PRIME Result\3. Strategy Aggregation - Level 3
 		lineageTag: 7a7a7f43-784e-4fd0-aa68-afee05dacab9
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Aggregated Target Number Strategy Level' = [PRIME Target Number SL]
-		displayFolder: Fact PRIME Result\3. Strategy Aggregation - Level 3
-		lineageTag: 0d2eec4d-5674-4b6c-8b30-ba08121879d3
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Aggregated Target Percent Strategy Level' = DIVIDE ( [PRIME Target Percent Numerator SL], [PRIME Population SL] )
+	measure 'Aggregated Target Percent Strategy Level' = DIVIDE ( [PRIME Target Percent Numerator SL], [Aggregated Actual Percent Denominator (PRIME)] )
 		displayFolder: Fact PRIME Result\3. Strategy Aggregation - Level 3
 		lineageTag: 49c2954d-4814-4967-a31a-dd289f7682e1
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Target Population' = [PRIME Population SL]
-		displayFolder: Fact PRIME Result\3. Strategy Aggregation - Level 3
-		lineageTag: 8bdce5a4-b531-41da-ac32-5b18d4ef641b
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Actual - Latest Value (YTD) (Prime)' =
 			COALESCE(
-			    [Aggregated Actual Number Strategy Level],
+			    [Aggregated Actual Number (PRIME)],
 			    [Aggregated Actual Percent Strategy Level]
 			)
 		displayFolder: Fact PRIME Result\4. Strategy Aggregation - Level 4
@@ -1655,7 +1340,7 @@ table _Measures
 
 	measure 'Target - Latest Value (YTD) (Prime)' =
 			COALESCE(
-			    [Aggregated Target Number Strategy Level],
+			    [Aggregated Target Number (PRIME)],
 			    [Aggregated Target Percent Strategy Level]
 			)
 		displayFolder: Fact PRIME Result\4. Strategy Aggregation - Level 4
@@ -2133,66 +1818,36 @@ table _Measures
 		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
 		lineageTag: fb41cf74-29dd-442f-bdb5-b4944c00d216
 
-	measure '# Of Strategic Indicator Achieved Target' = ```
-			VAR TargetTable = 
-					ADDCOLUMNS(
-						VALUES('PMT Milestone'[PMT Scorecard ID]),
-						"Target Achieved", [% Target Achieved (Prime/PMT)]
-					)
-			
-			RETURN COUNTROWS(FILTER(TargetTable, [Target Achieved] >= 1))
-			```
+	/// Number of PMT strategy indicators at or above 100% of target.
+	measure '# Of Strategic Indicator Achieved Target' =
+			IF (
+			    [Scorecard Use Live],
+			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard % to Target] >= 1 ) ),
+			    CALCULATE (
+			        COUNTROWS ( 'Scorecard Data' ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			        'Scorecard Data'[% to Target] >= 1
+			    )
+			)
 		formatString: 0
 		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
 		lineageTag: 6e2596d6-0a31-4605-be62-a894812cae3e
 
-	measure '# Off Track PMT Strategic Indicator' = ```
-			VAR TargetTable = 
-					ADDCOLUMNS(
-						VALUES('PMT Milestone'[PMT Scorecard ID]),
-						"Target Achieved", [% Target Achieved (Prime/PMT)]
-					)
-			
-			RETURN COUNTROWS(FILTER(TargetTable, NOT ISBLANK([Target Achieved]) && [Target Achieved] < 0.70))
-			```
+	/// Kept for existing visuals. Same as Scorecard # Off Track.
+	measure '# Off Track PMT Strategic Indicator' = [Scorecard # Off Track]
 		formatString: 0
 		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
 		lineageTag: 368d3831-b978-4c56-8129-90d33d713cbf
 
-	measure '# On Going PMT Strategic Indicator' =
-			VAR TargetTable =
-			        ADDCOLUMNS(
-			            VALUES('PMT Milestone'[PMT Scorecard ID]),
-			            "Target Achieved", [% Target Achieved (Prime/PMT)]
-			        )
-			
-			RETURN COUNTROWS(
-			    FILTER(
-			        TargetTable,
-			        ([Target Achieved] >= 0.70 && [Target Achieved] < 0.95)
-			    )
-			)
+	/// Kept for existing visuals. Same as Scorecard # In Progress.
+	measure '# On Going PMT Strategic Indicator' = [Scorecard # In Progress]
 		formatString: #,0
 		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
 		lineageTag: f1b9289c-64b1-4d14-9aca-d8643b56d905
 
-	measure '# On Track PMT Strategic Indicator' = ```
-			VAR TargetTable = 
-					ADDCOLUMNS(
-						VALUES('PMT Milestone'[PMT Scorecard ID]),
-						"Target Achieved", [% Target Achieved (Prime/PMT)],
-			            "Target", [Target (Prime/PMT)],
-			            "Actual", [Actual (Prime/PMT)]
-					)
-			
-			RETURN COUNTROWS(
-			    FILTER(
-			        TargetTable, 
-			        [Target Achieved] >= 0.95 ||
-			        (NOT (ISBLANK([Actual])) && [Target] == 0)
-			    )
-			)
-			```
+	/// Kept for existing visuals. Same as Scorecard # On Track.
+	measure '# On Track PMT Strategic Indicator' = [Scorecard # On Track]
 		formatString: 0
 		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
 		lineageTag: d9586454-ee19-414b-84b8-4571a3881cf9
@@ -2213,60 +1868,23 @@ table _Measures
 		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
 		lineageTag: 8acd4aa5-9238-4eec-b9ce-6d27196d642e
 
-	measure 'Dynamic PMT Indicators Count' =
-			VAR SelectedStatus = SELECTEDVALUE('Status'[StatusName])
-			RETURN
-			IF(
-			    HASONEVALUE('Status'[StatusName]),
-			    SWITCH(
-			        SelectedStatus,
-			        "On Track", [Temp On Track],
-			        "In Progress", [Temp In Progress],
-			        "Off Track", [Temp Off Track],
-			        "Actual Entered but no Target", [Temp Actual Entered but no Target],
-			        "In Use in Project(s), no Actuals", [Temp In Use in Project(s), no Actuals],
-			        "Indicator not currently in use", [Temp Indicator not currently in use]
-			    ),
-			    SUMX(
-			        VALUES('Status'[StatusName]),
-			        SWITCH(
-			            'Status'[StatusName],
-			        "On Track", [Temp On Track],
-			        "In Progress", [Temp In Progress],
-			        "Off Track", [Temp Off Track],
-			        "Actual Entered but no Target", [Temp Actual Entered but no Target],
-			        "In Use in Project(s), no Actuals", [Temp In Use in Project(s), no Actuals],
-			        "Indicator not currently in use", [Temp Indicator not currently in use]
-			        )
+	/// Number of PMT strategy indicators in the statuses selected in the Status slicer (all statuses when none selected).
+	measure 'Scorecard # Indicators (Status Slicer)' =
+			IF (
+			    [Scorecard Use Live],
+			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] IN VALUES ( 'Status'[StatusName] ) ) ),
+			    CALCULATE (
+			        COUNTROWS ( 'Scorecard Data' ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			        TREATAS ( VALUES ( 'Status'[StatusName] ), 'Scorecard Data'[Status] )
 			    )
 			)
 		formatString: 0
-		displayFolder: PMT Scorecard Results\Yeakub
+		displayFolder: Scorecard
 		lineageTag: f19b50ff-ccab-44f1-ae49-2c38e4ee445b
 
-	measure 'PRIME Actual Number SL' =
-			-- Strategy level: SUM within a country + mapping key + project group,
-			-- MAX within the group for overlap SIs. Year = selected year (default 2025).
-			VAR _year = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			VAR _plain =
-			    CALCULATE (
-			        SUM ( 'Fact PRIME Result'[Actual - Number (YTD)] ),
-			        'Fact PRIME Result'[Data Format] = "Number",
-			        'Fact PRIME Result'[StrategyYear] = _year,
-			        'Fact PRIME Result'[Is Overlap SI] = FALSE ()
-			    )
-			VAR _overlap =
-			    CALCULATE (
-			        SUMX ( VALUES ( 'Fact PRIME Result'[Group Key] ), CALCULATE ( MAX ( 'Fact PRIME Result'[Actual - Number (YTD)] ) ) ),
-			        'Fact PRIME Result'[Data Format] = "Number",
-			        'Fact PRIME Result'[StrategyYear] = _year,
-			        'Fact PRIME Result'[Is Overlap SI] = TRUE ()
-			    )
-			RETURN
-			    _plain + _overlap
-		displayFolder: PRIME Engine
-		lineageTag: 0e175290-fe96-4a3b-857c-1daf804223cf
-
+	/// PRIME numerator for Percent SIs (in % points x population). Group ratio x group population, summed.
 	measure 'PRIME Actual Percent Numerator SL' =
 			-- Percent SIs: population = SUM(denominator) per group, MAX(denominator) for overlap SIs.
 			-- Numerator = group ratio x population. Year = selected year (default 2025).
@@ -2304,6 +1922,7 @@ table _Measures
 		displayFolder: PRIME Engine
 		lineageTag: f441b4bf-72cc-4a62-aac9-6f7d081c81b6
 
+	/// Disaggregated PRIME actual for Number SIs. Filter Sex Age Group outside to get one group.
 	measure 'PRIME Disaggregation Number SL' =
 			-- Strategy level: SUM within a country + mapping key + project group,
 			-- MAX within the group for overlap SIs. Year = selected year (default 2025).
@@ -2327,6 +1946,7 @@ table _Measures
 		displayFolder: PRIME Engine
 		lineageTag: cdfef1fd-d8ab-496f-b76b-2dd2a47c47bd
 
+	/// Disaggregated PRIME numerator for Percent SIs. Filter Sex Age Group outside.
 	measure 'PRIME Disaggregation Percent Numerator SL' =
 			-- Percent SIs: population = SUM(denominator) per group, MAX(denominator) for overlap SIs.
 			-- Numerator = group ratio x population. Year = selected year (default 2025).
@@ -2364,6 +1984,7 @@ table _Measures
 		displayFolder: PRIME Engine
 		lineageTag: 8d813d5a-f026-4995-86fc-8c7979c13bc1
 
+	/// Disaggregated PRIME population for Percent SIs. Filter Sex Age Group outside.
 	measure 'PRIME Disaggregation Population SL' =
 			-- Percent SIs: population = SUM(denominator) per group, MAX(denominator) for overlap SIs.
 			-- Numerator = group ratio x population. Year = selected year (default 2025).
@@ -2401,44 +2022,8 @@ table _Measures
 		displayFolder: PRIME Engine
 		lineageTag: 8be00404-7256-476c-af55-bc9404e8aebb
 
-	measure 'PRIME Population SL' =
-			-- Percent SIs: population = SUM(denominator) per group, MAX(denominator) for overlap SIs.
-			-- Numerator = group ratio x population. Year = selected year (default 2025).
-			VAR _year = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			VAR _numPlain =
-			    CALCULATE (
-			        SUM ( 'Fact PRIME Result'[Actual - Percent (YTD) - Numerator] ),
-			        'Fact PRIME Result'[Data Format] = "Percent",
-			        'Fact PRIME Result'[StrategyYear] = _year,
-			        'Fact PRIME Result'[Is Overlap SI] = FALSE ()
-			    )
-			VAR _popPlain =
-			    CALCULATE (
-			        SUM ( 'Fact PRIME Result'[Actual - latest value (YTD) - Denominator] ),
-			        'Fact PRIME Result'[Data Format] = "Percent",
-			        'Fact PRIME Result'[StrategyYear] = _year,
-			        'Fact PRIME Result'[Is Overlap SI] = FALSE ()
-			    )
-			VAR _overlapGroups =
-			    CALCULATETABLE (
-			        ADDCOLUMNS (
-			            VALUES ( 'Fact PRIME Result'[Group Key] ),
-			            "@num", CALCULATE ( SUM ( 'Fact PRIME Result'[Actual - Percent (YTD) - Numerator] ) ),
-			            "@den", CALCULATE ( SUM ( 'Fact PRIME Result'[Actual - latest value (YTD) - Denominator] ) ),
-			            "@pop", CALCULATE ( MAX ( 'Fact PRIME Result'[Actual - latest value (YTD) - Denominator] ) )
-			        ),
-			        'Fact PRIME Result'[Data Format] = "Percent",
-			        'Fact PRIME Result'[StrategyYear] = _year,
-			        'Fact PRIME Result'[Is Overlap SI] = TRUE ()
-			    )
-			VAR _num = _numPlain + SUMX ( _overlapGroups, DIVIDE ( [@num], [@den] ) * [@pop] )
-			VAR _pop = _popPlain + SUMX ( _overlapGroups, [@pop] )
-			RETURN
-			    _pop
-		displayFolder: PRIME Engine
-		lineageTag: 795d044f-a526-45d9-933b-262e1ad2d396
-
-	measure 'PRIME Target Number SL' =
+	/// PRIME target for Number SIs at strategy level, same grouping and overlap rule as the actual.
+	measure 'Aggregated Target Number (PRIME)' =
 			-- Strategy level: SUM within a country + mapping key + project group,
 			-- MAX within the group for overlap SIs. Year = selected year (default 2025).
 			VAR _year = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
@@ -2461,6 +2046,7 @@ table _Measures
 		displayFolder: PRIME Engine
 		lineageTag: ccfd661f-d289-4311-bde0-4be05b05dd40
 
+	/// Target version of PRIME Actual Percent Numerator SL (target % x actual population).
 	measure 'PRIME Target Percent Numerator SL' =
 			-- Percent SIs: population = SUM(denominator) per group, MAX(denominator) for overlap SIs.
 			-- Numerator = group ratio x population. Year = selected year (default 2025).
@@ -2623,7 +2209,7 @@ table _Measures
 		displayFolder: PRIME Indicator
 		lineageTag: 0106aa67-6196-4965-86bb-55a022bc6408
 
-	measure 'PMT Table Row Visible' =
+	measure 'Scorecard Row Visible (Status Slicer)' =
 			VAR CurrentStatus =
 			    IF ( HASONEVALUE ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] )
 			VAR SelectedStatuses = VALUES ( 'Status'[StatusName] )
@@ -2633,29 +2219,49 @@ table _Measures
 		displayFolder: Scorecard
 		lineageTag: 18612116-c26c-43b0-af56-df7fc4f3e082
 
-	measure 'Scorecard Actual BG Color' = IF ( [Actual Value Data Source] = 2, "#FFFF99" )
+	/// Yellow background when the actual comes from PMT.
+	measure 'Scorecard Actual BG Color' =
+			VAR ActualSource =
+			    IF (
+			        [Scorecard Use Live],
+			        [Actual Value Data Source],
+			        CALCULATE (
+			            SUM ( 'Scorecard Data'[Actual Source] ),
+			            TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			            'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			        )
+			    )
+			RETURN
+			    -- 2 = actual comes from PMT (PMT wins over PRIME)
+			    IF ( ActualSource = 2, "#FFFF99" )
 		displayFolder: Scorecard
 		lineageTag: 8726c896-cda3-4680-aeee-161c38a6077e
 
-	measure 'Scorecard BG Color' = CALCULATE ( [BG Color Strategic Goal Target Achieved] )
+	/// Background colour for a status (display only, no logic depends on it).
+	measure 'Scorecard BG Color' =
+			SWITCH (
+			    [Scorecard Status],
+			    "On Track", "#015C61",
+			    "In Progress", "#00A6B5",
+			    "Off Track", "#8FDDE7",
+			    "Actual Entered but no Target", "#71401B",
+			    "In Use in Project(s), no Actuals", "#CD8D4F",
+			    "#EEDFC2"
+			)
 		displayFolder: Scorecard
 		lineageTag: ddf3ecf3-c021-419e-bdae-4e193a4960eb
 
+	/// PMT baseline.
 	measure 'Scorecard Baseline' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Baseline (PMT)] )
-			)
+			-- One row per PMT Scorecard ID in PMT Milestone
+			SUM ( 'PMT Milestone'[Baseline] )
 		displayFolder: Scorecard
 		lineageTag: 5f6e783a-27ae-445c-a2c8-da8d2433ff19
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Scorecard Baseline Year' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Baseline Year (PMT)] )
-			)
+	/// PMT baseline year.
+	measure 'Scorecard Baseline Year' = MAX ( 'PMT Milestone'[Baseline Year] )
 		formatString: 0
 		displayFolder: Scorecard
 		lineageTag: 6ebc860d-66e2-4c49-8946-3826126506b2
@@ -2673,251 +2279,364 @@ table _Measures
 		displayFolder: Scorecard
 		lineageTag: 33419861-5c9a-4c59-9802-3288f99b3aec
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Denominator' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Aggregated Actual Percent Denominator (PRIME & PMT)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Aggregated Actual Percent Denominator (PRIME & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Denominator] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: 61286ec0-f95a-477f-a35e-a23ef3cc9b9a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Disaggregation Boy<18' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Boy<18 (Prime & PMT)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Boy<18 (Prime & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Boy<18] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: 55135945-5c56-4ac5-832b-8abdaea90830
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Disaggregation Girl<18' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Girl<18 (Prime & PMT)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Girl<18 (Prime & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Girl<18] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: fe65d6fd-1621-4764-805d-83c6d7e10b04
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Disaggregation Men>18' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Men>18 (Prime & PMT)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Men>18 (Prime & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Men>18] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: 44a349aa-7b7c-442d-b66d-18127c7a8bfe
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Disaggregation Other Gender<18' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Other Gender<18 (Prime & PMT)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Other Gender<18 (Prime & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Other Gender<18] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: dd46ce03-7f46-4970-9c42-fbab67ca4534
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Disaggregation Other Gender>18' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Other Gender>18 (Prime & PMT)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Other Gender>18 (Prime & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Other Gender>18] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: 164e6c75-cd3d-4bf1-b15a-f2f26de2073b
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Disaggregation Unknown' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Unknown (Prime)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Unknown (Prime)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Unknown] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: 7fc59e58-7f3b-4211-adf9-32d1a305696c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Disaggregation Women>18' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Women>18 (Prime & PMT)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Women>18 (Prime & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Women>18] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: 2d2c4096-d597-4520-9047-02e11eba478a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Scorecard Font Color' = CALCULATE ( [Font Color Strategic Goal Target Achieved])
+	/// Black text on light backgrounds (below 70% or blank), white otherwise.
+	measure 'Scorecard Font Color' = IF ( [Scorecard % to Target] < 0.70, "#000000", "#FFFFFF" )
 		displayFolder: Scorecard
 		lineageTag: f44e2c89-9f1e-4ccb-9394-06c425096386
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Numerator' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Aggregated Actual Percent Numerator (PRIME & PMT)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Aggregated Actual Percent Numerator (PRIME & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Numerator] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: 67b8d776-d26c-4cd7-88cb-652631b73498
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Status from data: On Track >=95% (or an actual against a target of 0), In Progress 70-95%, Off Track <70%, then the three data categories. Same rule as the Status column of Scorecard Data.
 	measure 'Scorecard Status' =
-			SWITCH (
-			    [Scorecard BG Color],
-			    "#71401B", "Actual Entered but no Target",
-			    "#00A6B5", "In Progress",
-			    "#CD8D4F", "In Use in Project(s), no Actuals",
-			    "#EEDFC2", "Indicator not currently in use",
-			    "#8FDDE7", "Off Track",
-			    "#015C61", "On Track",
-			    "Unknown"
-			)
+			VAR ActualValue = [Scorecard Result]
+			VAR TargetValue = [Scorecard Target (PMT)]
+			VAR PctToTarget = DIVIDE ( ActualValue, TargetValue )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        PctToTarget >= 0.95 || ( NOT ISBLANK ( ActualValue ) && TargetValue == 0 ), "On Track",
+			        PctToTarget >= 0.70, "In Progress",
+			        NOT ISBLANK ( PctToTarget ), "Off Track",
+			        NOT ISBLANK ( ActualValue ) && ISBLANK ( TargetValue ), "Actual Entered but no Target",
+			        ISBLANK ( ActualValue ) && NOT ISBLANK ( [# Projects in Prime Using a GI] ), "In Use in Project(s), no Actuals",
+			        "Indicator not currently in use"
+			    )
 		displayFolder: Scorecard
 		lineageTag: 8a5770a1-acb9-49cb-a0ca-38a5a7b2b5b8
 
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
 	measure 'Scorecard Target (PRIME)' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Target - Latest Value (YTD) (Prime)] )
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Target - Latest Value (YTD) (Prime)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Target PRIME] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		displayFolder: Scorecard
 		lineageTag: 45a4f735-dd11-4c69-b384-a997f6a4b266
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Temp % to Target' =
-			-- Live replacement for a PMT PRIME Result.csv column (outcome indicators, one value per PMT Scorecard ID)
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [% to Target] )
-			)
+	/// Result / PMT target. Same as the % used for the status.
+	measure 'Scorecard % to Target' = DIVIDE ( [Scorecard Result], [Scorecard Target (PMT)] )
 		formatString: 0%;-0%;0%
 		displayFolder: Scorecard
 		lineageTag: b9e1bc31-307b-4f9b-a173-7bb510e71df6
 
-	measure 'Temp Actual Entered but no Target' =
-			CALCULATE (
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard BG Color] = "#71401B" ) )
+	/// Number of PMT strategy indicators with status "Actual Entered but no Target". Counted from Scorecard Data (live when a Funding Office filter is active).
+	measure 'Scorecard # Actual Entered but no Target' =
+			IF (
+			    [Scorecard Use Live],
+			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "Actual Entered but no Target" ) ),
+			    CALCULATE (
+			        COUNTROWS ( 'Scorecard Data' ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			        'Scorecard Data'[Status] = "Actual Entered but no Target"
+			    )
 			)
 		formatString: 0
 		displayFolder: Scorecard
 		lineageTag: 7fc8418a-daf3-4b2f-b0ad-f76a5b2b9335
 
-	measure 'Temp In Progress' =
-			CALCULATE (
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard BG Color] = "#00A6B5" ) )
+	/// Number of PMT strategy indicators with status "In Progress". Counted from Scorecard Data (live when a Funding Office filter is active).
+	measure 'Scorecard # In Progress' =
+			IF (
+			    [Scorecard Use Live],
+			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "In Progress" ) ),
+			    CALCULATE (
+			        COUNTROWS ( 'Scorecard Data' ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			        'Scorecard Data'[Status] = "In Progress"
+			    )
 			)
 		formatString: 0
 		displayFolder: Scorecard
 		lineageTag: c1cf9593-f78e-4273-822a-e7d4f2d6af4b
 
-	measure 'Temp In Use in Project(s), no Actuals' =
-			CALCULATE (
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard BG Color] = "#CD8D4F" ) )
+	/// Number of PMT strategy indicators with status "In Use in Project(s), no Actuals". Counted from Scorecard Data (live when a Funding Office filter is active).
+	measure 'Scorecard # In Use in Project(s), no Actuals' =
+			IF (
+			    [Scorecard Use Live],
+			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "In Use in Project(s), no Actuals" ) ),
+			    CALCULATE (
+			        COUNTROWS ( 'Scorecard Data' ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			        'Scorecard Data'[Status] = "In Use in Project(s), no Actuals"
+			    )
 			)
 		formatString: 0
 		displayFolder: Scorecard
 		lineageTag: edf83404-e954-4e1c-befd-cf0907c0de87
 
-	measure 'Temp Indicator not currently in use' =
-			CALCULATE (
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard BG Color] = "#EEDFC2" ) )
+	/// Number of PMT strategy indicators with status "Indicator not currently in use". Counted from Scorecard Data (live when a Funding Office filter is active).
+	measure 'Scorecard # Indicator not currently in use' =
+			IF (
+			    [Scorecard Use Live],
+			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "Indicator not currently in use" ) ),
+			    CALCULATE (
+			        COUNTROWS ( 'Scorecard Data' ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			        'Scorecard Data'[Status] = "Indicator not currently in use"
+			    )
 			)
 		formatString: 0
 		displayFolder: Scorecard
 		lineageTag: c168d579-036d-47fd-a941-7f755dff75ab
 
-	measure 'Temp Off Track' =
-			CALCULATE (
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard BG Color] = "#8FDDE7" ) )
+	/// Number of PMT strategy indicators with status "Off Track". Counted from Scorecard Data (live when a Funding Office filter is active).
+	measure 'Scorecard # Off Track' =
+			IF (
+			    [Scorecard Use Live],
+			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "Off Track" ) ),
+			    CALCULATE (
+			        COUNTROWS ( 'Scorecard Data' ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			        'Scorecard Data'[Status] = "Off Track"
+			    )
 			)
 		formatString: 0
 		displayFolder: Scorecard
 		lineageTag: 6a03b1d5-7f21-4a1c-ba5b-351ad27c04f0
 
-	measure 'Temp On Track' =
-			CALCULATE (
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard BG Color] = "#015C61" ) )
+	/// Number of PMT strategy indicators with status "On Track". Counted from Scorecard Data (live when a Funding Office filter is active).
+	measure 'Scorecard # On Track' =
+			IF (
+			    [Scorecard Use Live],
+			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "On Track" ) ),
+			    CALCULATE (
+			        COUNTROWS ( 'Scorecard Data' ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			        'Scorecard Data'[Status] = "On Track"
+			    )
 			)
 		formatString: 0
 		displayFolder: Scorecard
 		lineageTag: 35de71ed-1c7b-42ea-88de-a2825d35a3a9
 
-	measure 'Temp Strategic Goal 2025 Target' = CALCULATE ( [Temp Sum PMT Targets], 'Year'[Strategic Year] = 2025 )
-		displayFolder: Scorecard
-		lineageTag: e2a176b0-27a8-453a-9588-b1eb6e39b847
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Temp Strategic Goal 2025 Target (PMT)' =
-			VAR _value = [Temp Strategic Goal 2025 Target]
-			VAR _dataFormat = [Scorecard Data Format]
+	measure 'Scorecard 2025 Target (PMT)' =
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( [Scorecard Target (PMT)], 'Year'[Strategic Year] = 2025 )
+			VAR DataFormat = [Scorecard Data Format]
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF ( _dataFormat = "Percent", FORMAT ( _value, "0" ) & "%", _value )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Scorecard
 		lineageTag: a47998b2-56b1-435b-bdb1-e4beef444e24
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Temp Strategic Goal 2026 Target' = CALCULATE ( [Temp Sum PMT Targets], 'Year'[Strategic Year] = 2026 )
-		displayFolder: Scorecard
-		lineageTag: 9608b141-2c58-42db-bac2-f5199bb79224
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Temp Strategic Goal 2026 Target (PMT)' =
-			VAR _value = [Temp Strategic Goal 2026 Target]
-			VAR _dataFormat = [Scorecard Data Format]
+	measure 'Scorecard 2026 Target (PMT)' =
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( [Scorecard Target (PMT)], 'Year'[Strategic Year] = 2026 )
+			VAR DataFormat = [Scorecard Data Format]
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF ( _dataFormat = "Percent", FORMAT ( _value, "0" ) & "%", _value )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Scorecard
 		lineageTag: 9155e8ff-f97e-4c43-b977-89e829f18fb0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Temp Strategic Goal 2027 Target' = CALCULATE ( [Temp Sum PMT Targets], 'Year'[Strategic Year] = 2027 )
-		displayFolder: Scorecard
-		lineageTag: eb81d225-e697-4690-9d66-84676b074fe6
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Temp Strategic Goal 2027 Target (PMT)' =
-			VAR _value = [Temp Strategic Goal 2027 Target]
-			VAR _dataFormat = [Scorecard Data Format]
+	measure 'Scorecard 2027 Target (PMT)' =
+			-- Number as is, Percent as "NN%"
+			VAR TargetValue = CALCULATE ( [Scorecard Target (PMT)], 'Year'[Strategic Year] = 2027 )
+			VAR DataFormat = [Scorecard Data Format]
 			RETURN
-			    IF (
-			        NOT ISBLANK ( _value ),
-			        IF ( _dataFormat = "Percent", FORMAT ( _value, "0" ) & "%", _value )
-			    )
+			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: Scorecard
 		lineageTag: c2337464-fc92-46aa-9f06-a55a6d6940e3
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Temp Sum PMT Targets' =
-			
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Strategic Goal Target (PMT)] )
-			)
+	/// PMT target for the scorecard rows.
+	measure 'Scorecard Target (PMT)' =
+			-- PMT target is a plain SUM on the PMT fact, already fast
+			[Strategic Goal Target (PMT)]
 		formatString: #,0.00
 		displayFolder: Scorecard
 		lineageTag: a4d3cff5-3608-4502-97c3-095465268585
 
-	measure 'Temp Sum Results' =
-			
-			CALCULATE (
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Result] )
+	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	measure 'Scorecard Result' =
+			IF (
+			    [Scorecard Use Live],
+			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
+			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Actual - Latest Value (Prime & PMT)] ),
+			    -- Fast: read the pre-calculated Scorecard Data table
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Actual] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			    )
 			)
 		formatString: #,0.00
 		displayFolder: Scorecard
@@ -3136,38 +2855,86 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Boy<18 Strategy Level (PRIME & PMT)' = COALESCE([Disaggregation Number Boy<18 (PRIME & PMT)],[Disaggregation Percent Boy<18 (PRIME & PMT)])
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+	measure 'Disaggregation Boy<18 Strategy Level (PRIME & PMT)' =
+			-- Number SIs: summed value. Percent SIs: (numerator / denominator) x 100, PMT + PRIME pooled.
+			VAR NumberValue = [Disaggregation Number Boy<18 (PRIME & PMT)]
+			VAR PercentNumerator = [Disaggregation Percent Numerator Boy<18 (PRIME & PMT)]
+			VAR PercentDenominator =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Denominator Boy<18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
+			RETURN
+			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
+		displayFolder: Disaggregation\Boy<18
 		lineageTag: 34637403-52b9-4bc7-8ab3-edd7ec0c3f04
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Girl<18 Strategy Level (PRIME & PMT)' = COALESCE([Disaggregation Number Girl<18 (PRIME & PMT)],[Disaggregation Percent Girl<18 (PRIME & PMT)])
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+	measure 'Disaggregation Girl<18 Strategy Level (PRIME & PMT)' =
+			-- Number SIs: summed value. Percent SIs: (numerator / denominator) x 100, PMT + PRIME pooled.
+			VAR NumberValue = [Disaggregation Number Girl<18 (PRIME & PMT)]
+			VAR PercentNumerator = [Disaggregation Percent Numerator Girl<18 (PRIME & PMT)]
+			VAR PercentDenominator =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Denominator Girl<18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
+			RETURN
+			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
+		displayFolder: Disaggregation\Girl<18
 		lineageTag: 9c500085-1ea3-49c4-8be7-2a548cfc5869
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Men>18 Strategy Level (PRIME & PMT)' = COALESCE([Disaggregation Number Men>18 (PRIME & PMT)],[Disaggregation Percent Men>18 (PRIME & PMT)])
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+	measure 'Disaggregation Men>18 Strategy Level (PRIME & PMT)' =
+			-- Number SIs: summed value. Percent SIs: (numerator / denominator) x 100, PMT + PRIME pooled.
+			VAR NumberValue = [Disaggregation Number Men>18 (PRIME & PMT)]
+			VAR PercentNumerator = [Disaggregation Percent Numerator Men>18 (PRIME & PMT)]
+			VAR PercentDenominator =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Denominator Men>18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
+			RETURN
+			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
+		displayFolder: Disaggregation\Men>18
 		lineageTag: dc220c97-f911-48e2-8e3d-d7eee92b04c8
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Other Gender<18 Strategy Level (PRIME & PMT)' = COALESCE([Disaggregation Number Other Gender<18 (PRIME & PMT)],[Disaggregation Percent Other Gender<18 (PRIME & PMT)])
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+	measure 'Disaggregation Other Gender<18 Strategy Level (PRIME & PMT)' =
+			-- Number SIs: summed value. Percent SIs: (numerator / denominator) x 100, PMT + PRIME pooled.
+			VAR NumberValue = [Disaggregation Number Other Gender<18 (PRIME & PMT)]
+			VAR PercentNumerator = [Disaggregation Percent Numerator Other Gender<18 (PRIME & PMT)]
+			VAR PercentDenominator =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Denominator Other Gender<18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
+			RETURN
+			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
+		displayFolder: Disaggregation\Other Gender<18
 		lineageTag: e828e1b9-672c-490a-b127-3360a8259d53
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Other Gender>18 Strategy Level (PRIME & PMT)' = COALESCE([Disaggregation Number Other Gender>18 (PRIME & PMT)],[Disaggregation Percent Other Gender>18 (PRIME & PMT)])
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+	measure 'Disaggregation Other Gender>18 Strategy Level (PRIME & PMT)' =
+			-- Number SIs: summed value. Percent SIs: (numerator / denominator) x 100, PMT + PRIME pooled.
+			VAR NumberValue = [Disaggregation Number Other Gender>18 (PRIME & PMT)]
+			VAR PercentNumerator = [Disaggregation Percent Numerator Other Gender>18 (PRIME & PMT)]
+			VAR PercentDenominator =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Denominator Other Gender>18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
+			RETURN
+			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
+		displayFolder: Disaggregation\Other Gender>18
 		lineageTag: 3b3a8172-c78b-4c7f-95b2-76cb7401dd98
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Women>18 Strategy Level (PRIME & PMT)' = COALESCE([Disaggregation Number Women>18 (PRIME & PMT)],[Disaggregation Percent Women>18 (PRIME & PMT)])
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+	measure 'Disaggregation Women>18 Strategy Level (PRIME & PMT)' =
+			-- Number SIs: summed value. Percent SIs: (numerator / denominator) x 100, PMT + PRIME pooled.
+			VAR NumberValue = [Disaggregation Number Women>18 (PRIME & PMT)]
+			VAR PercentNumerator = [Disaggregation Percent Numerator Women>18 (PRIME & PMT)]
+			VAR PercentDenominator =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Denominator Women>18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
+			RETURN
+			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
+		displayFolder: Disaggregation\Women>18
 		lineageTag: ace68a9e-a9e9-4f6d-a843-a4e2b5a4ad64
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3270,11 +3037,29 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Aggregated Actual Number (PRIME)' = [Aggregated Actual Number Strategy Level]
-		displayFolder: Strategy Indicator\1. Aggregated Actual Number
-		lineageTag: 6a1bc242-fb36-4c0f-8954-82f17432c624
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+	/// PRIME actual for Number SIs at strategy level. SUM inside each country + mapping key + project group, MAX for overlap SIs. Selected year (default 2025).
+	measure 'Aggregated Actual Number (PRIME)' =
+			-- Strategy level: SUM within a country + mapping key + project group,
+			-- MAX within the group for overlap SIs. Year = selected year (default 2025).
+			VAR _year = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			VAR _plain =
+			    CALCULATE (
+			        SUM ( 'Fact PRIME Result'[Actual - Number (YTD)] ),
+			        'Fact PRIME Result'[Data Format] = "Number",
+			        'Fact PRIME Result'[StrategyYear] = _year,
+			        'Fact PRIME Result'[Is Overlap SI] = FALSE ()
+			    )
+			VAR _overlap =
+			    CALCULATE (
+			        SUMX ( VALUES ( 'Fact PRIME Result'[Group Key] ), CALCULATE ( MAX ( 'Fact PRIME Result'[Actual - Number (YTD)] ) ) ),
+			        'Fact PRIME Result'[Data Format] = "Number",
+			        'Fact PRIME Result'[StrategyYear] = _year,
+			        'Fact PRIME Result'[Is Overlap SI] = TRUE ()
+			    )
+			RETURN
+			    _plain + _overlap
+		displayFolder: PRIME Engine
+		lineageTag: 0e175290-fe96-4a3b-857c-1daf804223cf
 
 	measure 'Aggregated Actual Percent (PRIME & PMT)' = DIVIDE([Aggregated Actual Percent Numerator (PRIME & PMT)], [Aggregated Actual Percent Denominator (PRIME & PMT)]) * 100
 		displayFolder: Strategy Indicator\2. Aggregated Actual Percent
@@ -3298,11 +3083,43 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Aggregated Actual Percent Denominator (PRIME)' = [PRIME Population SL]
-		displayFolder: Strategy Indicator\2. Aggregated Actual Percent
-		lineageTag: 74aa9d4a-7e40-48e5-8446-b2e770e27223
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+	/// PRIME population for Percent SIs: SUM of denominators per group, MAX for overlap SIs. Selected year (default 2025).
+	measure 'Aggregated Actual Percent Denominator (PRIME)' =
+			-- Percent SIs: population = SUM(denominator) per group, MAX(denominator) for overlap SIs.
+			-- Numerator = group ratio x population. Year = selected year (default 2025).
+			VAR _year = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			VAR _numPlain =
+			    CALCULATE (
+			        SUM ( 'Fact PRIME Result'[Actual - Percent (YTD) - Numerator] ),
+			        'Fact PRIME Result'[Data Format] = "Percent",
+			        'Fact PRIME Result'[StrategyYear] = _year,
+			        'Fact PRIME Result'[Is Overlap SI] = FALSE ()
+			    )
+			VAR _popPlain =
+			    CALCULATE (
+			        SUM ( 'Fact PRIME Result'[Actual - latest value (YTD) - Denominator] ),
+			        'Fact PRIME Result'[Data Format] = "Percent",
+			        'Fact PRIME Result'[StrategyYear] = _year,
+			        'Fact PRIME Result'[Is Overlap SI] = FALSE ()
+			    )
+			VAR _overlapGroups =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( 'Fact PRIME Result'[Group Key] ),
+			            "@num", CALCULATE ( SUM ( 'Fact PRIME Result'[Actual - Percent (YTD) - Numerator] ) ),
+			            "@den", CALCULATE ( SUM ( 'Fact PRIME Result'[Actual - latest value (YTD) - Denominator] ) ),
+			            "@pop", CALCULATE ( MAX ( 'Fact PRIME Result'[Actual - latest value (YTD) - Denominator] ) )
+			        ),
+			        'Fact PRIME Result'[Data Format] = "Percent",
+			        'Fact PRIME Result'[StrategyYear] = _year,
+			        'Fact PRIME Result'[Is Overlap SI] = TRUE ()
+			    )
+			VAR _num = _numPlain + SUMX ( _overlapGroups, DIVIDE ( [@num], [@den] ) * [@pop] )
+			VAR _pop = _popPlain + SUMX ( _overlapGroups, [@pop] )
+			RETURN
+			    _pop
+		displayFolder: PRIME Engine
+		lineageTag: 795d044f-a526-45d9-933b-262e1ad2d396
 
 	measure 'Aggregated Actual Percent Numerator (PMT)' =
 			CALCULATE(
@@ -3326,399 +3143,159 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Number Boy<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Boy<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Number"
-			)
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
-		lineageTag: 43bc65a0-c832-40f0-9a26-f7fa9323479a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Boy<18 (PRIME & PMT)' = [Disaggregation Number Boy<18 (PMT)] + [Disaggregation Number Boy<18 Strategy Level]
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
+	measure 'Disaggregation Number Boy<18 (PRIME & PMT)' =
+			-- Number SIs: PMT disaggregated numerator + PRIME disaggregated actual (strategy level)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Boy<18 Total] ), 'Fact PMT Result'[Data Format] = "Number" )
+			VAR PRIMEValue =
+			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
+			RETURN
+			    PMTValue + PRIMEValue
+		displayFolder: Disaggregation\Boy<18
 		lineageTag: 887c31db-e7ff-4848-8da8-0ddf4bdba9b0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Number Girl<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Girl<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Number"
-			)
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
-		lineageTag: 84e22cb8-bae1-4445-992f-667502ede761
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Girl<18 (PRIME & PMT)' = [Disaggregation Number Girl<18 (PMT)] + [Disaggregation Number Girl<18 Strategy Level]
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
+	measure 'Disaggregation Number Girl<18 (PRIME & PMT)' =
+			-- Number SIs: PMT disaggregated numerator + PRIME disaggregated actual (strategy level)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Girl<18 Total] ), 'Fact PMT Result'[Data Format] = "Number" )
+			VAR PRIMEValue =
+			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
+			RETURN
+			    PMTValue + PRIMEValue
+		displayFolder: Disaggregation\Girl<18
 		lineageTag: a9f10aab-2934-485f-b791-fc1ddbfab6cb
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Number Men>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Men>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Number"
-			)
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
-		lineageTag: 7fd201fc-0573-4a44-82aa-71bcb521b746
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Men>18 (PRIME & PMT)' = [Disaggregation Number Men>18 (PMT)] + [Disaggregation Number Men>18 Strategy Level]
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
+	measure 'Disaggregation Number Men>18 (PRIME & PMT)' =
+			-- Number SIs: PMT disaggregated numerator + PRIME disaggregated actual (strategy level)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Men>18 Total] ), 'Fact PMT Result'[Data Format] = "Number" )
+			VAR PRIMEValue =
+			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
+			RETURN
+			    PMTValue + PRIMEValue
+		displayFolder: Disaggregation\Men>18
 		lineageTag: 5a2ad47b-1ce9-4732-9540-d8b318c14edc
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Number Other Gender<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Other Gender<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Number"
-			)
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
-		lineageTag: b0579db0-35db-4876-9f8c-3410ad4e42df
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Other Gender<18 (PRIME & PMT)' = [Disaggregation Number Other Gender<18 (PMT)] + [Disaggregation Number Other Gender<18 Strategy Level]
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
+	measure 'Disaggregation Number Other Gender<18 (PRIME & PMT)' =
+			-- Number SIs: PMT disaggregated numerator + PRIME disaggregated actual (strategy level)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Other Gender<18 Total] ), 'Fact PMT Result'[Data Format] = "Number" )
+			VAR PRIMEValue =
+			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
+			RETURN
+			    PMTValue + PRIMEValue
+		displayFolder: Disaggregation\Other Gender<18
 		lineageTag: 848ad389-6d62-4426-b726-397832b5ea99
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Number Other Gender>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Other Gender>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Number"
-			)
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
-		lineageTag: 63e02ec7-dc9c-454c-b56c-868ec2b16f8a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Other Gender>18 (PRIME & PMT)' = [Disaggregation Number Other Gender>18 (PMT)] + [Disaggregation Number Other Gender>18 Strategy Level]
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
+	measure 'Disaggregation Number Other Gender>18 (PRIME & PMT)' =
+			-- Number SIs: PMT disaggregated numerator + PRIME disaggregated actual (strategy level)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Other Gender>18 Total] ), 'Fact PMT Result'[Data Format] = "Number" )
+			VAR PRIMEValue =
+			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
+			RETURN
+			    PMTValue + PRIMEValue
+		displayFolder: Disaggregation\Other Gender>18
 		lineageTag: aec19820-ee46-4441-9e83-ea57c809d8d7
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Number Women>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Women>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Number"
-			)
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
-		lineageTag: 4322a7c8-7cfd-47c8-8daf-e0e9cc5332ac
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Number Women>18 (PRIME & PMT)' = [Disaggregation Number Women>18 (PMT)] + [Disaggregation Number Women>18 Strategy Level]
-		displayFolder: Strategy Indicator\3. Strategy Disaggregation Number
+	measure 'Disaggregation Number Women>18 (PRIME & PMT)' =
+			-- Number SIs: PMT disaggregated numerator + PRIME disaggregated actual (strategy level)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Women>18 Total] ), 'Fact PMT Result'[Data Format] = "Number" )
+			VAR PRIMEValue =
+			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
+			RETURN
+			    PMTValue + PRIMEValue
+		displayFolder: Disaggregation\Women>18
 		lineageTag: a5c9fd9c-4220-4bf4-adbb-3fa1daeae986
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Percent Boy<18 (PRIME & PMT)' = DIVIDE([Disaggregation Percent Numerator Boy<18 (PRIME & PMT)], [Disaggregation Percent Denominator Boy<18 (PRIME & PMT)]) * 100
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 072ddb43-07b6-4c44-b54f-9ff6bed3d159
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Boy<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Denominator Boy<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: e214e77b-f3ea-45df-b328-c8a5da3ce5b2
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Boy<18 (PRIME & PMT)' = [Disaggregation Percent Denominator Boy<18 (PMT)] + [Disaggregation Percent Denominator Boy<18 (PRIME)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 57be96f9-4517-4c85-93b1-a75a319a1d0a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Boy<18 (PRIME)' = CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 932b0306-5171-46ea-8348-1b5f8f60edd0
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Girl<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Denominator Girl<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: bf331283-20d5-4d77-b19a-d7eb2777c860
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Girl<18 (PRIME & PMT)' = [Disaggregation Percent Denominator Girl<18 (PMT)] + [Disaggregation Percent Denominator Girl<18 (PRIME)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 1bbfdd8e-86eb-434e-9d48-cbd676deb30d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Girl<18 (PRIME)' = CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 79fc26dc-cd0c-4c3d-99a0-31bf91f610b3
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Men>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Denominator Men>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: da93ffab-2cfc-40b9-b586-85f5909a2510
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Men>18 (PRIME & PMT)' = [Disaggregation Percent Denominator Men>18 (PMT)] + [Disaggregation Percent Denominator Men>18 (PRIME)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 11720ab9-5528-4e36-aa4b-57e07aa4a7ec
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Men>18 (PRIME)' = CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 0c31d168-7361-4632-959f-443e8f442da7
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Other Gender<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Denominator Other Gender<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: e71eb2c0-c188-410e-aa50-4a3028bb611c
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Other Gender<18 (PRIME & PMT)' = [Disaggregation Percent Denominator Other Gender<18 (PMT)] + [Disaggregation Percent Denominator Other Gender<18 (PRIME)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: aaf756a1-751b-4da6-b9f0-e5a2837942d7
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Other Gender<18 (PRIME)' = CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: b8bdc1ad-00d4-41be-a411-48397afc4b34
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Other Gender>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Denominator Other Gender>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 7ace3be6-fe98-4bdb-bc40-edaec9ea382e
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Other Gender>18 (PRIME & PMT)' = [Disaggregation Percent Denominator Other Gender>18 (PMT)] + [Disaggregation Percent Denominator Other Gender>18 (PRIME)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 0fb0f091-f030-4e8a-9e17-030a9b860ae1
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Other Gender>18 (PRIME)' = CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 1f80b004-9324-4f11-a4c0-1337ba1a96d9
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Women>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Denominator Women>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 902578cf-3dba-4053-9acd-566da5819340
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Women>18 (PRIME & PMT)' = [Disaggregation Percent Denominator Women>18 (PMT)] + [Disaggregation Percent Denominator Women>18 (PRIME)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: f88b09db-7a9d-4e17-9843-fccf9a435c6e
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Denominator Women>18 (PRIME)' = CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 44b54fbb-979a-4dab-ad1c-9e815322dc8b
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Girl<18 (PRIME & PMT)' = DIVIDE([Disaggregation Percent Numerator Girl<18 (PRIME & PMT)], [Disaggregation Percent Denominator Girl<18 (PRIME & PMT)]) * 100
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: d41c2b82-9c2c-4717-883a-72b80b108367
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Men>18 (PRIME & PMT)' = DIVIDE([Disaggregation Percent Numerator Men>18 (PRIME & PMT)], [Disaggregation Percent Denominator Men>18 (PRIME & PMT)]) * 100
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 173386f3-957e-4e6c-ada0-66d422bf0730
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Boy<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Boy<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: e3d03315-5b17-4a37-9b1d-bcba17244a47
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Boy<18 (PRIME & PMT)' = [Disaggregation Percent Numerator Boy<18 (PRIME)] + [Disaggregation Percent Numerator Boy<18 (PMT)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
+	measure 'Disaggregation Percent Numerator Boy<18 (PRIME & PMT)' =
+			-- Percent SIs: PMT numerator + PRIME numerator (PRIME engine returns % points x population, so / 100)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Boy<18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			VAR PRIMEValue =
+			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
+			RETURN
+			    PRIMEValue + PMTValue
+		displayFolder: Disaggregation\Boy<18
 		lineageTag: 4e5b4117-b353-4e07-b961-387334a25c15
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Percent Numerator Boy<18 (PRIME)' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: c39c5eec-829f-4dc8-bc59-d69e626da9fb
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Girl<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Girl<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 0e8d6919-ffbf-4846-b1ae-f708ad4c0d0a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Girl<18 (PRIME & PMT)' = [Disaggregation Percent Numerator Girl<18 (PRIME)] + [Disaggregation Percent Numerator Girl<18 (PMT)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
+	measure 'Disaggregation Percent Numerator Girl<18 (PRIME & PMT)' =
+			-- Percent SIs: PMT numerator + PRIME numerator (PRIME engine returns % points x population, so / 100)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Girl<18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			VAR PRIMEValue =
+			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
+			RETURN
+			    PRIMEValue + PMTValue
+		displayFolder: Disaggregation\Girl<18
 		lineageTag: cd7464a1-4de6-44a7-93c3-ff5a17277320
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Percent Numerator Girl<18 (PRIME)' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 7434fa12-79bc-407e-9f76-e5dbcb40906b
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Men>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Men>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 74d52827-38e8-4c10-99c6-eedcaaef5499
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Men>18 (PRIME & PMT)' = [Disaggregation Percent Numerator Men>18 (PRIME)] + [Disaggregation Percent Numerator Men>18 (PMT)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
+	measure 'Disaggregation Percent Numerator Men>18 (PRIME & PMT)' =
+			-- Percent SIs: PMT numerator + PRIME numerator (PRIME engine returns % points x population, so / 100)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Men>18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			VAR PRIMEValue =
+			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
+			RETURN
+			    PRIMEValue + PMTValue
+		displayFolder: Disaggregation\Men>18
 		lineageTag: d8eefb87-64c6-45b8-b25a-2787b8542d29
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Percent Numerator Men>18 (PRIME)' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: e29fb8c8-da05-4840-a0ed-4cf02fd7db41
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Other Gender<18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Other Gender<18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: f02a6a5c-6652-476f-a1b0-76790208a6ca
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Other Gender<18 (PRIME & PMT)' = [Disaggregation Percent Numerator Other Gender<18 (PRIME)] + [Disaggregation Percent Numerator Other Gender<18 (PMT)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
+	measure 'Disaggregation Percent Numerator Other Gender<18 (PRIME & PMT)' =
+			-- Percent SIs: PMT numerator + PRIME numerator (PRIME engine returns % points x population, so / 100)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Other Gender<18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			VAR PRIMEValue =
+			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
+			RETURN
+			    PRIMEValue + PMTValue
+		displayFolder: Disaggregation\Other Gender<18
 		lineageTag: 4154d9c0-ba97-48b9-b5fa-a533dc365c2c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Percent Numerator Other Gender<18 (PRIME)' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 63cf8703-0c5b-449d-b01d-95b84cc047fa
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Other Gender>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Other Gender>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 5de20a2a-e169-4435-810d-6b710772e51a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Other Gender>18 (PRIME & PMT)' = [Disaggregation Percent Numerator Other Gender>18 (PRIME)] + [Disaggregation Percent Numerator Other Gender>18 (PMT)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
+	measure 'Disaggregation Percent Numerator Other Gender>18 (PRIME & PMT)' =
+			-- Percent SIs: PMT numerator + PRIME numerator (PRIME engine returns % points x population, so / 100)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Other Gender>18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			VAR PRIMEValue =
+			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
+			RETURN
+			    PRIMEValue + PMTValue
+		displayFolder: Disaggregation\Other Gender>18
 		lineageTag: c67c9294-845c-4d34-9472-2ed00a67b839
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Disaggregation Percent Numerator Other Gender>18 (PRIME)' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: e0966b84-3994-4a68-93e9-9e8412920825
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Women>18 (PMT)' =
-			CALCULATE(
-			    SUM('Fact PMT Result'[Numerator Women>18 Total]),
-			    'Fact PMT Result'[Data Format] = "Percent"
-			)
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 929e416c-1c58-44f9-b10b-0bc677e7db45
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Women>18 (PRIME & PMT)' = [Disaggregation Percent Numerator Women>18 (PRIME)] + [Disaggregation Percent Numerator Women>18 (PMT)]
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
+	measure 'Disaggregation Percent Numerator Women>18 (PRIME & PMT)' =
+			-- Percent SIs: PMT numerator + PRIME numerator (PRIME engine returns % points x population, so / 100)
+			VAR PMTValue =
+			    CALCULATE ( SUM ( 'Fact PMT Result'[Numerator Women>18 Total] ), 'Fact PMT Result'[Data Format] = "Percent" )
+			VAR PRIMEValue =
+			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
+			RETURN
+			    PRIMEValue + PMTValue
+		displayFolder: Disaggregation\Women>18
 		lineageTag: c4d4359c-4cfe-4dbc-b96a-8e3514505e1c
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Numerator Women>18 (PRIME)' = CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 867c7823-2712-47c0-9195-ca5401e17c08
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Other Gender<18 (PRIME & PMT)' = DIVIDE([Disaggregation Percent Numerator Other Gender<18 (PRIME & PMT)], [Disaggregation Percent Denominator Other Gender<18 (PRIME & PMT)]) * 100
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 480c0f2d-6f69-4a02-988f-e46ed88423ff
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Other Gender>18 (PRIME & PMT)' = DIVIDE([Disaggregation Percent Numerator Other Gender>18 (PRIME & PMT)], [Disaggregation Percent Denominator Other Gender>18 (PRIME & PMT)]) * 100
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 63a78c54-c08f-4105-8f67-a22e9c1c55f3
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Disaggregation Percent Women>18 (PRIME & PMT)' = DIVIDE([Disaggregation Percent Numerator Women>18 (PRIME & PMT)], [Disaggregation Percent Denominator Women>18 (PRIME & PMT)]) * 100
-		displayFolder: Strategy Indicator\4. Strategy Disaggregation Percent
-		lineageTag: 346763b8-364e-4704-87c3-24ff81fae09a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -3967,147 +3544,39 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Strategy Output Scorecard Target 2025' = ```
-			VAR OutputFilter = 
-			    TREATAS({"Output"}, 'Strategy Indicator'[Indicator Type])
-			
-			VAR SummaryTable = 
-			    ADDCOLUMNS(
-			        SELECTCOLUMNS(
-			            KEEPFILTERS(
-			                FILTER(
-			                    KEEPFILTERS(
-			                        SUMMARIZECOLUMNS(
-			                            'Strategy Indicator'[Strategy Indicator ID],
-			                            'Strategy Indicator'[Aggregation Rule],
-			                            'Country'[CountryName],
-			                            'Country Indicator'[Project Context],
-			                            OutputFilter,
-			                            "Average_Household_Size", CALCULATE(SUM('Country'[Average Household Size])),
-			                            "Under_Age_20_Household", CALCULATE(SUM('Country'[Under Age 20 Household])),
-			                            "Target_PMT", [Strategic Goal Number Target 2025 (PMT)],
-			                            "Has_Data_PMT_PRIME_Joining", IGNORE(
-			                                CALCULATE(NOT(ISEMPTY('Country Indicator')))
-			                            )
-			                        )
-			                    ),
-			                    OR(
-			                        NOT(ISBLANK([Target_PMT])),
-			                        [Has_Data_PMT_PRIME_Joining]
-			                    )
-			                )
-			            ),
-			            "Strategy Indicator ID", 'Strategy Indicator'[Strategy Indicator ID],
-			            "Aggregation Rule", 'Strategy Indicator'[Aggregation Rule],
-			            "CountryName", 'Country'[CountryName],
-			            "Context", 'Country Indicator'[Project Context],
-			            "Average_Household_Size", [Average_Household_Size],
-			            "Under_Age_20_Household", [Under_Age_20_Household],
-			            "Aggregated_Target", [Target_PMT]
-			        ),
-			        "Scorecard_Aggregation", ApplyScorecardAggregation([Aggregation Rule],[Aggregated_Target],[Average_Household_Size],[Under_Age_20_Household])
-			    )
-			
-			RETURN SUMX(SummaryTable,[Scorecard_Aggregation])
-			```
+	measure 'Strategy Output Scorecard Target 2025' =
+			-- Same as Strategy Output Scorecard Target, for the 2025 PMT target regardless of the Year slicer
+			CALCULATE (
+			    [Strategy Output Scorecard Target],
+			    'Fact PMT Result'[Strategic Year] = 2025,
+			    REMOVEFILTERS ( 'Year'[Strategic Year] )
+			)
 		formatString: #,0
 		displayFolder: Strategy Indicator\5. Strategy Scorecard
 		lineageTag: 57e1f2c1-77f0-45d0-b088-49e1a14954be
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	measure 'Strategy Output Scorecard Target 2026' = ```
-			VAR OutputFilter = 
-			    TREATAS({"Output"}, 'Strategy Indicator'[Indicator Type])
-			
-			VAR SummaryTable = 
-			    ADDCOLUMNS(
-			        SELECTCOLUMNS(
-			            KEEPFILTERS(
-			                FILTER(
-			                    KEEPFILTERS(
-			                        SUMMARIZECOLUMNS(
-			                            'Strategy Indicator'[Strategy Indicator ID],
-			                            'Strategy Indicator'[Aggregation Rule],
-			                            'Country'[CountryName],
-			                            'Country Indicator'[Project Context],
-			                            OutputFilter,
-			                            "Average_Household_Size", CALCULATE(SUM('Country'[Average Household Size])),
-			                            "Under_Age_20_Household", CALCULATE(SUM('Country'[Under Age 20 Household])),
-			                            "Target_PMT", [Strategic Goal Number Target 2026 (PMT)],
-			                            "Has_Data_PMT_PRIME_Joining", IGNORE(
-			                                CALCULATE(NOT(ISEMPTY('Country Indicator')))
-			                            )
-			                        )
-			                    ),
-			                    OR(
-			                        NOT(ISBLANK([Target_PMT])),
-			                        [Has_Data_PMT_PRIME_Joining]
-			                    )
-			                )
-			            ),
-			            "Strategy Indicator ID", 'Strategy Indicator'[Strategy Indicator ID],
-			            "Aggregation Rule", 'Strategy Indicator'[Aggregation Rule],
-			            "CountryName", 'Country'[CountryName],
-			            "Context", 'Country Indicator'[Project Context],
-			            "Average_Household_Size", [Average_Household_Size],
-			            "Under_Age_20_Household", [Under_Age_20_Household],
-			            "Aggregated_Target", [Target_PMT]
-			        ),
-			        "Scorecard_Aggregation", ApplyScorecardAggregation([Aggregation Rule],[Aggregated_Target],[Average_Household_Size],[Under_Age_20_Household])
-			    )
-			
-			RETURN SUMX(SummaryTable,[Scorecard_Aggregation])
-			```
+	measure 'Strategy Output Scorecard Target 2026' =
+			-- Same as Strategy Output Scorecard Target, for the 2026 PMT target regardless of the Year slicer
+			CALCULATE (
+			    [Strategy Output Scorecard Target],
+			    'Fact PMT Result'[Strategic Year] = 2026,
+			    REMOVEFILTERS ( 'Year'[Strategic Year] )
+			)
 		formatString: #,0
 		displayFolder: Strategy Indicator\5. Strategy Scorecard
 		lineageTag: 2193fcee-9a22-4046-b53a-3cfcaa4bde35
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	measure 'Strategy Output Scorecard Target 2027' = ```
-			VAR OutputFilter = 
-			    TREATAS({"Output"}, 'Strategy Indicator'[Indicator Type])
-			
-			VAR SummaryTable = 
-			    ADDCOLUMNS(
-			        SELECTCOLUMNS(
-			            KEEPFILTERS(
-			                FILTER(
-			                    KEEPFILTERS(
-			                        SUMMARIZECOLUMNS(
-			                            'Strategy Indicator'[Strategy Indicator ID],
-			                            'Strategy Indicator'[Aggregation Rule],
-			                            'Country'[CountryName],
-			                            'Country Indicator'[Project Context],
-			                            OutputFilter,
-			                            "Average_Household_Size", CALCULATE(SUM('Country'[Average Household Size])),
-			                            "Under_Age_20_Household", CALCULATE(SUM('Country'[Under Age 20 Household])),
-			                            "Target_PMT", [Strategic Goal Number Target 2027 (PMT)],
-			                            "Has_Data_PMT_PRIME_Joining", IGNORE(
-			                                CALCULATE(NOT(ISEMPTY('Country Indicator')))
-			                            )
-			                        )
-			                    ),
-			                    OR(
-			                        NOT(ISBLANK([Target_PMT])),
-			                        [Has_Data_PMT_PRIME_Joining]
-			                    )
-			                )
-			            ),
-			            "Strategy Indicator ID", 'Strategy Indicator'[Strategy Indicator ID],
-			            "Aggregation Rule", 'Strategy Indicator'[Aggregation Rule],
-			            "CountryName", 'Country'[CountryName],
-			            "Context", 'Country Indicator'[Project Context],
-			            "Average_Household_Size", [Average_Household_Size],
-			            "Under_Age_20_Household", [Under_Age_20_Household],
-			            "Aggregated_Target", [Target_PMT]
-			        ),
-			        "Scorecard_Aggregation", ApplyScorecardAggregation([Aggregation Rule],[Aggregated_Target],[Average_Household_Size],[Under_Age_20_Household])
-			    )
-			
-			RETURN SUMX(SummaryTable,[Scorecard_Aggregation])
-			```
+	measure 'Strategy Output Scorecard Target 2027' =
+			-- Same as Strategy Output Scorecard Target, for the 2027 PMT target regardless of the Year slicer
+			CALCULATE (
+			    [Strategy Output Scorecard Target],
+			    'Fact PMT Result'[Strategic Year] = 2027,
+			    REMOVEFILTERS ( 'Year'[Strategic Year] )
+			)
 		formatString: #,0
 		displayFolder: Strategy Indicator\5. Strategy Scorecard
 		lineageTag: 445d9d1a-6831-4392-ac2a-46145fc831aa
@@ -4117,19 +3586,6 @@ table _Measures
 	measure 'Strategy Output Scorecard Total Child' = [Disaggregation Number Boy<18 (PRIME & PMT)] + [Disaggregation Number Girl<18 (PRIME & PMT)]
 		displayFolder: Strategy Indicator\5. Strategy Scorecard
 		lineageTag: 86b45af8-812e-4531-a98c-7c0b4dbf412d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Actual (Prime/PMT)' = ```
-			VAR ActualVSTarget = 
-			    SUMMARIZECOLUMNS(
-			        'PMT Milestone'[PMT Scorecard ID],
-			        "Actual", [Actual - Latest Value (Prime & PMT)]
-			    )
-			RETURN SUMX(ActualVSTarget,[Actual])
-			```
-		displayFolder: Titles & UI
-		lineageTag: 6ba5b702-e605-4498-8043-21f9b3be8943
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -4668,19 +4124,6 @@ table _Measures
 		displayFolder: Titles & UI
 		lineageTag: ae5e5047-0777-43f8-99c1-4c946b58994a
 
-	measure 'Target (Prime/PMT)' = ```
-			VAR ActualVSTarget = 
-			    SUMMARIZECOLUMNS(
-			        'PMT Milestone'[PMT Scorecard ID],
-			        "PMT_Target", [Strategic Goal Target (PMT)]
-			    )
-			RETURN SUMX(ActualVSTarget,[PMT_Target])
-			```
-		displayFolder: Titles & UI
-		lineageTag: eb532d16-8462-453d-ab9f-5f907b4f4ade
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Year Selected' = SELECTEDVALUE('Year'[Strategic Year], 2026)
 		formatString: 0
 		displayFolder: Titles & UI
@@ -4691,6 +4134,14 @@ table _Measures
 		lineageTag: 02f2efab-550b-41b5-9b43-5f4dd911ba03
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// TRUE when a Funding Office filter is active. Scorecard measures then calculate live instead of reading Scorecard Data.
+	measure 'Scorecard Use Live' =
+			-- PRIME-side slicers that the pre-calculated Scorecard Data table cannot reflect
+			ISFILTERED ( 'Funding Office' ) || ISFILTERED ( 'Project Funding Office' )
+		isHidden
+		displayFolder: Scorecard
+		lineageTag: 1cf8565a-2dc1-4a51-aead-6c62163bbbf3
 
 	column Column1
 		dataType: string
