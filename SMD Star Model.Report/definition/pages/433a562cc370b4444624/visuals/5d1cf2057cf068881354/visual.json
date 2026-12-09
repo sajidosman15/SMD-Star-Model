@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5d1cf2057cf068881354",
   "position": {
     "x": 13,
@@ -44,7 +44,7 @@
               },
               "queryRef": "Country Goal.Strategic goals",
               "nativeQueryRef": "Goal",
-              "active": false,
+              "active": true,
               "displayName": "Goal"
             },
             {
@@ -60,7 +60,7 @@
               },
               "queryRef": "PMT Milestone.HumanitarianText",
               "nativeQueryRef": "Context",
-              "active": false,
+              "active": true,
               "displayName": "Context"
             },
             {
@@ -76,7 +76,7 @@
               },
               "queryRef": "PMT Milestone.Strategy Indicator ID",
               "nativeQueryRef": "Strategy Indicator ID",
-              "active": false,
+              "active": true,
               "displayName": "Strategy Indicator ID"
             },
             {
@@ -92,7 +92,7 @@
               },
               "queryRef": "PMT Milestone.PMT Indicator Name",
               "nativeQueryRef": "Indicator",
-              "active": false,
+              "active": true,
               "displayName": "Indicator"
             },
             {
@@ -108,7 +108,7 @@
               },
               "queryRef": "PMT Milestone.CountryIndex",
               "nativeQueryRef": "#",
-              "active": false,
+              "active": true,
               "displayName": "#"
             }
           ]
@@ -1757,6 +1757,40 @@
           }
         },
         "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m1",
+              "Entity": "_Measures",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m1"
+                        }
+                      },
+                      "Property": "PMT Table Row Visible"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "User"
       },
       {
@@ -2080,6 +2114,5 @@
       }
     ],
     "filterSortOrder": "Custom"
-  },
-  "isHidden": true
+  }
 }

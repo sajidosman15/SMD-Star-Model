@@ -194,11 +194,19 @@ expression fnPRIMEQuery =
 	annotation PBI_NavigationStepName = Navigation
 
 expression 'PRIME Logframe Source' =
+		// Logframes come from IPTT_Logframe, as in the old IPTT Logframe export.
+		// Logframe only supplies the project instance, project code and indicator for each IPTT_Logframe key.
 		let
-		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(Logframe, ""LogframeKey"", Logframe[LogframeKey], ""Indicator_Id"", Logframe[Indicator_ID], ""ProjectInstanceID"", Logframe[ProjectInstanceID], ""ProjectCode"", Logframe[ProjectCode], ""LogFrame_Level_Number"", Logframe[LogFrame_Level_Number])"),
-		    Typed = Table.TransformColumnTypes(Source, {{"LogframeKey", type text}, {"Indicator_Id", type text}, {"ProjectInstanceID", type text}, {"ProjectCode", type text}, {"LogFrame_Level_Number", type text}})
+		    IPTT = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(IPTT_Logframe, ""LogframeKey"", IPTT_Logframe[LogframeKey], ""LogFrame_Level_Number"", IPTT_Logframe[LogFrame_Level_Number])"),
+		    IPTTTyped = Table.TransformColumnTypes(IPTT, {{"LogframeKey", type text}, {"LogFrame_Level_Number", type text}}),
+		    IPTTDistinct = Table.Distinct(IPTTTyped, {"LogframeKey"}),
+		    Logframe = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(Logframe, ""LogframeKey"", Logframe[LogframeKey], ""Indicator_Id"", Logframe[Indicator_ID], ""ProjectInstanceID"", Logframe[ProjectInstanceID], ""ProjectCode"", Logframe[ProjectCode])"),
+		    LogframeTyped = Table.TransformColumnTypes(Logframe, {{"LogframeKey", type text}, {"Indicator_Id", type text}, {"ProjectInstanceID", type text}, {"ProjectCode", type text}}),
+		    Joined = Table.NestedJoin(IPTTDistinct, {"LogframeKey"}, LogframeTyped, {"LogframeKey"}, "Logframe", JoinKind.Inner),
+		    Expanded = Table.ExpandTableColumn(Joined, "Logframe", {"Indicator_Id", "ProjectInstanceID", "ProjectCode"}),
+		    Result = Table.SelectColumns(Expanded, {"LogframeKey", "Indicator_Id", "ProjectInstanceID", "ProjectCode", "LogFrame_Level_Number"})
 		in
-		    Typed
+		    Result
 	lineageTag: 16a2e1f2-bd89-4a4e-a6ca-a1fb25e7bbc8
 	queryGroup: PRIME
 
@@ -230,14 +238,23 @@ expression 'PRIME Project Source' =
 	annotation PBI_ResultType = Table
 
 expression 'PRIME Project Location' =
-		// One implementing country per project. Used as "Location" for the PRIME country; projects with several countries fall back to the implementing office.
+		// Cluster office rule (same as the old IPTT Logframe export):
+		// a project implemented by Malawi, Kenya or Nepal & Bhutan whose ONLY implementing location
+		// is Madagascar, Zimbabwe or Bhutan is assigned to that child country.
+		// A project with more than one location stays with its parent office (see the Country step in PRIME Indicator).
 		let
+		    ClusterOffices = {"Malawi", "Kenya", "Nepal & Bhutan"},
+		    ClusterLocations = {"Madagascar", "Zimbabwe", "Bhutan"},
 		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(ProjectImplementingLocations, ""ProjectInstanceID"", ProjectImplementingLocations[ProjectInstanceID], ""CountryName"", ProjectImplementingLocations[CountryName])"),
 		    Typed = Table.TransformColumnTypes(Source, {{"ProjectInstanceID", type text}, {"CountryName", type text}}),
 		    NonBlank = Table.SelectRows(Typed, each [CountryName] <> null and [CountryName] <> ""),
 		    Distinct = Table.Distinct(NonBlank),
+		    // count ALL locations of the project, not only the cluster ones
 		    Grouped = Table.Group(Distinct, {"ProjectInstanceID"}, {{"Countries", each [CountryName], type list}}),
-		    Location = Table.AddColumn(Grouped, "Location", each if List.Count([Countries]) = 1 then [Countries]{0} else null, type text),
+		    SingleLocation = Table.SelectRows(Grouped, each List.Count([Countries]) = 1 and List.Contains(ClusterLocations, [Countries]{0})),
+		    ClusterProjects = Table.SelectColumns(Table.SelectRows(#"PRIME Project Source", each List.Contains(ClusterOffices, [ProjectImplementingOfficeName])), {"ProjectInstanceID"}),
+		    Joined = Table.NestedJoin(SingleLocation, {"ProjectInstanceID"}, ClusterProjects, {"ProjectInstanceID"}, "Office", JoinKind.Inner),
+		    Location = Table.AddColumn(Joined, "Location", each [Countries]{0}, type text),
 		    Result = Table.SelectColumns(Location, {"ProjectInstanceID", "Location"})
 		in
 		    Result

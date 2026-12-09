@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b6190fa3c7d09b511204",
   "position": {
     "x": 1215,
@@ -13,6 +13,5 @@
     "displayName": "outcome show",
     "groupMode": "ScaleMode"
   },
-  "parentGroupName": "7724cc5f0cccb3802246",
-  "isHidden": true
+  "parentGroupName": "7724cc5f0cccb3802246"
 }
