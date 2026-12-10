@@ -8,7 +8,7 @@ table _Measures
 			    " "
 			)
 		isHidden
-		displayFolder: Child Rights Situation
+		displayFolder: 10. Titles & Labels\4. Tooltips
 		lineageTag: 3a246b1b-83c4-48d7-9a48-73a5d20e48ec
 
 	measure 'Tooltip Button HTML' =
@@ -139,7 +139,7 @@ table _Measures
 			</body>
 			</html>
 			"
-		displayFolder: Context
+		displayFolder: 11. Custom Visuals & HTML\Page UI
 		lineageTag: f32a634e-d936-4fde-a437-2ee4ce0e3fd8
 
 	measure 'Selected Implementing Location' =
@@ -157,7 +157,7 @@ table _Measures
 			        ", "
 			    )
 			)
-		displayFolder: Country
+		displayFolder: 10. Titles & Labels\1. Selection
 		lineageTag: 9a1248cb-30c1-4108-85c9-355761b2e66d
 
 	measure 'Total Country' =
@@ -170,7 +170,7 @@ table _Measures
 			    }
 			)
 		formatString: 0
-		displayFolder: Country
+		displayFolder: 10. Titles & Labels\1. Selection
 		lineageTag: 87957247-6fc8-443a-9fc9-8e9ec9f95f01
 
 	measure 'Strategic Goals No Data Tooltip' =
@@ -179,35 +179,35 @@ table _Measures
 			🛈 Indicator is in use in PRIME, but actual not yet reported in PRIME
 			🛈 Indicator not currently in use.
 			🛈 Use the Strategic Goals more detailed tables to understand where this is the case."
-		displayFolder: Country Goal
+		displayFolder: 10. Titles & Labels\4. Tooltips
 		lineageTag: f1fcd7d1-9c39-4707-b4f6-0f2a62ddf4c2
 
 	measure 'Title Deep Dive Indicator Level' = "Indicator-Level Actuals (" & SELECTEDVALUE('Year'[Strategic Year],2025) & ") (PRIME Only) for Country " & [Selected Implementing Location]
-		displayFolder: Country Goal\1. Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 38579448-6388-454d-b2c9-4d383f7ce8b4
 
 	measure 'Title Deep Dive Page' = "This page presents the " & SELECTEDVALUE('Year'[Strategic Year],2025) & " data for Goal: " & SELECTEDVALUE('Country Goal'[Strategic goals], "All")
-		displayFolder: Country Goal\1. Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: abb514f3-fa0f-4a5b-a63f-be6ca6e89329
 
 	measure 'Title Deep Dive Strategy Level' = "Indicator Strategy-Level Actuals and Targets (" & SELECTEDVALUE('Year'[Strategic Year],2025) & ") for Country " & [Selected Implementing Location]
-		displayFolder: Country Goal\1. Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 32360554-6909-45df-97ea-943fc0261e61
 
 	measure 'Title Overview Achievement Button' = "‎ ‎ ‎ Strategy Map Performance for " & [Selected Implementing Location]
-		displayFolder: Country Goal\1. Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: aee7cb84-8699-4844-8a30-ee55bdfdadda
 
 	measure 'Title Overview Strategic Goal' = "Strategic Goal Indicator Status for " & [Selected Implementing Location] & " - " & [Year Selected]
-		displayFolder: Country Goal\1. Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 43111acf-5f82-45e9-9e3d-566e65433c05
 
 	measure 'Title Overview Vision Button' = "‎ ‎ ‎ Strategy Map for " & [Selected Implementing Location]
-		displayFolder: Country Goal\1. Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: d0071561-1951-4bc2-bf30-c82aeddc3854
 
 	measure 'BAR Strategy Goal' = IF([# PMT Indicators] <> BLANK(), [HTML Strategic Goal Bar Chart], BLANK())
-		displayFolder: Country Goal\2. Custom Visual
+		displayFolder: 11. Custom Visuals & HTML\Strategic Goal Bar
 		lineageTag: 2daf74e9-9fca-4f71-8841-7bcefa5b896c
 
 	measure 'CSS Strategic Goal bar Chart' =
@@ -292,7 +292,7 @@ table _Measures
 			  font: 14px 'Poppins', Arial, sans-serif;
 			}
 			"
-		displayFolder: Country Goal\2. Custom Visual
+		displayFolder: 11. Custom Visuals & HTML\Strategic Goal Bar
 		lineageTag: 1c4f284c-80b8-4021-a4dd-8179c5a8be41
 
 	measure 'HTML Strategic Goal Bar Chart' =
@@ -319,7 +319,7 @@ table _Measures
 			    </g>
 			  </svg>
 			</figure>"
-		displayFolder: Country Goal\2. Custom Visual
+		displayFolder: 11. Custom Visuals & HTML\Strategic Goal Bar
 		lineageTag: 35e79b41-c49b-4a72-b6ea-bfd348492ec5
 
 	measure 'Max Value for Strategic Goal' = ```
@@ -343,17 +343,17 @@ table _Measures
 			)
 			```
 		formatString: 0
-		displayFolder: Country Goal\2. Custom Visual
+		displayFolder: 11. Custom Visuals & HTML\Strategic Goal Bar
 		lineageTag: f4910fa2-3fda-45a8-8678-832817c686c7
 
 	measure 'Funding Dashboard Link' = "https://app.powerbi.com/reportEmbed?reportId=566ae233-943b-4f99-b190-ba61b8c0e37f&autoAuth=true&ctid=37ef3d19-1651-4452-b761-dc2414bf0416"
 		isHidden
-		displayFolder: Data Source
+		displayFolder: 12. Data Source & Links
 		lineageTag: cc219a5c-29e6-4961-86fd-1a09057cc6a8
 
 	measure 'Guidance Document Link' = "https://savethechildren1.sharepoint.com/:f:/r/sites/2025-27strategy/Shared%20Documents/2025-27%20Strategy%20Monitoring%20and%20Management/Strategy%20Monitoring%20%26%20Management%20Guidance/Strategy%20Management%20Dashboard/User%20Guide?csf=1&web=1&e=EulTes"
 		isHidden
-		displayFolder: Data Source
+		displayFolder: 12. Data Source & Links
 		lineageTag: 9aa2de52-4e2b-4af6-a12b-faa9caa13137
 
 	measure 'Last Update Dynamic' =
@@ -369,12 +369,12 @@ table _Measures
 			)
 		formatString: General Date
 		isHidden
-		displayFolder: Data Source
+		displayFolder: 12. Data Source & Links
 		lineageTag: 60ea4764-39a9-4741-8983-d54bca9b3cee
 
 	measure '% to Target Enabler Scorecard' = DIVIDE([Result Enabler Scorecard],[Target Enabler Scorecard],BLANK())
 		formatString: 0%;-0%;0%
-		displayFolder: Enabler Scorecard Data
+		displayFolder: 07. Enablers\5. Enabler Scorecard
 		lineageTag: e36bc127-b4ba-44c7-995b-1b5d683c399b
 
 	measure '2025 Target Enabler Scorecard Display' =
@@ -383,7 +383,7 @@ table _Measures
 			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Enabler Scorecard Data
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: cae7b00e-6f78-4c6f-9330-f5560c03f616
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -394,7 +394,7 @@ table _Measures
 			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Enabler Scorecard Data
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: 1b5bd772-638b-4033-b6b1-3a05a35fc478
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -405,20 +405,20 @@ table _Measures
 			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Enabler Scorecard Data
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: 6ae5f34a-6018-478b-81cb-9db33df8f614
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Enabler Scorecard Title' = "Global Enablers Scorecard - " & SELECTEDVALUE('Year'[Strategic Year], "All Year")
-		displayFolder: Enabler Scorecard Data
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: 90e67007-1855-45b0-bf01-6df8f3085bc6
 
 	measure 'Result Enabler Scorecard' =
 			CALCULATE(
 			    SUM('Enabler Scorecard Data'[Actual])
 			)
-		displayFolder: Enabler Scorecard Data
+		displayFolder: 07. Enablers\5. Enabler Scorecard
 		lineageTag: 5d9b3ecb-c799-4211-b1e9-d889ca68a6cd
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -427,7 +427,7 @@ table _Measures
 			CALCULATE(
 			    SUM('Enabler Scorecard Data'[Target])
 			)
-		displayFolder: Enabler Scorecard Data
+		displayFolder: 07. Enablers\5. Enabler Scorecard
 		lineageTag: 0771386c-5064-4d22-b925-5db75e88af45
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -446,7 +446,7 @@ table _Measures
 			            _value
 			        )
 			    )
-		displayFolder: Enabler Scorecard Data
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: a3e51df4-5543-42ec-9291-9c09793b898f
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -462,7 +462,7 @@ table _Measures
 			    'Enablers Data'[Strategic Year] = SELECTEDVALUE('Year'[Strategic Year], 2025)
 			)
 			```
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 3710d82b-678b-455f-973f-09ce20467fb7
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -478,7 +478,7 @@ table _Measures
 			    'Enablers Data'[Strategic Year] = SELECTEDVALUE('Year'[Strategic Year], 2025)
 			)
 			```
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 146fbcce-4342-4011-b702-8c4606a2bde8
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -492,7 +492,7 @@ table _Measures
 			    SUM('Enablers Data'[Target]), 
 			    AVERAGE('Enablers Data'[Target])))
 			```
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 7d27ac29-90c4-404c-841a-cedd74331aa9
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -509,7 +509,7 @@ table _Measures
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
 			```
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: ffb38e9b-92a0-4013-b569-f07175c6b52c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -526,7 +526,7 @@ table _Measures
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
 			```
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: e3f2a25f-b056-484b-85f9-3f544c41a36e
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -543,7 +543,7 @@ table _Measures
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
 			```
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 1cb56c23-c1d0-42eb-87f2-db9c17109740
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -560,7 +560,7 @@ table _Measures
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
 			```
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 46b0c9e0-3978-4cd7-9071-fa05331e466e
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -574,7 +574,7 @@ table _Measures
 			    SUM('Enablers Data'[Target exp]), 
 			    AVERAGE('Enablers Data'[Target exp])))
 			```
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 43de1b7a-45fc-4f65-b668-27b4098c4dbe
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -585,7 +585,7 @@ table _Measures
 			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: b95e8905-1d52-4ffe-af4f-dec410776358
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -596,7 +596,7 @@ table _Measures
 			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: fa7896d8-b960-472a-b23b-0359ae729ed0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -607,13 +607,13 @@ table _Measures
 			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: 3aecbf8c-9a75-4901-bcd7-475761bc1e38
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Enabler Actual Exp' = CALCULATE(SUM('Enablers Data'[Actual exp]))
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: 1bdb05e1-360c-437a-bf76-5dbbf048ca06
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -622,7 +622,7 @@ table _Measures
 			CALCULATE(
 			    SUM('Enablers Data'[Actual])
 			)
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: b0c06240-a74c-4027-bf80-7bd79ecb24b3
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -631,7 +631,7 @@ table _Measures
 			CALCULATE(
 			    SUM('Enablers Data'[Target])
 			)
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: 26528f66-35b7-4df9-ad47-3c00dfca6797
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -650,7 +650,7 @@ table _Measures
 			            _value
 			        )
 			    )
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: c043f5bf-7641-4f4a-8ec1-dfe16d5fa2b4
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -659,27 +659,27 @@ table _Measures
 			CALCULATE(
 			    SUM('Enablers Data'[Target exp])
 			)
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: 8937c336-76ee-419d-a9b2-d1f6026c90db
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Progress to target' = ROUND(DIVIDE([Aggregated Result exp], [Aggregated Target 2025 exp], BLANK()),2)
 		formatString: 0%;-0%;0%
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: acd156b3-9bee-43fe-9cfe-62905c8aaa17
 
 	measure 'Progress to target (Dynamic)' = ROUND(DIVIDE([Aggregated Result exp], [Aggregated Target exp], BLANK()),2)
 		formatString: 0%;-0%;0%
-		displayFolder: Enablers Data
+		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 7051b301-7d89-4d6e-a4c8-c4c1d0e13610
 
 	measure 'ALL Enabler Count Formatting' = "(" & COALESCE([# Enablers Indicators],0) & ")"
-		displayFolder: Enablers Indicators\0. Enabler Indicators Formatting
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: fc59543a-331c-4221-b0d8-b271d7e639e1
 
 	measure 'Actual Entered No Target Enabler Count Formatting' = "(" & COALESCE([# Actual Entered but no Target Enablers],0) & ")"
-		displayFolder: Enablers Indicators\0. Enabler Indicators Formatting
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: 6448a982-a6e2-41ba-a755-584546a80a61
 
 	measure 'BG Color Enabler' =
@@ -713,27 +713,27 @@ table _Measures
 			)
 			
 			RETURN bg_color
-		displayFolder: Enablers Indicators\0. Enabler Indicators Formatting
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: 22ec7a47-0312-4e01-8e28-91731118727c
 
 	measure 'In Progress Enabler Count Formatting' = "(" & COALESCE([# On Going Enabler Indicators],0) & ")"
-		displayFolder: Enablers Indicators\0. Enabler Indicators Formatting
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: da289eac-bbe3-4c3c-8d0c-5f8ccffa6fb5
 
 	measure 'Indicator not currently in use Enabler Count Formatting' = "(" & COALESCE([# Indicator not currently in use (Enablers Indicator)],0) & ")"
-		displayFolder: Enablers Indicators\0. Enabler Indicators Formatting
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: 1feb4779-291a-4f87-b982-01e8cea30334
 
 	measure 'Off Track Enabler Count Formatting' = "(" & COALESCE([# Off Track Enabler Indicators],0) & ")"
-		displayFolder: Enablers Indicators\0. Enabler Indicators Formatting
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: 465fac2e-242a-43de-a465-d22b84534473
 
 	measure 'On Track Enabler Count Formatting' = "(" & COALESCE([# On Track Enabler Indicators],0) & ")"
-		displayFolder: Enablers Indicators\0. Enabler Indicators Formatting
+		displayFolder: 07. Enablers\6. Formatting
 		lineageTag: 4602899f-03d8-49df-96ab-37b24294c90f
 
 	measure 'Title Enabler Indicators Status' = "Enabler Indicators Status for " & [Selected Implementing Location] & " - " & SELECTEDVALUE('Year'[Strategic Year], "All Year")
-		displayFolder: Enablers Indicators\0. Enabler Indicators Formatting
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: b12b4a65-3998-4fae-be1c-7efa555822c2
 
 	measure '# Actual Entered but no Target Enablers' = ```
@@ -757,12 +757,12 @@ table _Measures
 			)
 			```
 		formatString: 0
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 14dd9538-1566-4b0a-ad26-61b7cd3a0c4b
 
 	measure '# Enablers Indicators' = DISTINCTCOUNTNOBLANK('Enablers Indicators'[CountryEnablerIndicatorKey])
 		formatString: 0
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 67ca79d4-eaf3-4653-9211-460961679415
 
 	measure '# Indicator not currently in use (Enablers Indicator)' = ```
@@ -784,7 +784,7 @@ table _Measures
 			)
 			```
 		formatString: 0
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 720f1672-2fdb-49fa-851e-059ced27951a
 
 	measure '# No Data Enabler Indicators' = ```
@@ -797,7 +797,7 @@ table _Measures
 			RETURN COUNTROWS(FILTER(TargetTable,ISBLANK([Target Achieved])))
 			```
 		formatString: #,0
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 018c8e0f-b5f5-4da2-9f38-c9a34574b3d2
 
 	measure '# Of Enabler Indicators Achieved Target' = ```
@@ -810,7 +810,7 @@ table _Measures
 			RETURN COUNTROWS(FILTER(TargetTable, [Target Achieved] >= 1))
 			```
 		formatString: 0
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 02fa1746-459a-4747-9c54-b6c4c779acb4
 
 	measure '# Off Track Enabler Indicators' = ```
@@ -823,7 +823,7 @@ table _Measures
 			RETURN COUNTROWS(FILTER(TargetTable, NOT ISBLANK([Target Achieved]) && [Target Achieved] < 0.70))
 			```
 		formatString: #,0
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 65825a6a-f824-4d77-bcf6-c96b78e017fc
 
 	measure '# On Going Enabler Indicators' = ```
@@ -835,7 +835,7 @@ table _Measures
 			RETURN COUNTROWS(FILTER(TargetTable, [Target Achieved] >= 0.70 && [Target Achieved] < 0.95))
 			```
 		formatString: #,0
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 4f1e1a59-79ca-4675-9e8a-f54110648716
 
 	measure '# On Track Enabler Indicators' = ```
@@ -861,7 +861,7 @@ table _Measures
 			)
 			```
 		formatString: 0
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 8a8b69f7-3950-44dc-bcd8-ef0a7e666908
 
 	measure '% To Target Enabler' = ```
@@ -874,7 +874,7 @@ table _Measures
 			RETURN ROUND(DIVIDE(SUMX(ActualVSTarget,[Enabler_Actual]),SUMX(ActualVSTarget,[Enabler_Target])),2)
 			```
 		formatString: 0%;-0%;0%
-		displayFolder: Enablers Indicators\1. Enabler Indicators Measures
+		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: 62135b44-dbee-4492-89b9-bfb821d70bae
 
 	measure 'Enabler No Data Tooltip' = ```
@@ -883,19 +883,19 @@ table _Measures
 			🛈 Indicator not currently in use.
 			🛈 Use the Enabler more detailed tables to understand where this is the case."
 			```
-		displayFolder: Enablers\0. Enabler Formatting
+		displayFolder: 10. Titles & Labels\4. Tooltips
 		lineageTag: cb082fad-281a-4654-8cb4-3d490f36ba4c
 
 	measure 'Title Overview Enabler' = "Enabler Indicator Status for " & [Selected Implementing Location] & " - " & [Year Selected]
-		displayFolder: Enablers\0. Enabler Formatting
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: e8ea5305-d1f9-4621-84a4-cc2a5c6f995c
 
 	measure 'Total Enabler Table Title' = "Enabler Table for " & [Selected Implementing Location] &  "-" & SELECTEDVALUE('Year'[Strategic Year], "All Year")
-		displayFolder: Enablers\0. Enabler Formatting
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 7a92036c-9af5-42a1-8784-cbdc265eb0a5
 
 	measure 'BAR Enablers' = IF([# Enablers Indicators] <> BLANK(), [HTML Enablers Bar Chart], BLANK())
-		displayFolder: Enablers\2. Enabler Bar Chart
+		displayFolder: 11. Custom Visuals & HTML\Enabler Bar
 		lineageTag: 1763fead-14a5-4dd6-abf2-a061f72eeaa4
 
 	measure 'HTML Enablers Bar Chart' =
@@ -922,7 +922,7 @@ table _Measures
 			    </g>
 			  </svg>
 			</figure>"
-		displayFolder: Enablers\2. Enabler Bar Chart
+		displayFolder: 11. Custom Visuals & HTML\Enabler Bar
 		lineageTag: 6716b183-c855-4890-9a35-b5f55e56c3f4
 
 	measure 'Max Value for Enablers' = ```
@@ -937,7 +937,7 @@ table _Measures
 			RETURN MAXX(SummaryGoal,[CountIndicator])
 			```
 		formatString: 0
-		displayFolder: Enablers\2. Enabler Bar Chart
+		displayFolder: 11. Custom Visuals & HTML\Enabler Bar
 		lineageTag: 9a3792a8-a608-485a-89f4-74c97e7fee0e
 
 	measure '% Target Achieved (Prime/PMT)' = ```
@@ -950,11 +950,11 @@ table _Measures
 			RETURN DIVIDE(SUMX(ActualVSTarget,[Prime_And_PMT_Actual]),SUMX(ActualVSTarget,[PMT_Target]))
 			```
 		formatString: 0%;-0%;0%
-		displayFolder: Fact PMT Result\1. PMT Scorecard Data Measure
+		displayFolder: 03. PRIME & PMT Combined\1. Actual (PMT Wins)
 		lineageTag: 9f7a7eb7-751a-4cad-8de5-6dab25d009a7
 
 	measure 'Actual - Latest Value (PMT)' = SUM('Fact PMT Result'[Actual YTD])
-		displayFolder: Fact PMT Result\1. PMT Scorecard Data Measure
+		displayFolder: 02. PMT\1. Actual & Target
 		lineageTag: 0d0f8cc5-4bf1-4b9b-a3e9-6701b735fb0d
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -964,7 +964,7 @@ table _Measures
 					ADDCOLUMNS(
 						SUMMARIZECOLUMNS(
 							'Country'[Country Name Mapped Prime],
-							'Country Indicator'[Mapping Key],
+							'PMT PRIME Bridge'[Mapping Key],
 							"Actual_Prime", [Actual - Latest Value (YTD) (Prime)],
 							"Actual_PMT", [Actual - Latest Value (PMT)]
 						),
@@ -973,7 +973,7 @@ table _Measures
 			
 			RETURN SUMX(SummaryTable,[Actual_Prime_and_PMT])
 			```
-		displayFolder: Fact PMT Result\1. PMT Scorecard Data Measure
+		displayFolder: 03. PRIME & PMT Combined\1. Actual (PMT Wins)
 		lineageTag: b872a83f-388c-4cff-97dc-f901f0caf47f
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -983,7 +983,7 @@ table _Measures
 					ADDCOLUMNS(
 						SUMMARIZECOLUMNS(
 							'Country'[Country Name Mapped Prime],
-							'Country Indicator'[Mapping Key],
+							'PMT PRIME Bridge'[Mapping Key],
 							'PMT Milestone'[PMT Scorecard ID],
 							"Actual_Prime", [Actual - Latest Value (YTD) (Prime)],
 							"Actual_PMT", [Actual - Latest Value (PMT)]
@@ -994,7 +994,7 @@ table _Measures
 			RETURN SUMX(SummaryTable,[ActualFromWhere])
 			```
 		formatString: 0
-		displayFolder: Fact PMT Result\1. PMT Scorecard Data Measure
+		displayFolder: 03. PRIME & PMT Combined\1. Actual (PMT Wins)
 		lineageTag: c0f81b0e-ebff-4c90-a1d9-9edab1a74725
 
 	measure 'Strategic Goal Number Target 2025 (PMT)' =
@@ -1004,7 +1004,7 @@ table _Measures
 			    'Fact PMT Result'[Strategic Year] = 2025,
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
-		displayFolder: Fact PMT Result\1. PMT Scorecard Data Measure
+		displayFolder: 02. PMT\1. Actual & Target
 		lineageTag: d1dad38d-ca44-4075-a8bf-6e6b5162523c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1016,7 +1016,7 @@ table _Measures
 			    'Fact PMT Result'[Strategic Year] = 2026,
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
-		displayFolder: Fact PMT Result\1. PMT Scorecard Data Measure
+		displayFolder: 02. PMT\1. Actual & Target
 		lineageTag: ff939612-215b-4175-ae84-26dd8662e9a5
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1028,7 +1028,7 @@ table _Measures
 			    'Fact PMT Result'[Strategic Year] = 2027,
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
-		displayFolder: Fact PMT Result\1. PMT Scorecard Data Measure
+		displayFolder: 02. PMT\1. Actual & Target
 		lineageTag: f03b6af5-2b9e-4d56-8991-65c2ece2d3ad
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1037,7 +1037,7 @@ table _Measures
 			CALCULATE(
 			    SUM('Fact PMT Result'[Target])
 			)
-		displayFolder: Fact PMT Result\1. PMT Scorecard Data Measure
+		displayFolder: 02. PMT\1. Actual & Target
 		lineageTag: 48a855cd-ca97-4440-8b16-2d03233a5a23
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1048,7 +1048,7 @@ table _Measures
 			    ADDCOLUMNS (
 			        SUMMARIZECOLUMNS (
 			            'Country'[Country Name Mapped Prime],
-			            'Country Indicator'[Mapping Key],
+			            'PMT PRIME Bridge'[Mapping Key],
 			            "@Prime",
 			                CALCULATE (
 			                    COALESCE (
@@ -1063,7 +1063,7 @@ table _Measures
 			    )
 			RETURN
 			    SUMX ( SummaryTable, [@Value] )
-		displayFolder: Disaggregation\Boy<18
+		displayFolder: 04. Disaggregation\Boy<18
 		lineageTag: bd588ee6-9d54-46fb-88a9-92a544625173
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1074,7 +1074,7 @@ table _Measures
 			    ADDCOLUMNS (
 			        SUMMARIZECOLUMNS (
 			            'Country'[Country Name Mapped Prime],
-			            'Country Indicator'[Mapping Key],
+			            'PMT PRIME Bridge'[Mapping Key],
 			            "@Prime",
 			                CALCULATE (
 			                    COALESCE (
@@ -1089,7 +1089,7 @@ table _Measures
 			    )
 			RETURN
 			    SUMX ( SummaryTable, [@Value] )
-		displayFolder: Disaggregation\Girl<18
+		displayFolder: 04. Disaggregation\Girl<18
 		lineageTag: e97bcfe9-c89b-460b-b0b3-4206f71b1ef1
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1100,7 +1100,7 @@ table _Measures
 			    ADDCOLUMNS (
 			        SUMMARIZECOLUMNS (
 			            'Country'[Country Name Mapped Prime],
-			            'Country Indicator'[Mapping Key],
+			            'PMT PRIME Bridge'[Mapping Key],
 			            "@Prime",
 			                CALCULATE (
 			                    COALESCE (
@@ -1115,7 +1115,7 @@ table _Measures
 			    )
 			RETURN
 			    SUMX ( SummaryTable, [@Value] )
-		displayFolder: Disaggregation\Men>18
+		displayFolder: 04. Disaggregation\Men>18
 		lineageTag: c76bdada-6255-4bd6-a63b-d811b05ee03c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1126,7 +1126,7 @@ table _Measures
 			    ADDCOLUMNS (
 			        SUMMARIZECOLUMNS (
 			            'Country'[Country Name Mapped Prime],
-			            'Country Indicator'[Mapping Key],
+			            'PMT PRIME Bridge'[Mapping Key],
 			            "@Prime",
 			                CALCULATE (
 			                    COALESCE (
@@ -1141,7 +1141,7 @@ table _Measures
 			    )
 			RETURN
 			    SUMX ( SummaryTable, [@Value] )
-		displayFolder: Disaggregation\Other Gender<18
+		displayFolder: 04. Disaggregation\Other Gender<18
 		lineageTag: 2185a8c5-2692-4233-850c-8d3c22d988f4
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1152,7 +1152,7 @@ table _Measures
 			    ADDCOLUMNS (
 			        SUMMARIZECOLUMNS (
 			            'Country'[Country Name Mapped Prime],
-			            'Country Indicator'[Mapping Key],
+			            'PMT PRIME Bridge'[Mapping Key],
 			            "@Prime",
 			                CALCULATE (
 			                    COALESCE (
@@ -1167,7 +1167,7 @@ table _Measures
 			    )
 			RETURN
 			    SUMX ( SummaryTable, [@Value] )
-		displayFolder: Disaggregation\Other Gender>18
+		displayFolder: 04. Disaggregation\Other Gender>18
 		lineageTag: adb07b53-0f0a-403f-9c35-70208cc35fe3
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1178,7 +1178,7 @@ table _Measures
 			    ADDCOLUMNS (
 			        SUMMARIZECOLUMNS (
 			            'Country'[Country Name Mapped Prime],
-			            'Country Indicator'[Mapping Key],
+			            'PMT PRIME Bridge'[Mapping Key],
 			            "@Prime",
 			                CALCULATE (
 			                    COALESCE (
@@ -1193,7 +1193,7 @@ table _Measures
 			    )
 			RETURN
 			    SUMX ( SummaryTable, [@Value] )
-		displayFolder: Disaggregation\Women>18
+		displayFolder: 04. Disaggregation\Women>18
 		lineageTag: b4b36757-a5bc-42e3-a894-7d1fe5a23328
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1202,7 +1202,7 @@ table _Measures
 			CALCULATE(
 			    [Strategic Goal Target (PMT)],
 			    'Fact PMT Result'[Data Format] = "Number")
-		displayFolder: Fact PMT Result\Mahabub
+		displayFolder: 02. PMT\1. Actual & Target
 		lineageTag: 7e9bba70-2d81-40c1-87ab-30cf7dde9a56
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1216,7 +1216,7 @@ table _Measures
 			    ),
 			    'Fact PRIME Disaggregation'[Sex Age Group] = "Unknown"
 			)
-		displayFolder: Disaggregation\Unknown
+		displayFolder: 04. Disaggregation\Unknown
 		lineageTag: ec51014b-7bf2-421a-b671-065515244e0c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1236,7 +1236,7 @@ table _Measures
 			    Total_Actual_Number,
 			    Total_Actual_Percent
 			)
-		displayFolder: Fact PRIME Result\1. Strategy Aggregation - Level 1
+		displayFolder: 01. PRIME\1. Indicator Level
 		lineageTag: 1ba809f3-32a6-4c24-8bb5-69ba6ae00931
 
 	measure 'Indicator Target Data (PRIME)' =
@@ -1254,7 +1254,7 @@ table _Measures
 			    Total_Target_Number,
 			    Total_Target_Percent
 			)
-		displayFolder: Fact PRIME Result\1. Strategy Aggregation - Level 1
+		displayFolder: 01. PRIME\1. Indicator Level
 		lineageTag: 0f3740e1-1a69-44e4-8924-376ad9348e54
 
 	measure 'Number Actual Before Adjustment' =
@@ -1269,11 +1269,11 @@ table _Measures
 			    Total_Actual,
 			    BLANK()
 			)
-		displayFolder: Fact PRIME Result\1. Strategy Aggregation - Level 1
+		displayFolder: 01. PRIME\1. Indicator Level
 		lineageTag: a9763cc1-65a5-4401-8f33-be835400a10b
 
 	measure 'Sum Of Denominator' = SUM('Fact PRIME Result'[Actual - latest value (YTD) - Denominator])
-		displayFolder: Fact PRIME Result\1. Strategy Aggregation - Level 1
+		displayFolder: 01. PRIME\1. Indicator Level
 		lineageTag: a4dd06de-1f28-4200-8110-fc04f0fb037c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1284,7 +1284,7 @@ table _Measures
 			    'Fact PRIME Result'[StrategyYear] = SELECTEDVALUE('Year'[Strategic Year], 2025)
 			)
 			```
-		displayFolder: Fact PRIME Result\2. Strategy Aggregation - Level 2
+		displayFolder: 01. PRIME\2. Indicator Level (Selected Year)
 		lineageTag: bc3f7deb-a5a4-4470-b3d0-300d9457ed79
 
 	measure 'Indicator Target Data (PRIME) Filtered' = ```
@@ -1293,7 +1293,7 @@ table _Measures
 			    'Fact PRIME Result'[StrategyYear] = SELECTEDVALUE('Year'[Strategic Year], 2025)
 			)
 			```
-		displayFolder: Fact PRIME Result\2. Strategy Aggregation - Level 2
+		displayFolder: 01. PRIME\2. Indicator Level (Selected Year)
 		lineageTag: 9530d524-96ba-44e7-8c0a-44074da3245a
 
 	measure 'Number Actual Before Adjustment Filtered' = ```
@@ -1302,7 +1302,7 @@ table _Measures
 			    'Fact PRIME Result'[StrategyYear] = SELECTEDVALUE('Year'[Strategic Year], 2025)
 			)
 			```
-		displayFolder: Fact PRIME Result\2. Strategy Aggregation - Level 2
+		displayFolder: 01. PRIME\2. Indicator Level (Selected Year)
 		lineageTag: 7f3b5140-a83e-4b6e-8239-9ef9594ce284
 
 	measure 'Sum Of Denominator Filtered' = ```
@@ -1311,19 +1311,19 @@ table _Measures
 			    'Fact PRIME Result'[StrategyYear] = SELECTEDVALUE('Year'[Strategic Year], 2025)
 			)
 			```
-		displayFolder: Fact PRIME Result\2. Strategy Aggregation - Level 2
+		displayFolder: 01. PRIME\2. Indicator Level (Selected Year)
 		lineageTag: 22566d13-2a3e-4100-8e0e-1e93688039fd
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Actual Percent Strategy Level' = DIVIDE ( [PRIME Actual Percent Numerator SL], [Aggregated Actual Percent Denominator (PRIME)] )
-		displayFolder: Fact PRIME Result\3. Strategy Aggregation - Level 3
+		displayFolder: 01. PRIME\4. Strategy Level Result
 		lineageTag: 7a7a7f43-784e-4fd0-aa68-afee05dacab9
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Target Percent Strategy Level' = DIVIDE ( [PRIME Target Percent Numerator SL], [Aggregated Actual Percent Denominator (PRIME)] )
-		displayFolder: Fact PRIME Result\3. Strategy Aggregation - Level 3
+		displayFolder: 01. PRIME\4. Strategy Level Result
 		lineageTag: 49c2954d-4814-4967-a31a-dd289f7682e1
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1333,7 +1333,7 @@ table _Measures
 			    [Aggregated Actual Number (PRIME)],
 			    [Aggregated Actual Percent Strategy Level]
 			)
-		displayFolder: Fact PRIME Result\4. Strategy Aggregation - Level 4
+		displayFolder: 01. PRIME\4. Strategy Level Result
 		lineageTag: 2d9e4013-e03d-4479-89a0-d0c6c4b710c0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1343,7 +1343,7 @@ table _Measures
 			    [Aggregated Target Number (PRIME)],
 			    [Aggregated Target Percent Strategy Level]
 			)
-		displayFolder: Fact PRIME Result\4. Strategy Aggregation - Level 4
+		displayFolder: 01. PRIME\4. Strategy Level Result
 		lineageTag: 9b831cd8-0046-48a2-8a89-6c6391c16bdc
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -1359,7 +1359,7 @@ table _Measures
 			    )
 			)
 			```
-		displayFolder: Finance Main Sheet
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: d22b4626-7a0b-4805-9d62-455403ecbc63
 
 	measure 'Actual CY' =
@@ -1367,7 +1367,7 @@ table _Measures
 			    [Total Amt],
 			    'Finance Main Sheet'[ToV] = "Actual")
 		formatString: #,0
-		displayFolder: Finance Main Sheet\Mahabub
+		displayFolder: 09. Finance
 		lineageTag: bfa347ef-cf42-4518-9b67-187f94ebba5c
 
 		annotation PBI_FormatHint = {"isDecimal":true}
@@ -1378,7 +1378,7 @@ table _Measures
 			    'Finance Main Sheet'[ToV] = "Actual",
 			    'Year'[Strategic Year] = MAX('Year'[Strategic Year]) -1)
 		formatString: #,0
-		displayFolder: Finance Main Sheet\Mahabub
+		displayFolder: 09. Finance
 		lineageTag: e75eba1f-4174-4944-9686-4b07f36aa3ec
 
 		annotation PBI_FormatHint = {"isDecimal":true}
@@ -1388,14 +1388,14 @@ table _Measures
 			    [Total Amt],
 			    'Finance Main Sheet'[ToV] = "Budget")
 		formatString: #,0
-		displayFolder: Finance Main Sheet\Mahabub
+		displayFolder: 09. Finance
 		lineageTag: 80dcc543-e21d-4347-bb2b-9c0c10ccfd77
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Total Amt' = SUM('Finance Main Sheet'[ValueUSD])
 		formatString: #,0
-		displayFolder: Finance Main Sheet\Mahabub
+		displayFolder: 09. Finance
 		lineageTag: 118b728c-23c9-45b8-95cc-34bb7ca186a7
 
 		annotation PBI_FormatHint = {"isDecimal":true}
@@ -1410,7 +1410,7 @@ table _Measures
 			RETURN COUNTROWS(FILTER(TargetTable,ISBLANK([Target Achieved])))
 			```
 		formatString: 0
-		displayFolder: Global Enabler Indicator Key
+		displayFolder: 07. Enablers\4. Global Status
 		lineageTag: 4e47a87d-e1b3-4982-9d6b-eae468d6fadb
 
 	measure '# Off Track – Global Indicator' = ```
@@ -1423,7 +1423,7 @@ table _Measures
 			RETURN COUNTROWS(FILTER(TargetTable, NOT ISBLANK([Target Achieved]) && [Target Achieved] < 0.70))
 			```
 		formatString: 0
-		displayFolder: Global Enabler Indicator Key
+		displayFolder: 07. Enablers\4. Global Status
 		lineageTag: a498e609-cb6c-4fe1-b04a-0c59c3d61408
 
 	measure '# On Going – Global Indicator' = ```
@@ -1435,7 +1435,7 @@ table _Measures
 			RETURN COUNTROWS(FILTER(TargetTable, [Target Achieved] >= 0.70 && [Target Achieved] < 0.95))
 			```
 		formatString: 0
-		displayFolder: Global Enabler Indicator Key
+		displayFolder: 07. Enablers\4. Global Status
 		lineageTag: a8b08b3f-9cfb-43b0-ad7b-3b02744014d3
 
 	measure '# On Track – Global Indicator' = ```
@@ -1456,7 +1456,7 @@ table _Measures
 			)
 			```
 		formatString: 0
-		displayFolder: Global Enabler Indicator Key
+		displayFolder: 07. Enablers\4. Global Status
 		lineageTag: 7dd2c5bb-ef89-4d95-916c-57c0fb367f34
 
 	measure '# Actual Entered but no Target Global Enablers' = ```
@@ -1475,7 +1475,7 @@ table _Measures
 			)
 			```
 		formatString: 0
-		displayFolder: Global Enabler Indicator Key\Mahabub
+		displayFolder: 07. Enablers\4. Global Status
 		lineageTag: dcea36e0-db69-4275-a5a1-92a041d437a7
 
 	measure '# Indicator not currently in use (Global Enabler Indicator)' = ```
@@ -1493,11 +1493,11 @@ table _Measures
 			)
 			```
 		formatString: 0
-		displayFolder: Global Enabler Indicator Key\Mahabub
+		displayFolder: 07. Enablers\4. Global Status
 		lineageTag: ed42678c-019c-4c66-9843-f5bef4ad34a5
 
 	measure 'Drill Down Destination' = IF(NOT ISBLANK(SELECTEDVALUE('PMT Milestone'[Strategy Indicator ID])),"Global Indicator List",BLANK())
-		displayFolder: Global Indicator
+		displayFolder: 11. Custom Visuals & HTML\Page UI
 		lineageTag: 7762804d-4ae6-4bfa-854e-18d356714eba
 
 	measure 'Global Indicator Page' = ```
@@ -1785,7 +1785,7 @@ table _Measures
 			</html>
 			"
 			```
-		displayFolder: Global Indicator
+		displayFolder: 11. Custom Visuals & HTML\Page UI
 		lineageTag: be565d22-d539-46b2-8e1b-9a287bb9d26f
 
 	measure 'Last Refresh Date' =
@@ -1794,94 +1794,75 @@ table _Measures
 			    "dd/MM/yyyy HH:mm:ss AM/PM"
 			)
 		isHidden
-		displayFolder: Last refresh
+		displayFolder: 12. Data Source & Links
 		lineageTag: e82cb57e-be41-43a1-9147-eec31fc3700e
 
 	measure 'Strategic Goal Outcome Chart Title' = "Strategic Goal Outcome Indicators Status" & " - " & SELECTEDVALUE('Year'[Strategic Year])
-		displayFolder: PMT Milestone\0. PMT Scorecard Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 31651ff6-867e-42a3-860e-544647a9935a
 
 	measure 'Strategic Goal Output Chart Title' = "Strategic Goal Output Indicators Status" & " - " & SELECTEDVALUE('Year'[Strategic Year])
-		displayFolder: PMT Milestone\0. PMT Scorecard Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 9bf3c855-1117-4f11-ac8b-cc71fbb052c7
 
 	measure 'Title Strategic Goal Outcome Table Chart' = "Strategic Goal Outcome Indicators Data for Country: " & [Selected Implementing Location] & " - " & SELECTEDVALUE('Year'[Strategic Year])
-		displayFolder: PMT Milestone\0. PMT Scorecard Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: dfdacfd9-315b-420a-8a4d-203d1fe0d46b
 
 	measure 'Title Strategic Goal Output Table Chart' = "Strategic Goal Output Indicators Data for Country: " & [Selected Implementing Location] & " - " & SELECTEDVALUE('Year'[Strategic Year])
-		displayFolder: PMT Milestone\0. PMT Scorecard Formatting Measure
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 0bd3d05e-6579-4650-94e5-159b3ff41a00
 
 	measure '# CO Used PMT Indicator' = DISTINCTCOUNTNOBLANK('PMT Milestone'[Country Name])
 		formatString: 0
-		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
+		displayFolder: 02. PMT\3. Indicator Counts
 		lineageTag: fb41cf74-29dd-442f-bdb5-b4944c00d216
 
-	/// Number of PMT strategy indicators at or above 100% of target.
+	/// Number of PMT strategy indicators at or above 100% of target (from Scorecard Data).
 	measure '# Of Strategic Indicator Achieved Target' =
-			IF (
-			    [Scorecard Use Live],
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard % to Target] >= 1 ) ),
-			    CALCULATE (
-			        COUNTROWS ( 'Scorecard Data' ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
-			        'Scorecard Data'[% to Target] >= 1
-			    )
+			CALCULATE (
+			    COUNTROWS ( 'Scorecard Data' ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			    'Scorecard Data'[% to Target] >= 1
 			)
 		formatString: 0
-		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: 6e2596d6-0a31-4605-be62-a894812cae3e
 
 	/// Kept for existing visuals. Same as Scorecard # Off Track.
 	measure '# Off Track PMT Strategic Indicator' = [Scorecard # Off Track]
 		formatString: 0
-		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: 368d3831-b978-4c56-8129-90d33d713cbf
 
 	/// Kept for existing visuals. Same as Scorecard # In Progress.
 	measure '# On Going PMT Strategic Indicator' = [Scorecard # In Progress]
 		formatString: #,0
-		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: f1b9289c-64b1-4d14-9aca-d8643b56d905
 
 	/// Kept for existing visuals. Same as Scorecard # On Track.
 	measure '# On Track PMT Strategic Indicator' = [Scorecard # On Track]
 		formatString: 0
-		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: d9586454-ee19-414b-84b8-4571a3881cf9
 
 	measure '# PMT Indicators' = DISTINCTCOUNTNOBLANK('PMT Milestone'[PMT Scorecard ID])
 		formatString: #,0
-		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
+		displayFolder: 02. PMT\3. Indicator Counts
 		lineageTag: 3627a0a9-1a0d-4de1-844c-065b10fb6fac
 
-	measure 'Baseline (PMT)' = MAX('PMT Milestone'[Baseline])
-		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
-		lineageTag: d2a0697b-12f3-4069-b79d-0a938b849c48
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Baseline Year (PMT)' = MAX('PMT Milestone'[Baseline Year])
-		formatString: 0
-		displayFolder: PMT Milestone\1. PMT Scorecard Indicator Measure
-		lineageTag: 8acd4aa5-9238-4eec-b9ce-6d27196d642e
-
-	/// Number of PMT strategy indicators in the statuses selected in the Status slicer (all statuses when none selected).
+	/// Number of PMT strategy indicators in the statuses selected in the Status slicer (all when none selected).
 	measure 'Scorecard # Indicators (Status Slicer)' =
-			IF (
-			    [Scorecard Use Live],
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] IN VALUES ( 'Status'[StatusName] ) ) ),
-			    CALCULATE (
-			        COUNTROWS ( 'Scorecard Data' ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
-			        TREATAS ( VALUES ( 'Status'[StatusName] ), 'Scorecard Data'[Status] )
-			    )
+			CALCULATE (
+			    COUNTROWS ( 'Scorecard Data' ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			    TREATAS ( VALUES ( 'Status'[StatusName] ), 'Scorecard Data'[Status] )
 			)
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: f19b50ff-ccab-44f1-ae49-2c38e4ee445b
 
 	/// PRIME numerator for Percent SIs (in % points x population). Group ratio x group population, summed.
@@ -1919,7 +1900,7 @@ table _Measures
 			VAR _pop = _popPlain + SUMX ( _overlapGroups, [@pop] )
 			RETURN
 			    _num
-		displayFolder: PRIME Engine
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: f441b4bf-72cc-4a62-aac9-6f7d081c81b6
 
 	/// Disaggregated PRIME actual for Number SIs. Filter Sex Age Group outside to get one group.
@@ -1943,7 +1924,7 @@ table _Measures
 			    )
 			RETURN
 			    _plain + _overlap
-		displayFolder: PRIME Engine
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: cdfef1fd-d8ab-496f-b76b-2dd2a47c47bd
 
 	/// Disaggregated PRIME numerator for Percent SIs. Filter Sex Age Group outside.
@@ -1981,7 +1962,7 @@ table _Measures
 			VAR _pop = _popPlain + SUMX ( _overlapGroups, [@pop] )
 			RETURN
 			    _num
-		displayFolder: PRIME Engine
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: 8d813d5a-f026-4995-86fc-8c7979c13bc1
 
 	/// Disaggregated PRIME population for Percent SIs. Filter Sex Age Group outside.
@@ -2019,7 +2000,7 @@ table _Measures
 			VAR _pop = _popPlain + SUMX ( _overlapGroups, [@pop] )
 			RETURN
 			    _pop
-		displayFolder: PRIME Engine
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: 8be00404-7256-476c-af55-bc9404e8aebb
 
 	/// PRIME target for Number SIs at strategy level, same grouping and overlap rule as the actual.
@@ -2043,7 +2024,7 @@ table _Measures
 			    )
 			RETURN
 			    _plain + _overlap
-		displayFolder: PRIME Engine
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: ccfd661f-d289-4311-bde0-4be05b05dd40
 
 	/// Target version of PRIME Actual Percent Numerator SL (target % x actual population).
@@ -2081,13 +2062,13 @@ table _Measures
 			VAR _pop = _popPlain + SUMX ( _overlapGroups, [@pop] )
 			RETURN
 			    _num
-		displayFolder: PRIME Engine
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: b1c0451f-9acc-4065-9e88-081fa1a2e8c5
 
 	measure '# Actual Entered but no Target (PRIME)' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('PRIME Indicator'[LogframeKey]),
+						VALUES('IPTT Logframe'[LogframeKey]),
 			            "Target", [Indicator Target Data (PRIME) Filtered],
 			            "Actual", [Indicator Actual Data (PRIME) Filtered]
 					)
@@ -2100,18 +2081,18 @@ table _Measures
 			)
 			```
 		formatString: #,0
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: a7a2bff2-87f8-4e6d-9912-d5c9e8ba37d6
 
-	measure '# CO with Projects' = DISTINCTCOUNTNOBLANK('PRIME Indicator'[Country])
+	measure '# CO with Projects' = DISTINCTCOUNTNOBLANK('IPTT Logframe'[Country])
 		formatString: 0
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: 53f4a3ef-966e-4db4-ab85-1559cc803acb
 
 	measure '# In Use in Project(s), no Actuals (PRIME)' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('PRIME Indicator'[LogframeKey]),
+						VALUES('IPTT Logframe'[LogframeKey]),
 			            "Actual", [Indicator Actual Data (PRIME) Filtered]
 					)
 			
@@ -2123,52 +2104,52 @@ table _Measures
 			)
 			```
 		formatString: #,0
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: cac7eb75-bd29-4b9d-8439-7f0858f9b2de
 
 	measure '# No Data Prime Indicator' = ```
 			VAR TargetTable = 
 				ADDCOLUMNS(
-			        VALUES('PRIME Indicator'[LogframeKey]),
+			        VALUES('IPTT Logframe'[LogframeKey]),
 			        "Target Achieved", [% Target Achieved Each Indicator (Prime)]
 			    )
 			
 			RETURN COUNTROWS(FILTER(TargetTable,ISBLANK([Target Achieved])))
 			```
 		formatString: #,0
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: 71f8316c-1ae7-4ac8-ba30-b706733dfbbe
 
 	measure '# Off Track Prime Indicator' = ```
 			VAR TargetTable = 
 				ADDCOLUMNS(
-			        VALUES('PRIME Indicator'[LogframeKey]),
+			        VALUES('IPTT Logframe'[LogframeKey]),
 			        "Target Achieved", [% Target Achieved Each Indicator (Prime)]
 			    )
 			
 			RETURN COUNTROWS(FILTER(TargetTable, NOT ISBLANK([Target Achieved]) && [Target Achieved] < 0.70))
 			```
 		formatString: #,0
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: 7172382d-c917-4888-a240-6318c332099d
 
 	measure '# On Going Prime Indicator' = ```
 			VAR TargetTable = 
 			    ADDCOLUMNS(
-			        VALUES('PRIME Indicator'[LogframeKey]),
+			        VALUES('IPTT Logframe'[LogframeKey]),
 			        "Target Achieved", [% Target Achieved Each Indicator (Prime)]
 			    )
 			
 			RETURN COUNTROWS(FILTER(TargetTable, [Target Achieved] >= 0.70 && [Target Achieved] < 0.95))
 			```
 		formatString: #,0
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: 677ae8fc-850a-421a-9e7a-dfe591cbdd01
 
 	measure '# On Track Prime Indicator' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('PRIME Indicator'[LogframeKey]),
+						VALUES('IPTT Logframe'[LogframeKey]),
 			            "Target", [Indicator Target Data (PRIME) Filtered],
 			            "Actual", [Indicator Actual Data (PRIME) Filtered],
 						"Target Achieved", [% Target Achieved Each Indicator (Prime)]
@@ -2183,58 +2164,64 @@ table _Measures
 			)
 			```
 		formatString: #,0
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: 16906e7e-8bea-4b24-8366-9fd79ef85f1e
 
-	measure '# Projects in Prime Using a GI' = DISTINCTCOUNTNOBLANK('PRIME Indicator'[ProjectCode])
+	measure '# Projects in Prime Using a GI' = DISTINCTCOUNTNOBLANK('IPTT Logframe'[ProjectCode])
 		formatString: 0
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: 5657d931-27b4-4696-9e85-10d29f49542e
 
 	measure '% Target Achieved Each Indicator (Prime)' = ```
 			VAR ActualVSTarget = 
 			    SUMMARIZECOLUMNS(
-			        'PRIME Indicator'[LogframeKey],
+			        'IPTT Logframe'[LogframeKey],
 			        "Target", [Indicator Target Data (PRIME) Filtered],
 			        "Actual", [Indicator Actual Data (PRIME) Filtered]
 			    )
 			RETURN DIVIDE(SUMX(ActualVSTarget,[Actual]),SUMX(ActualVSTarget,[Target]))
 			```
 		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\5. Indicator Status
 		lineageTag: 7727f1f2-1fe1-4a19-a8d5-2b15fca7b1bf
 
-	measure '? Is IPTT Logframe Present' = NOT(ISBLANK(SELECTEDVALUE('PRIME Indicator'[LogframeKey])))
+	measure '? Is IPTT Logframe Present' = NOT(ISBLANK(SELECTEDVALUE('IPTT Logframe'[LogframeKey])))
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		displayFolder: PRIME Indicator
+		displayFolder: 01. PRIME\6. Overlap Checks
 		lineageTag: 0106aa67-6196-4965-86bb-55a022bc6408
 
+	/// Visual filter for the scorecard tables: 1 when the row's status is in the Status slicer selection.
 	measure 'Scorecard Row Visible (Status Slicer)' =
-			VAR CurrentStatus =
-			    IF ( HASONEVALUE ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] )
-			VAR SelectedStatuses = VALUES ( 'Status'[StatusName] )
-			RETURN
-			    IF ( ISFILTERED ( 'Status'[StatusName] ), IF ( CurrentStatus IN SelectedStatuses, 1, 0 ), 1 )
+			-- 1 = show the PMT indicator row. Reads the pre-calculated status, so the Status slicer stays fast.
+			IF (
+			    NOT ISFILTERED ( 'Status'[StatusName] ),
+			    1,
+			    VAR RowsInStatus =
+			        CALCULATE (
+			            COUNTROWS ( 'Scorecard Data' ),
+			            TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			            'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			            TREATAS ( VALUES ( 'Status'[StatusName] ), 'Scorecard Data'[Status] )
+			        )
+			    RETURN
+			        IF ( RowsInStatus > 0, 1, 0 )
+			)
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: 18612116-c26c-43b0-af56-df7fc4f3e082
 
 	/// Yellow background when the actual comes from PMT.
 	measure 'Scorecard Actual BG Color' =
 			VAR ActualSource =
-			    IF (
-			        [Scorecard Use Live],
-			        [Actual Value Data Source],
-			        CALCULATE (
-			            SUM ( 'Scorecard Data'[Actual Source] ),
-			            TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			            'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			        )
+			    CALCULATE (
+			        SUM ( 'Scorecard Data'[Actual Source] ),
+			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			    )
 			RETURN
 			    -- 2 = actual comes from PMT (PMT wins over PRIME)
 			    IF ( ActualSource = 2, "#FFFF99" )
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\3. Formatting
 		lineageTag: 8726c896-cda3-4680-aeee-161c38a6077e
 
 	/// Background colour for a status (display only, no logic depends on it).
@@ -2248,14 +2235,14 @@ table _Measures
 			    "In Use in Project(s), no Actuals", "#CD8D4F",
 			    "#EEDFC2"
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\3. Formatting
 		lineageTag: ddf3ecf3-c021-419e-bdae-4e193a4960eb
 
 	/// PMT baseline.
 	measure 'Scorecard Baseline' =
 			-- One row per PMT Scorecard ID in PMT Milestone
 			SUM ( 'PMT Milestone'[Baseline] )
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: 5f6e783a-27ae-445c-a2c8-da8d2433ff19
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2263,7 +2250,7 @@ table _Measures
 	/// PMT baseline year.
 	measure 'Scorecard Baseline Year' = MAX ( 'PMT Milestone'[Baseline Year] )
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: 6ebc860d-66e2-4c49-8946-3826126506b2
 
 	measure 'Scorecard Data Format' =
@@ -2276,208 +2263,163 @@ table _Measures
 			    "Percent",
 			    "Number"
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: 33419861-5c9a-4c59-9802-3288f99b3aec
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Denominator' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Aggregated Actual Percent Denominator (PRIME & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Denominator] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Denominator] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: 61286ec0-f95a-477f-a35e-a23ef3cc9b9a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Disaggregation Boy<18' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Boy<18 (Prime & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Boy<18] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Boy<18] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values\Disaggregation
 		lineageTag: 55135945-5c56-4ac5-832b-8abdaea90830
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Disaggregation Girl<18' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Girl<18 (Prime & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Girl<18] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Girl<18] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values\Disaggregation
 		lineageTag: fe65d6fd-1621-4764-805d-83c6d7e10b04
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Disaggregation Men>18' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Men>18 (Prime & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Men>18] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Men>18] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values\Disaggregation
 		lineageTag: 44a349aa-7b7c-442d-b66d-18127c7a8bfe
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Disaggregation Other Gender<18' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Other Gender<18 (Prime & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Other Gender<18] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Other Gender<18] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values\Disaggregation
 		lineageTag: dd46ce03-7f46-4970-9c42-fbab67ca4534
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Disaggregation Other Gender>18' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Other Gender>18 (Prime & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Other Gender>18] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Other Gender>18] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values\Disaggregation
 		lineageTag: 164e6c75-cd3d-4bf1-b15a-f2f26de2073b
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Disaggregation Unknown' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Unknown (Prime)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Unknown] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Unknown] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values\Disaggregation
 		lineageTag: 7fc59e58-7f3b-4211-adf9-32d1a305696c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Disaggregation Women>18' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Disaggregation Women>18 (Prime & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Women>18] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Women>18] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values\Disaggregation
 		lineageTag: 2d2c4096-d597-4520-9047-02e11eba478a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	/// Black text on light backgrounds (below 70% or blank), white otherwise.
 	measure 'Scorecard Font Color' = IF ( [Scorecard % to Target] < 0.70, "#000000", "#FFFFFF" )
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\3. Formatting
 		lineageTag: f44e2c89-9f1e-4ccb-9394-06c425096386
 
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Numerator' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Aggregated Actual Percent Numerator (PRIME & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Numerator] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Numerator] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: 67b8d776-d26c-4cd7-88cb-652631b73498
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Status from data: On Track >=95% (or an actual against a target of 0), In Progress 70-95%, Off Track <70%, then the three data categories. Same rule as the Status column of Scorecard Data.
+	/// Status: On Track >=95% (or an actual against a target of 0), In Progress 70-95%, Off Track <70%, then the three data categories.
 	measure 'Scorecard Status' =
-			VAR ActualValue = [Scorecard Result]
-			VAR TargetValue = [Scorecard Target (PMT)]
-			VAR PctToTarget = DIVIDE ( ActualValue, TargetValue )
-			RETURN
-			    SWITCH (
-			        TRUE (),
-			        PctToTarget >= 0.95 || ( NOT ISBLANK ( ActualValue ) && TargetValue == 0 ), "On Track",
-			        PctToTarget >= 0.70, "In Progress",
-			        NOT ISBLANK ( PctToTarget ), "Off Track",
-			        NOT ISBLANK ( ActualValue ) && ISBLANK ( TargetValue ), "Actual Entered but no Target",
-			        ISBLANK ( ActualValue ) && NOT ISBLANK ( [# Projects in Prime Using a GI] ), "In Use in Project(s), no Actuals",
-			        "Indicator not currently in use"
-			    )
-		displayFolder: Scorecard
-		lineageTag: 8a5770a1-acb9-49cb-a0ca-38a5a7b2b5b8
-
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
-	measure 'Scorecard Target (PRIME)' =
+			-- One PMT indicator: read the pre-calculated Status column.
+			-- Several (totals): same rule on the summed values.
 			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Target - Latest Value (YTD) (Prime)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
+			    HASONEVALUE ( 'PMT Milestone'[PMT Scorecard ID] ),
 			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Target PRIME] ),
+			        SELECTEDVALUE ( 'Scorecard Data'[Status] ),
 			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
 			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			    ),
+			    VAR ActualValue = [Scorecard Result]
+			    VAR TargetValue = [Scorecard Target (PMT)]
+			    VAR PctToTarget = DIVIDE ( ActualValue, TargetValue )
+			    VAR ProjectsUsing = CALCULATE (
+			            SUM ( 'Scorecard Data'[Projects Using GI] ),
+			            TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			            'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			        )
+			    RETURN
+			        SWITCH (
+			            TRUE (),
+			            PctToTarget >= 0.95 || ( NOT ISBLANK ( ActualValue ) && TargetValue == 0 ), "On Track",
+			            PctToTarget >= 0.70, "In Progress",
+			            NOT ISBLANK ( PctToTarget ), "Off Track",
+			            NOT ISBLANK ( ActualValue ) && ISBLANK ( TargetValue ), "Actual Entered but no Target",
+			            ISBLANK ( ActualValue ) && NOT ISBLANK ( ProjectsUsing ), "In Use in Project(s), no Actuals",
+			            "Indicator not currently in use"
+			        )
 			)
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
+		lineageTag: 8a5770a1-acb9-49cb-a0ca-38a5a7b2b5b8
+
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
+	measure 'Scorecard Target (PRIME)' =
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Target PRIME] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			)
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: 45a4f735-dd11-4c69-b384-a997f6a4b266
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2485,103 +2427,79 @@ table _Measures
 	/// Result / PMT target. Same as the % used for the status.
 	measure 'Scorecard % to Target' = DIVIDE ( [Scorecard Result], [Scorecard Target (PMT)] )
 		formatString: 0%;-0%;0%
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: b9e1bc31-307b-4f9b-a173-7bb510e71df6
 
-	/// Number of PMT strategy indicators with status "Actual Entered but no Target". Counted from Scorecard Data (live when a Funding Office filter is active).
+	/// Number of PMT strategy indicators with status "Actual Entered but no Target" (from Scorecard Data).
 	measure 'Scorecard # Actual Entered but no Target' =
-			IF (
-			    [Scorecard Use Live],
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "Actual Entered but no Target" ) ),
-			    CALCULATE (
-			        COUNTROWS ( 'Scorecard Data' ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
-			        'Scorecard Data'[Status] = "Actual Entered but no Target"
-			    )
+			CALCULATE (
+			    COUNTROWS ( 'Scorecard Data' ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			    'Scorecard Data'[Status] = "Actual Entered but no Target"
 			)
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: 7fc8418a-daf3-4b2f-b0ad-f76a5b2b9335
 
-	/// Number of PMT strategy indicators with status "In Progress". Counted from Scorecard Data (live when a Funding Office filter is active).
+	/// Number of PMT strategy indicators with status "In Progress" (from Scorecard Data).
 	measure 'Scorecard # In Progress' =
-			IF (
-			    [Scorecard Use Live],
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "In Progress" ) ),
-			    CALCULATE (
-			        COUNTROWS ( 'Scorecard Data' ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
-			        'Scorecard Data'[Status] = "In Progress"
-			    )
+			CALCULATE (
+			    COUNTROWS ( 'Scorecard Data' ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			    'Scorecard Data'[Status] = "In Progress"
 			)
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: c1cf9593-f78e-4273-822a-e7d4f2d6af4b
 
-	/// Number of PMT strategy indicators with status "In Use in Project(s), no Actuals". Counted from Scorecard Data (live when a Funding Office filter is active).
+	/// Number of PMT strategy indicators with status "In Use in Project(s), no Actuals" (from Scorecard Data).
 	measure 'Scorecard # In Use in Project(s), no Actuals' =
-			IF (
-			    [Scorecard Use Live],
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "In Use in Project(s), no Actuals" ) ),
-			    CALCULATE (
-			        COUNTROWS ( 'Scorecard Data' ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
-			        'Scorecard Data'[Status] = "In Use in Project(s), no Actuals"
-			    )
+			CALCULATE (
+			    COUNTROWS ( 'Scorecard Data' ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			    'Scorecard Data'[Status] = "In Use in Project(s), no Actuals"
 			)
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: edf83404-e954-4e1c-befd-cf0907c0de87
 
-	/// Number of PMT strategy indicators with status "Indicator not currently in use". Counted from Scorecard Data (live when a Funding Office filter is active).
+	/// Number of PMT strategy indicators with status "Indicator not currently in use" (from Scorecard Data).
 	measure 'Scorecard # Indicator not currently in use' =
-			IF (
-			    [Scorecard Use Live],
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "Indicator not currently in use" ) ),
-			    CALCULATE (
-			        COUNTROWS ( 'Scorecard Data' ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
-			        'Scorecard Data'[Status] = "Indicator not currently in use"
-			    )
+			CALCULATE (
+			    COUNTROWS ( 'Scorecard Data' ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			    'Scorecard Data'[Status] = "Indicator not currently in use"
 			)
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: c168d579-036d-47fd-a941-7f755dff75ab
 
-	/// Number of PMT strategy indicators with status "Off Track". Counted from Scorecard Data (live when a Funding Office filter is active).
+	/// Number of PMT strategy indicators with status "Off Track" (from Scorecard Data).
 	measure 'Scorecard # Off Track' =
-			IF (
-			    [Scorecard Use Live],
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "Off Track" ) ),
-			    CALCULATE (
-			        COUNTROWS ( 'Scorecard Data' ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
-			        'Scorecard Data'[Status] = "Off Track"
-			    )
+			CALCULATE (
+			    COUNTROWS ( 'Scorecard Data' ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			    'Scorecard Data'[Status] = "Off Track"
 			)
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: 6a03b1d5-7f21-4a1c-ba5b-351ad27c04f0
 
-	/// Number of PMT strategy indicators with status "On Track". Counted from Scorecard Data (live when a Funding Office filter is active).
+	/// Number of PMT strategy indicators with status "On Track" (from Scorecard Data).
 	measure 'Scorecard # On Track' =
-			IF (
-			    [Scorecard Use Live],
-			    COUNTROWS ( FILTER ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Scorecard Status] = "On Track" ) ),
-			    CALCULATE (
-			        COUNTROWS ( 'Scorecard Data' ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
-			        'Scorecard Data'[Status] = "On Track"
-			    )
+			CALCULATE (
+			    COUNTROWS ( 'Scorecard Data' ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 ),
+			    'Scorecard Data'[Status] = "On Track"
 			)
 		formatString: 0
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\2. Status
 		lineageTag: 35de71ed-1c7b-42ea-88de-a2825d35a3a9
 
 	measure 'Scorecard 2025 Target (PMT)' =
@@ -2590,7 +2508,7 @@ table _Measures
 			VAR DataFormat = [Scorecard Data Format]
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: a47998b2-56b1-435b-bdb1-e4beef444e24
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2601,7 +2519,7 @@ table _Measures
 			VAR DataFormat = [Scorecard Data Format]
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: 9155e8ff-f97e-4c43-b977-89e829f18fb0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2612,50 +2530,47 @@ table _Measures
 			VAR DataFormat = [Scorecard Data Format]
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: c2337464-fc92-46aa-9f06-a55a6d6940e3
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// PMT target for the scorecard rows.
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
 	measure 'Scorecard Target (PMT)' =
-			-- PMT target is a plain SUM on the PMT fact, already fast
-			[Strategic Goal Target (PMT)]
-		formatString: #,0.00
-		displayFolder: Scorecard
-		lineageTag: a4d3cff5-3608-4502-97c3-095465268585
-
-	/// Per PMT Scorecard ID: pre-calculated (Scorecard Data) by default, live when a Funding Office filter is active.
-	measure 'Scorecard Result' =
-			IF (
-			    [Scorecard Use Live],
-			    -- Live: Funding Office slicer is on, so PRIME actuals must be recalculated for the selected offices
-			    SUMX ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), [Actual - Latest Value (Prime & PMT)] ),
-			    -- Fast: read the pre-calculated Scorecard Data table
-			    CALCULATE (
-			        SUM ( 'Scorecard Data'[Actual] ),
-			        TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
-			        'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
-			    )
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Target PMT] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
 			)
 		formatString: #,0.00
-		displayFolder: Scorecard
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
+		lineageTag: a4d3cff5-3608-4502-97c3-095465268585
+
+	/// Pre-calculated per PMT Scorecard ID and year (Scorecard Data), filtered by the PMT Milestone filters.
+	measure 'Scorecard Result' =
+			CALCULATE (
+			    SUM ( 'Scorecard Data'[Actual] ),
+			    TREATAS ( VALUES ( 'PMT Milestone'[PMT Scorecard ID] ), 'Scorecard Data'[PMT Scorecard ID] ),
+			    'Scorecard Data'[Strategic Year] = SELECTEDVALUE ( 'Year'[Strategic Year], 2025 )
+			)
+		formatString: #,0.00
+		displayFolder: 05. Strategic Goal Scorecard\1. Values
 		lineageTag: 4494ca00-49e0-4315-8ebe-004394c3bf59
 
 	measure 'Funding Chart Global Title Goal' = "Programme Funding " & SELECTEDVALUE('Year'[Strategic Year]) & " and Gap by Global Goal"
-		displayFolder: Strategic Funding
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: 87869505-381a-473f-aa26-0552d16a65a5
 
 	measure 'Funding Chart Global Title Theme' = "Programme Funding " & SELECTEDVALUE('Year'[Strategic Year]) & " and Gap by Theme"
-		displayFolder: Strategic Funding
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: 3bc3c0c1-30e9-4010-ab87-4fdf4bfc3b32
 
 	measure 'Funding Chart Title' = "Programme Funding" & " - " & SELECTEDVALUE('Year'[Strategic Year])
-		displayFolder: Strategic Funding
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 6e32eda3-5970-4751-b58a-60657dbe0fc6
 
 	measure 'Title Overview Funding' = "Programme Funding for " & [Selected Implementing Location]
-		displayFolder: Strategic Funding
+		displayFolder: 10. Titles & Labels\2. Country Pages
 		lineageTag: 7ba4aeca-4178-49f2-b551-7be8c143c2f8
 
 	measure Moderate =
@@ -2665,12 +2580,12 @@ table _Measures
 			    'Strategic Funding Data'[Funding Type] = "Moderate"
 			)
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
-		displayFolder: Strategic Funding Data
+		displayFolder: 08. Funding\1. Country
 		lineageTag: 6d37bc85-8eb3-4c74-bc4c-a857841cc6c8
 
 	measure 'Moderate Gap' = [Moderate] - [Potential]
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
-		displayFolder: Strategic Funding Data
+		displayFolder: 08. Funding\1. Country
 		lineageTag: 62e8a19c-15f9-48e9-af50-341e7c06fa49
 
 	measure Potential = ```
@@ -2681,7 +2596,7 @@ table _Measures
 			)
 			```
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
-		displayFolder: Strategic Funding Data
+		displayFolder: 08. Funding\1. Country
 		lineageTag: 72729783-dc0e-40bb-bd56-4bd6c37ddfcf
 
 	measure Secured = ```
@@ -2692,7 +2607,7 @@ table _Measures
 			)
 			```
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
-		displayFolder: Strategic Funding Data
+		displayFolder: 08. Funding\1. Country
 		lineageTag: f2bf89e9-63ed-4087-8f5b-9ee7dbed0141
 
 	measure Stretch = ```
@@ -2703,12 +2618,12 @@ table _Measures
 			)
 			```
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
-		displayFolder: Strategic Funding Data
+		displayFolder: 08. Funding\1. Country
 		lineageTag: 713ce5ba-b45a-49e5-a2f2-cadfc9001f47
 
 	measure 'Stretch Gap' = [Stretch] - [Potential]
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
-		displayFolder: Strategic Funding Data
+		displayFolder: 08. Funding\1. Country
 		lineageTag: ed91f014-4bd9-4915-b7ad-2a7b9c6c6cb7
 
 	measure 'Global Goal Moderate' = ```
@@ -2720,13 +2635,13 @@ table _Measures
 			```
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		isHidden
-		displayFolder: Strategic Funding Global Data
+		displayFolder: 08. Funding\2. Global Goal
 		lineageTag: 5099c829-ee7c-4cc2-81ba-b37047ebfe51
 
 	measure 'Global Goal Moderate Gap' = [Global Goal Moderate] - [Global Goal Potential]
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		isHidden
-		displayFolder: Strategic Funding Global Data
+		displayFolder: 08. Funding\2. Global Goal
 		lineageTag: 8d50244b-309a-4da4-9246-00133b56fca2
 
 	measure 'Global Goal Pipeline' = ```
@@ -2738,13 +2653,13 @@ table _Measures
 			```
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		isHidden
-		displayFolder: Strategic Funding Global Data
+		displayFolder: 08. Funding\2. Global Goal
 		lineageTag: 80c298e9-3521-4ad5-a926-fea479d8b6f7
 
 	measure 'Global Goal Potential' = [Global Goal Secured] + [Global Goal Pipeline]
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		isHidden
-		displayFolder: Strategic Funding Global Data
+		displayFolder: 08. Funding\2. Global Goal
 		lineageTag: daad75a7-675c-4009-9a12-4634b2e7e9a7
 
 	measure 'Global Goal Secured' = ```
@@ -2756,7 +2671,7 @@ table _Measures
 			```
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		isHidden
-		displayFolder: Strategic Funding Global Data
+		displayFolder: 08. Funding\2. Global Goal
 		lineageTag: e2285465-ed64-4368-b991-d91af597bd9f
 
 	measure 'Global Goal Stretch' = ```
@@ -2768,22 +2683,22 @@ table _Measures
 			```
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		isHidden
-		displayFolder: Strategic Funding Global Data
+		displayFolder: 08. Funding\2. Global Goal
 		lineageTag: 70c73848-b012-4b67-8d51-efbfa2025ef9
 
 	measure 'Global Goal Stretch Gap' = [Global Goal Stretch] - [Global Goal Potential]
 		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		isHidden
-		displayFolder: Strategic Funding Global Data
+		displayFolder: 08. Funding\2. Global Goal
 		lineageTag: 61c11c03-1cb7-45a6-864d-6f4ad288b95b
 
 	measure 'Title Deep Dive Disaggregation Page' = "This page presents the " & SELECTEDVALUE('Year'[Strategic Year],2025) & " country-level Achievements & Disaggregation for Strategy Indicator: " & SELECTEDVALUE('Strategy Indicator'[Strategy Indicator ID], "All") & " (" & SELECTEDVALUE('Strategy Indicator'[Strategy Indicator Name], "All") & ")"
-		displayFolder: Strategy Indicator
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: de4bbeac-d0fa-4fb1-97b9-48bc315df8ec
 
 	measure 'Vertical Line' = BLANK()
 		formatString: 0
-		displayFolder: Strategy Indicator
+		displayFolder: 11. Custom Visuals & HTML\Page UI
 		lineageTag: 5eff925b-7447-4447-a414-1f3ae087fcde
 
 	measure '% Achieved for PMT Number Target' = ```
@@ -2798,7 +2713,7 @@ table _Measures
 			RETURN DIVIDE(SUMX(SummaryTable,[Actual]), SUMX(SummaryTable,[Target_PMT]))
 			```
 		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 03. PRIME & PMT Combined\3. Achievement
 		lineageTag: c6fa3237-ac2d-4133-b906-3b07316a6481
 
 	measure '% Achieved for Prime Target' = ```
@@ -2813,7 +2728,7 @@ table _Measures
 			RETURN DIVIDE(SUMX(SummaryTable,[Actual]), SUMX(SummaryTable,[Target_Prime]))
 			```
 		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 03. PRIME & PMT Combined\3. Achievement
 		lineageTag: 1a5d0970-15b2-4ce2-98e9-a8d6d249af1b
 
 	measure '% to Target (Str Goals Global)' = ```
@@ -2828,14 +2743,14 @@ table _Measures
 			RETURN DIVIDE(SUMX(SummaryTable,[Actual]), SUMX(SummaryTable,[Target_PMT]))
 			```
 		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 03. PRIME & PMT Combined\3. Achievement
 		lineageTag: b0c459f7-59d9-47ed-b0d5-0676d21630fd
 
 	measure '? Is Strategy Present' =
 			COUNTROWS(
 			    SUMMARIZECOLUMNS(
 			        'Country'[CountryName],
-			        'Country Indicator'[Project Context],
+			        'PMT PRIME Bridge'[Project Context],
 			        "Strategy_Connected_To_Goal", [Strategy Connected To Goal],
 			        "v__Projects_in_Prime_Using_a_GI", [# Projects in Prime Using a GI],
 			        "Aggregated_Actual_Strategy_Level__PRIME___PMT_", [Aggregated Actual Strategy Level (PRIME & PMT)],
@@ -2846,11 +2761,11 @@ table _Measures
 			    )
 			)
 		formatString: 0
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 03. PRIME & PMT Combined\3. Achievement
 		lineageTag: 7c15de48-b67f-4f9e-9f3b-9b9dfffc1888
 
 	measure 'Aggregated Actual Strategy Level (PRIME & PMT)' = COALESCE([Aggregated Actual Number (PRIME & PMT)],[Aggregated Actual Percent (PRIME & PMT)])
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 03. PRIME & PMT Combined\2. Strategy Level
 		lineageTag: 1148df97-0b25-4c0a-a2b8-dc68fb7880d2
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2864,7 +2779,7 @@ table _Measures
 			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
 			RETURN
 			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
-		displayFolder: Disaggregation\Boy<18
+		displayFolder: 04. Disaggregation\Boy<18
 		lineageTag: 34637403-52b9-4bc7-8ab3-edd7ec0c3f04
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2878,7 +2793,7 @@ table _Measures
 			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
 			RETURN
 			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
-		displayFolder: Disaggregation\Girl<18
+		displayFolder: 04. Disaggregation\Girl<18
 		lineageTag: 9c500085-1ea3-49c4-8be7-2a548cfc5869
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2892,7 +2807,7 @@ table _Measures
 			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
 			RETURN
 			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
-		displayFolder: Disaggregation\Men>18
+		displayFolder: 04. Disaggregation\Men>18
 		lineageTag: dc220c97-f911-48e2-8e3d-d7eee92b04c8
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2906,7 +2821,7 @@ table _Measures
 			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
 			RETURN
 			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
-		displayFolder: Disaggregation\Other Gender<18
+		displayFolder: 04. Disaggregation\Other Gender<18
 		lineageTag: e828e1b9-672c-490a-b127-3360a8259d53
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2920,7 +2835,7 @@ table _Measures
 			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
 			RETURN
 			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
-		displayFolder: Disaggregation\Other Gender>18
+		displayFolder: 04. Disaggregation\Other Gender>18
 		lineageTag: 3b3a8172-c78b-4c7f-95b2-76cb7401dd98
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2934,7 +2849,7 @@ table _Measures
 			        + CALCULATE ( [PRIME Disaggregation Population SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
 			RETURN
 			    COALESCE ( NumberValue, DIVIDE ( PercentNumerator, PercentDenominator ) * 100 )
-		displayFolder: Disaggregation\Women>18
+		displayFolder: 04. Disaggregation\Women>18
 		lineageTag: ace68a9e-a9e9-4f6d-a843-a4e2b5a4ad64
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2942,48 +2857,48 @@ table _Measures
 	measure 'Indicator Level Max Actual' = ```
 			VAR SummaryTable = 
 			    SUMMARIZECOLUMNS(
-			        'PRIME Indicator'[ProjectContext],
-			        'PRIME Indicator'[Strategy Indicator ID],
-			        'PRIME Indicator'[ProjectCode],
-			        'PRIME Indicator'[LogFrame_Level_Number],
-			        'PRIME Indicator'[Indicator_Id],
-			        "Actual_Data", COUNTROWS('PRIME Indicator')
+			        'IPTT Logframe'[ProjectContext],
+			        'IPTT Logframe'[Strategy Indicator ID],
+			        'IPTT Logframe'[ProjectCode],
+			        'IPTT Logframe'[LogFrame_Level_Number],
+			        'IPTT Logframe'[Indicator_Id],
+			        "Actual_Data", COUNTROWS('IPTT Logframe')
 			    )
 			
 			RETURN COUNTROWS(SummaryTable)
 			```
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 01. PRIME\6. Overlap Checks
 		lineageTag: 16fcd632-a37d-4f82-aa26-31d67284a5d0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Is This an Overlapped Actual' =
-			VAR SelectedStrategy = SELECTEDVALUE ( 'PRIME Indicator'[Strategy Indicator ID] )
+			VAR SelectedStrategy = SELECTEDVALUE ( 'IPTT Logframe'[Strategy Indicator ID] )
 			VAR IsOverlapSI =
 			    LOOKUPVALUE ( 'Strategy Indicator'[Overlap], 'Strategy Indicator'[Strategy Indicator ID], SelectedStrategy ) = "Y"
 			VAR Overlap =
 			    IF ( [MAX Actual Within Project] > 1 && IsOverlapSI, "Yes", "No" )
 			RETURN
 			    SWITCH ( TRUE (), NOT [? Is IPTT Logframe Present], BLANK (), Overlap )
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 01. PRIME\6. Overlap Checks
 		lineageTag: ecd0f384-0c8a-4187-8112-f03511b7725b
 
 	measure 'MAX Actual Within Project' =
-			VAR CurrentProject = SELECTEDVALUE('PRIME Indicator'[ProjectCode])
+			VAR CurrentProject = SELECTEDVALUE('IPTT Logframe'[ProjectCode])
 			
 			VAR MaxPrimeForProject =
 			    CALCULATE(
 			        [Indicator Level Max Actual],
-			        'PRIME Indicator'[ProjectCode] = CurrentProject,
-			        REMOVEFILTERS('PRIME Indicator'[LogFrame_Level_Number]),
-			        REMOVEFILTERS('PRIME Indicator'[Indicator_Id]),
-			        // REMOVEFILTERS('PRIME Indicator'[Indicator_name]),
-			        REMOVEFILTERS('PRIME Indicator'[Type]),
-			        REMOVEFILTERS('PRIME Indicator'[Data Adjusted from Cumulative to Incremental])
+			        'IPTT Logframe'[ProjectCode] = CurrentProject,
+			        REMOVEFILTERS('IPTT Logframe'[LogFrame_Level_Number]),
+			        REMOVEFILTERS('IPTT Logframe'[Indicator_Id]),
+			        // REMOVEFILTERS('IPTT Logframe'[Indicator_name]),
+			        REMOVEFILTERS('IPTT Logframe'[Type]),
+			        REMOVEFILTERS('IPTT Logframe'[Data Adjusted from Cumulative to Incremental])
 			    )
 			
 			RETURN MaxPrimeForProject
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 01. PRIME\6. Overlap Checks
 		lineageTag: 00433637-0aaf-4475-bb21-68c57d1c1f29
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -2992,7 +2907,7 @@ table _Measures
 			VAR SummaryTable = 
 			    SUMMARIZECOLUMNS(
 			        'Country'[CountryName],
-			        'Country Indicator'[Project Context],
+			        'PMT PRIME Bridge'[Project Context],
 			        'Strategy Indicator'[Strategy Indicator ID],
 			        'Country Goal'[Strategic goals],
 			        "GoalCount", CALCULATE(DISTINCTCOUNTNOBLANK('Country Goal'[Strategic goals]))
@@ -3001,7 +2916,7 @@ table _Measures
 			RETURN COUNTROWS(SummaryTable)
 			```
 		formatString: 0
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 03. PRIME & PMT Combined\3. Achievement
 		lineageTag: 572485fa-033a-4fc3-8bbc-8d16e2b712ad
 
 	measure 'Strategy Contributing To a Goal' =
@@ -3014,11 +2929,11 @@ table _Measures
 			    ISBLANK([? Is Strategy Present]), BLANK(),
 			    IsConnected
 			)
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 03. PRIME & PMT Combined\3. Achievement
 		lineageTag: 12c33d34-709d-47b8-8a8e-500b1503d87f
 
 	measure 'Title Deep Dive Strategy Page' = "This page presents the " & SELECTEDVALUE('Year'[Strategic Year],2025) & " country-level achievements for Strategy Indicator: " & SELECTEDVALUE('Strategy Indicator'[Strategy Indicator Name], "All")
-		displayFolder: Strategy Indicator\0. Strategy Indicator Measure
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: b4bd4e88-f6cf-4ac8-96e0-d2f674dc3e12
 
 	measure 'Aggregated Actual Number (PMT)' =
@@ -3026,13 +2941,13 @@ table _Measures
 			    SUM('Fact PMT Result'[Numerator Total]),
 			    'Fact PMT Result'[Data Format] = "Number"
 			)
-		displayFolder: Strategy Indicator\1. Aggregated Actual Number
+		displayFolder: 02. PMT\2. Strategy Level
 		lineageTag: dadb6a54-0c9a-49b0-9cc3-69624ad05769
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Actual Number (PRIME & PMT)' = [Aggregated Actual Number (PRIME)] + [Aggregated Actual Number (PMT)]
-		displayFolder: Strategy Indicator\1. Aggregated Actual Number
+		displayFolder: 03. PRIME & PMT Combined\2. Strategy Level
 		lineageTag: d9912f19-8a62-44df-b067-f296c6e48ead
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3058,11 +2973,11 @@ table _Measures
 			    )
 			RETURN
 			    _plain + _overlap
-		displayFolder: PRIME Engine
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: 0e175290-fe96-4a3b-857c-1daf804223cf
 
 	measure 'Aggregated Actual Percent (PRIME & PMT)' = DIVIDE([Aggregated Actual Percent Numerator (PRIME & PMT)], [Aggregated Actual Percent Denominator (PRIME & PMT)]) * 100
-		displayFolder: Strategy Indicator\2. Aggregated Actual Percent
+		displayFolder: 03. PRIME & PMT Combined\2. Strategy Level
 		lineageTag: 94016930-0161-4f6f-81d4-5ff1bce122d1
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3072,13 +2987,13 @@ table _Measures
 			    SUM('Fact PMT Result'[Denominator Total]),
 			    'Fact PMT Result'[Data Format] = "Percent"
 			)
-		displayFolder: Strategy Indicator\2. Aggregated Actual Percent
+		displayFolder: 02. PMT\2. Strategy Level
 		lineageTag: accec517-5fe4-40f7-9c91-6a4063cb60aa
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Actual Percent Denominator (PRIME & PMT)' = [Aggregated Actual Percent Denominator (PRIME)] + [Aggregated Actual Percent Denominator (PMT)]
-		displayFolder: Strategy Indicator\2. Aggregated Actual Percent
+		displayFolder: 03. PRIME & PMT Combined\2. Strategy Level
 		lineageTag: 34f8d263-aa3c-492c-8ead-9036dd5a7764
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3118,7 +3033,7 @@ table _Measures
 			VAR _pop = _popPlain + SUMX ( _overlapGroups, [@pop] )
 			RETURN
 			    _pop
-		displayFolder: PRIME Engine
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: 795d044f-a526-45d9-933b-262e1ad2d396
 
 	measure 'Aggregated Actual Percent Numerator (PMT)' =
@@ -3126,19 +3041,19 @@ table _Measures
 			    SUM('Fact PMT Result'[Numerator Total]),
 			    'Fact PMT Result'[Data Format] = "Percent"
 			)
-		displayFolder: Strategy Indicator\2. Aggregated Actual Percent
+		displayFolder: 02. PMT\2. Strategy Level
 		lineageTag: 00a0bd43-845b-4743-8fd3-fdbbcb3be50b
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Actual Percent Numerator (PRIME & PMT)' = [Aggregated Actual Percent Numerator (PRIME)] + [Aggregated Actual Percent Numerator (PMT)]
-		displayFolder: Strategy Indicator\2. Aggregated Actual Percent
+		displayFolder: 03. PRIME & PMT Combined\2. Strategy Level
 		lineageTag: 5c08eb41-50cd-4b03-801e-067bd1da1b50
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Actual Percent Numerator (PRIME)' = DIVIDE ( [PRIME Actual Percent Numerator SL], 100 )
-		displayFolder: Strategy Indicator\2. Aggregated Actual Percent
+		displayFolder: 01. PRIME\3. Strategy Level Engine (Overlap)
 		lineageTag: 8c81dc7d-3bd4-4b9f-8efa-e9d5e9a43c74
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3151,7 +3066,7 @@ table _Measures
 			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
 			RETURN
 			    PMTValue + PRIMEValue
-		displayFolder: Disaggregation\Boy<18
+		displayFolder: 04. Disaggregation\Boy<18
 		lineageTag: 887c31db-e7ff-4848-8da8-0ddf4bdba9b0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3164,7 +3079,7 @@ table _Measures
 			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
 			RETURN
 			    PMTValue + PRIMEValue
-		displayFolder: Disaggregation\Girl<18
+		displayFolder: 04. Disaggregation\Girl<18
 		lineageTag: a9f10aab-2934-485f-b791-fc1ddbfab6cb
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3177,7 +3092,7 @@ table _Measures
 			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
 			RETURN
 			    PMTValue + PRIMEValue
-		displayFolder: Disaggregation\Men>18
+		displayFolder: 04. Disaggregation\Men>18
 		lineageTag: 5a2ad47b-1ce9-4732-9540-d8b318c14edc
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3190,7 +3105,7 @@ table _Measures
 			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
 			RETURN
 			    PMTValue + PRIMEValue
-		displayFolder: Disaggregation\Other Gender<18
+		displayFolder: 04. Disaggregation\Other Gender<18
 		lineageTag: 848ad389-6d62-4426-b726-397832b5ea99
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3203,7 +3118,7 @@ table _Measures
 			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
 			RETURN
 			    PMTValue + PRIMEValue
-		displayFolder: Disaggregation\Other Gender>18
+		displayFolder: 04. Disaggregation\Other Gender>18
 		lineageTag: aec19820-ee46-4441-9e83-ea57c809d8d7
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3216,7 +3131,7 @@ table _Measures
 			    CALCULATE ( [PRIME Disaggregation Number SL], 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
 			RETURN
 			    PMTValue + PRIMEValue
-		displayFolder: Disaggregation\Women>18
+		displayFolder: 04. Disaggregation\Women>18
 		lineageTag: a5c9fd9c-4220-4bf4-adbb-3fa1daeae986
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3229,7 +3144,7 @@ table _Measures
 			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Boy<18" )
 			RETURN
 			    PRIMEValue + PMTValue
-		displayFolder: Disaggregation\Boy<18
+		displayFolder: 04. Disaggregation\Boy<18
 		lineageTag: 4e5b4117-b353-4e07-b961-387334a25c15
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3242,7 +3157,7 @@ table _Measures
 			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Girl<18" )
 			RETURN
 			    PRIMEValue + PMTValue
-		displayFolder: Disaggregation\Girl<18
+		displayFolder: 04. Disaggregation\Girl<18
 		lineageTag: cd7464a1-4de6-44a7-93c3-ff5a17277320
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3255,7 +3170,7 @@ table _Measures
 			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Men>18" )
 			RETURN
 			    PRIMEValue + PMTValue
-		displayFolder: Disaggregation\Men>18
+		displayFolder: 04. Disaggregation\Men>18
 		lineageTag: d8eefb87-64c6-45b8-b25a-2787b8542d29
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3268,7 +3183,7 @@ table _Measures
 			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender<18" )
 			RETURN
 			    PRIMEValue + PMTValue
-		displayFolder: Disaggregation\Other Gender<18
+		displayFolder: 04. Disaggregation\Other Gender<18
 		lineageTag: 4154d9c0-ba97-48b9-b5fa-a533dc365c2c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3281,7 +3196,7 @@ table _Measures
 			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Other Gender>18" )
 			RETURN
 			    PRIMEValue + PMTValue
-		displayFolder: Disaggregation\Other Gender>18
+		displayFolder: 04. Disaggregation\Other Gender>18
 		lineageTag: c67c9294-845c-4d34-9472-2ed00a67b839
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3294,43 +3209,43 @@ table _Measures
 			    CALCULATE ( DIVIDE ( [PRIME Disaggregation Percent Numerator SL], 100 ), 'Fact PRIME Disaggregation'[Sex Age Group] = "Women>18" )
 			RETURN
 			    PRIMEValue + PMTValue
-		displayFolder: Disaggregation\Women>18
+		displayFolder: 04. Disaggregation\Women>18
 		lineageTag: c4d4359c-4cfe-4dbc-b96a-8e3514505e1c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure '# Strategy Outcome Scorecard Boys' = [Disaggregation Percent Numerator Boy<18 (PRIME & PMT)] + [Disaggregation Number Boy<18 (PRIME & PMT)]
 		formatString: 0
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\1. Outcome
 		lineageTag: dc2327c0-d2a3-4a1f-91cf-49c80e7162f3
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure '# Strategy Outcome Scorecard Girls' = [Disaggregation Percent Numerator Girl<18 (PRIME & PMT)] + [Disaggregation Number Girl<18 (PRIME & PMT)]
 		formatString: 0
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\1. Outcome
 		lineageTag: 55dac0a2-ccdb-4e0f-811e-4a9f7161c503
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure '% Children Achieved' = DIVIDE([Strategy Output Scorecard Total Child], [Strategy Output Scorecard Actual])
 		formatString: 0%;-0%;0%
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: bb2e83d6-0629-48ca-bec1-5203c31466b0
 
 	measure '% Outcome Children Achieved' = DIVIDE([Strategy Outcome Scorecard Total Child], [Strategy Outcome Scorecard Actual])
 		formatString: 0%;-0%;0%
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\1. Outcome
 		lineageTag: 30f73d76-b1b0-4580-ada0-7c4b1078f64e
 
 	measure '% Output Scorecard Target' = DIVIDE([Strategy Output Scorecard Actual], [Strategy Output Scorecard Target])
 		formatString: 0%;-0%;0%
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: adebc27f-0abe-4006-a2f2-682bc5f24883
 
 	measure '% Output Scorecard Target 2025' = DIVIDE([Strategy Output Scorecard Actual], [Strategy Output Scorecard Target 2025])
 		formatString: 0%;-0%;0%
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: a8c4af8c-f831-4f42-a76a-236760cea6a8
 
 	measure '% Strategy Outcome Scorecard Boys' =
@@ -3339,7 +3254,7 @@ table _Measures
 			    BLANK()
 			)
 		formatString: 0%;-0%;0%
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\1. Outcome
 		lineageTag: 74faef5b-b303-46a3-8ff5-0f238b0feffa
 
 	measure '% Strategy Outcome Scorecard Girls' =
@@ -3348,7 +3263,7 @@ table _Measures
 			    BLANK()
 			)
 		formatString: 0%;-0%;0%
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\1. Outcome
 		lineageTag: 7392585f-31b3-4905-a692-4b653c152533
 
 	measure '% Strategy Output Scorecard Boys' =
@@ -3357,7 +3272,7 @@ table _Measures
 			    BLANK()
 			)
 		formatString: 0%;-0%;0%
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: f5f10552-c7cf-41d6-b1c7-93abbdc23d54
 
 	measure '% Strategy Output Scorecard Girls' =
@@ -3366,7 +3281,7 @@ table _Measures
 			    BLANK()
 			)
 		formatString: 0%;-0%;0%
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: 3d3b5c72-774e-45fe-8b94-5e28d87b0d98
 
 	measure 'Strategy Outcome Scorecard Actual' = ```
@@ -3383,7 +3298,7 @@ table _Measures
 			                            'Strategy Indicator'[Strategy Indicator ID],
 			                            'Strategy Indicator'[Aggregation Rule],
 			                            'Country'[CountryName],
-			                            'Country Indicator'[Project Context],
+			                            'PMT PRIME Bridge'[Project Context],
 			                            OutcomeFilter,
 			                            "Average_Household_Size", CALCULATE(SUM('Country'[Average Household Size])),
 			                            "Under_Age_20_Household", CALCULATE(SUM('Country'[Under Age 20 Household])),
@@ -3391,7 +3306,7 @@ table _Measures
 			                            "Aggregated_Actual_Numerator", [Aggregated Actual Percent Numerator (PRIME & PMT)],
 			                            "Aggregated_Actual_Denominator", [Aggregated Actual Percent Denominator (PRIME & PMT)],
 			                            "Has_Data_PMT_PRIME_Joining", IGNORE(
-			                                CALCULATE(NOT(ISEMPTY('Country Indicator')))
+			                                CALCULATE(NOT(ISEMPTY('PMT PRIME Bridge')))
 			                            )
 			                        )
 			                    ),
@@ -3410,7 +3325,7 @@ table _Measures
 			            "Strategy Indicator ID", 'Strategy Indicator'[Strategy Indicator ID],
 			            "Aggregation Rule", 'Strategy Indicator'[Aggregation Rule],
 			            "CountryName", 'Country'[CountryName],
-			            "Context", 'Country Indicator'[Project Context],
+			            "Context", 'PMT PRIME Bridge'[Project Context],
 			            "Average_Household_Size", [Average_Household_Size],
 			            "Under_Age_20_Household", [Under_Age_20_Household],
 			            "Actual", [Aggregated_Actual_Number_PRIME_PMT],
@@ -3423,19 +3338,19 @@ table _Measures
 			RETURN SUMX(SummaryTable,[Scorecard_Aggregation])
 			```
 		formatString: #,0
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\1. Outcome
 		lineageTag: f58d88f3-2971-4c02-ba0f-da15ad349cd6
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	measure 'Strategy Outcome Scorecard Humanitarian' = CALCULATE([Strategy Outcome Scorecard Actual], 'Country Indicator'[Project Context] = "Humanitarian")
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+	measure 'Strategy Outcome Scorecard Humanitarian' = CALCULATE([Strategy Outcome Scorecard Actual], 'PMT PRIME Bridge'[Project Context] = "Humanitarian")
+		displayFolder: 06. Global Strategy Scorecard\1. Outcome
 		lineageTag: 1c342050-c3ff-4dde-994c-803b5c58119a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Strategy Outcome Scorecard Total Child' = [# Strategy Outcome Scorecard Boys] + [# Strategy Outcome Scorecard Girls]
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\1. Outcome
 		lineageTag: 0ceeaa38-631d-4333-8898-d09d0eb7ed6c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3454,13 +3369,13 @@ table _Measures
 			                            'Strategy Indicator'[Strategy Indicator ID],
 			                            'Strategy Indicator'[Aggregation Rule],
 			                            'Country'[CountryName],
-			                            'Country Indicator'[Project Context],
+			                            'PMT PRIME Bridge'[Project Context],
 			                            OutputFilter,
 			                            "Average_Household_Size", CALCULATE(SUM('Country'[Average Household Size])),
 			                            "Under_Age_20_Household", CALCULATE(SUM('Country'[Under Age 20 Household])),
 			                            "Aggregated_Actual_Number_PRIME_PMT", [Aggregated Actual Number (PRIME & PMT)],
 			                            "Has_Data_PMT_PRIME_Joining", IGNORE(
-			                                CALCULATE(NOT(ISEMPTY('Country Indicator')))
+			                                CALCULATE(NOT(ISEMPTY('PMT PRIME Bridge')))
 			                            )
 			                        )
 			                    ),
@@ -3473,7 +3388,7 @@ table _Measures
 			            "Strategy Indicator ID", 'Strategy Indicator'[Strategy Indicator ID],
 			            "Aggregation Rule", 'Strategy Indicator'[Aggregation Rule],
 			            "CountryName", 'Country'[CountryName],
-			            "Context", 'Country Indicator'[Project Context],
+			            "Context", 'PMT PRIME Bridge'[Project Context],
 			            "Average_Household_Size", [Average_Household_Size],
 			            "Under_Age_20_Household", [Under_Age_20_Household],
 			            "Aggregated_Actual", [Aggregated_Actual_Number_PRIME_PMT]
@@ -3484,14 +3399,14 @@ table _Measures
 			RETURN SUMX(SummaryTable,[Scorecard_Aggregation])
 			```
 		formatString: #,0
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: b1cd6adf-95c2-4d4d-887e-c516e5592c7a
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	measure 'Strategy Output Scorecard Humanitarian' = CALCULATE([Strategy Output Scorecard Actual], 'Country Indicator'[Project Context] = "Humanitarian")
+	measure 'Strategy Output Scorecard Humanitarian' = CALCULATE([Strategy Output Scorecard Actual], 'PMT PRIME Bridge'[Project Context] = "Humanitarian")
 		formatString: 0
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: 6a0a5701-5cb3-433e-b33d-64130b478336
 
 		annotation PBI_FormatHint = {"isDecimal":true}
@@ -3510,13 +3425,13 @@ table _Measures
 			                            'Strategy Indicator'[Strategy Indicator ID],
 			                            'Strategy Indicator'[Aggregation Rule],
 			                            'Country'[CountryName],
-			                            'Country Indicator'[Project Context],
+			                            'PMT PRIME Bridge'[Project Context],
 			                            OutputFilter,
 			                            "Average_Household_Size", CALCULATE(SUM('Country'[Average Household Size])),
 			                            "Under_Age_20_Household", CALCULATE(SUM('Country'[Under Age 20 Household])),
 			                            "Target_PMT", [Strategic Goal Number Target (PMT)],
 			                            "Has_Data_PMT_PRIME_Joining", IGNORE(
-			                                CALCULATE(NOT(ISEMPTY('Country Indicator')))
+			                                CALCULATE(NOT(ISEMPTY('PMT PRIME Bridge')))
 			                            )
 			                        )
 			                    ),
@@ -3529,7 +3444,7 @@ table _Measures
 			            "Strategy Indicator ID", 'Strategy Indicator'[Strategy Indicator ID],
 			            "Aggregation Rule", 'Strategy Indicator'[Aggregation Rule],
 			            "CountryName", 'Country'[CountryName],
-			            "Context", 'Country Indicator'[Project Context],
+			            "Context", 'PMT PRIME Bridge'[Project Context],
 			            "Average_Household_Size", [Average_Household_Size],
 			            "Under_Age_20_Household", [Under_Age_20_Household],
 			            "Aggregated_Target", [Target_PMT]
@@ -3539,7 +3454,7 @@ table _Measures
 			
 			RETURN SUMX(SummaryTable,[Scorecard_Aggregation])
 			```
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: 34be68ab-d6ea-4836-bf70-6f9288623204
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -3552,7 +3467,7 @@ table _Measures
 			    REMOVEFILTERS ( 'Year'[Strategic Year] )
 			)
 		formatString: #,0
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: 57e1f2c1-77f0-45d0-b088-49e1a14954be
 
 		annotation PBI_FormatHint = {"isDecimal":true}
@@ -3565,7 +3480,7 @@ table _Measures
 			    REMOVEFILTERS ( 'Year'[Strategic Year] )
 			)
 		formatString: #,0
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: 2193fcee-9a22-4046-b53a-3cfcaa4bde35
 
 		annotation PBI_FormatHint = {"isDecimal":true}
@@ -3578,43 +3493,43 @@ table _Measures
 			    REMOVEFILTERS ( 'Year'[Strategic Year] )
 			)
 		formatString: #,0
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: 445d9d1a-6831-4392-ac2a-46145fc831aa
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Strategy Output Scorecard Total Child' = [Disaggregation Number Boy<18 (PRIME & PMT)] + [Disaggregation Number Girl<18 (PRIME & PMT)]
-		displayFolder: Strategy Indicator\5. Strategy Scorecard
+		displayFolder: 06. Global Strategy Scorecard\2. Output
 		lineageTag: 86b45af8-812e-4531-a98c-7c0b4dbf412d
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Enabler Progress Bar (Indicator by Status) Title' = "Enabler Progress Bar (Indicator by Status) - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: e5244e93-3fe9-4c8a-a336-d0cbec4c448f
 
 	measure 'Global Indicators by Status (Title)' = "Global Indicators by Status - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: fa17770f-a292-4580-983a-51caf76d201b
 
 	measure 'Global Strategy Indicators (From PMT) by Status & Programme Funding (Title)' = "Global Strategy Indicators (From PMT) by Status & Programme Funding - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: 0d9b345c-ec7c-449e-9397-06a539c33777
 
 	measure 'Global Strategy Outcome Indicators by Status (Title)' = "Global Strategy Outcome Indicators by Status - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: 668e9a6e-ce64-4ae2-815d-604c73593a61
 
 	measure 'Global Strategy Outcomes Scorecard (Title)' = "Global Strategy Outcomes Scorecard - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: da66ca18-7540-41dd-8fb0-b69652fe2614
 
 	measure 'Global Strategy Output Indicators by Status (Title)' = "Global Strategy Output Indicators by Status - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: c1a62066-5844-4c29-8d21-bd20f2e36f0d
 
 	measure 'Global Strategy Outputs Scorecard (Title)' = "Global Strategy Outputs Scorecard - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: c3cd8e2c-4ecb-44c1-9a22-74aa5fc43a5e
 
 	measure 'HTML Shine Effect' =
@@ -3696,7 +3611,7 @@ table _Measures
 			</body>
 			</html>
 			"
-		displayFolder: Titles & UI
+		displayFolder: 11. Custom Visuals & HTML\Page UI
 		lineageTag: e32ee845-f90a-4f14-89d3-4258bfecb9ba
 
 	measure 'Loading Screen CSS' =
@@ -4059,7 +3974,7 @@ table _Measures
 			      97%, 100% { opacity: 0; transform: translateY(-8px); }
 			    }
 			"
-		displayFolder: Titles & UI
+		displayFolder: 11. Custom Visuals & HTML\Page UI
 		lineageTag: 64929d16-0c88-482a-8a94-91260825fba4
 
 	measure 'Loading Screen HTML' =
@@ -4109,39 +4024,25 @@ table _Measures
 			
 			</body>
 			</html>"
-		displayFolder: Titles & UI
+		displayFolder: 11. Custom Visuals & HTML\Page UI
 		lineageTag: 477b8887-758f-4df4-be37-45bf88b836ed
 
 	measure 'Select a Global Indicator to View Details (Title)' = "Select a Global Indicator to View Details - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: 53832c13-f404-4425-85ca-e2e6da139a1f
 
 	measure 'Select an enabler or an indicator to view details above (Title)' = "Select an enabler or an indicator to view details above for - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: 6bf22d1e-b6d7-463d-a53a-ade1a67a09f1
 
 	measure 'Strategic Indicator Progress Bar (Indicator by Status)- Title' = "Strategic Indicator Progress Bar (Indicator by Status) - " & [Year Selected]
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: ae5e5047-0777-43f8-99c1-4c946b58994a
 
 	measure 'Year Selected' = SELECTEDVALUE('Year'[Strategic Year], 2026)
 		formatString: 0
-		displayFolder: Titles & UI
+		displayFolder: 10. Titles & Labels\1. Selection
 		lineageTag: f72fd7a1-d2ea-4c11-b853-15d832626ece
-
-	measure Target = SUM('Fact PMT Result'[Target])
-		displayFolder: Titles & UI\Mahabub
-		lineageTag: 02f2efab-550b-41b5-9b43-5f4dd911ba03
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	/// TRUE when a Funding Office filter is active. Scorecard measures then calculate live instead of reading Scorecard Data.
-	measure 'Scorecard Use Live' =
-			-- PRIME-side slicers that the pre-calculated Scorecard Data table cannot reflect
-			ISFILTERED ( 'Funding Office' ) || ISFILTERED ( 'Project Funding Office' )
-		isHidden
-		displayFolder: Scorecard
-		lineageTag: 1cf8565a-2dc1-4a51-aead-6c62163bbbf3
 
 	column Column1
 		dataType: string

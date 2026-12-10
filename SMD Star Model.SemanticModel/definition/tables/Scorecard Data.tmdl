@@ -217,8 +217,8 @@ table 'Scorecard Data'
 				        ),
 				        'Project'[Project Delivery Start Date Check] = TRUE (),
 				        'Project'[Project End Date Check] = TRUE (),
-				        'PRIME Indicator'[Indicator_State] IN { "Approved", "Archived" },
-				        NOT ISBLANK ( 'PRIME Indicator'[Mapping Key] ),
+				        'IPTT Logframe'[Indicator_State] IN { "Approved", "Archived" },
+				        NOT ISBLANK ( 'IPTT Logframe'[Mapping Key] ),
 				        NOT 'Country'[CountryName] IN { BLANK (), "SCI Centre" }
 				    )
 				VAR WithPct =

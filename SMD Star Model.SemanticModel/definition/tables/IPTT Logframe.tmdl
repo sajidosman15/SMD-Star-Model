@@ -1,4 +1,4 @@
-table 'PRIME Indicator'
+table 'IPTT Logframe'
 	lineageTag: cc1e6b11-dada-4017-9d8a-185f07c0b1dc
 
 	column LogframeKey
@@ -200,7 +200,7 @@ table 'PRIME Indicator'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'PRIME Indicator' = m
+	partition 'IPTT Logframe' = m
 		mode: import
 		queryGroup: 'PMT & PRIME Joining'
 		source =

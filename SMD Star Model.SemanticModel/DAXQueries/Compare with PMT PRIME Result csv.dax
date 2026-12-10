@@ -5,8 +5,8 @@ DEFINE
 	VAR __Country = FILTER(KEEPFILTERS(VALUES('Country'[CountryName])), NOT('Country'[CountryName] IN {BLANK(), "SCI Centre"}))
 	VAR __Start = TREATAS({TRUE}, 'Project'[Project Delivery Start Date Check])
 	VAR __End = TREATAS({TRUE}, 'Project'[Project End Date Check])
-	VAR __State = TREATAS({"Approved", "Archived"}, 'PRIME Indicator'[Indicator_State])
-	VAR __MappingKey = FILTER(KEEPFILTERS(VALUES('PRIME Indicator'[Mapping Key])), NOT('PRIME Indicator'[Mapping Key] IN {BLANK()}))
+	VAR __State = TREATAS({"Approved", "Archived"}, 'IPTT Logframe'[Indicator_State])
+	VAR __MappingKey = FILTER(KEEPFILTERS(VALUES('IPTT Logframe'[Mapping Key])), NOT('IPTT Logframe'[Mapping Key] IN {BLANK()}))
 
 EVALUATE
 	SUMMARIZECOLUMNS(

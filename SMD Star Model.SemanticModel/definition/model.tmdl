@@ -46,7 +46,7 @@ queryGroup Parameters
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Country Goal", "PMT Milestone", "Year", "Global Goal", "Strategy Indicator", "Global Indicator", "Country", "PMT Lakehouse Address", "AI Matched Indicators", "Manual Indicator Map", "Base Strategy Indicators", "Global Indicators", "Last refresh", "_Measures", "PRIME Joining", "PMT Joining", "Country Indicator", "PRIME Indicator", "Enablers", "Enablers Indicators", "Enablers Data", "Global Enabler Indicator Key", "Fact PMT Result", "Finance Main Sheet", "Finance Ref_SourceT Legend", "Strategic Funding", "Child Rights Situation", "Data Source", "Strategic Funding Data", "Strategic Funding Global Data", "Humanitarian Split Data", "Context", "Enabler Scorecard Indicators", "Enabler Scorecard Data", "SharePoint Address", "PMT API Address", "PRIME Server", "PRIME Database", "fnPRIMEQuery", "PRIME Logframe Source", "PRIME Indicator Source", "PRIME Project Source", "PRIME Project Location", "PRIME Project Award Source", "PRIME Award Source", "Overlap Indicators", "Project", "Project Funding Office", "Funding Office", "Fact PRIME Result", "Fact PRIME Disaggregation", "PRIME Refresh"]
+annotation PBI_QueryOrder = ["Country Goal", "PMT Milestone", "Year", "Global Goal", "Strategy Indicator", "Global Indicator", "Country", "PMT Lakehouse Address", "AI Matched Indicators", "Manual Indicator Map", "Base Strategy Indicators", "Global Indicators", "Last refresh", "_Measures", "PRIME Joining", "PMT Joining", "PMT PRIME Bridge", "IPTT Logframe", "Enablers", "Enablers Indicators", "Enablers Data", "Global Enabler Indicator Key", "Fact PMT Result", "Finance Main Sheet", "Finance Ref_SourceT Legend", "Strategic Funding", "Child Rights Situation", "Data Source", "Strategic Funding Data", "Strategic Funding Global Data", "Humanitarian Split Data", "Context", "Enabler Scorecard Indicators", "Enabler Scorecard Data", "SharePoint Address", "PMT API Address", "PRIME Server", "PRIME Database", "fnPRIMEQuery", "PRIME Logframe Source", "PRIME Indicator Source", "PRIME Project Source", "PRIME Project Location", "PRIME Project Award Source", "PRIME Award Source", "Overlap Indicators", "Project", "Project Funding Office", "Funding Office", "Fact PRIME Result", "Fact PRIME Disaggregation", "PRIME Refresh"]
 
 annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
 
@@ -64,10 +64,10 @@ ref table 'Global Enabler Indicator Key'
 ref table 'Global Goal'
 ref table Context
 ref table 'Global Indicator'
-ref table 'PRIME Indicator'
+ref table 'IPTT Logframe'
 ref table Country
 ref table 'Last refresh'
-ref table 'Country Indicator'
+ref table 'PMT PRIME Bridge'
 ref table 'PMT Milestone'
 ref table Status
 ref table 'Strategic Funding Data'

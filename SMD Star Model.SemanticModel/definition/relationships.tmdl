@@ -6,11 +6,11 @@ relationship 2adef825-348f-9341-2d6e-426d48dc3f3f
 relationship efd37562-eeb0-0a8d-9698-a151f9a2a355
 	crossFilteringBehavior: bothDirections
 	fromColumn: 'PMT Milestone'.'PMT PRIME Joining Key'
-	toColumn: 'Country Indicator'.'PMT PRIME Joining Key'
+	toColumn: 'PMT PRIME Bridge'.'PMT PRIME Joining Key'
 
 relationship AutoDetected_26ee1290-27da-471c-9570-9190cb674276
-	fromColumn: 'PRIME Indicator'.'PMT PRIME Joining Key'
-	toColumn: 'Country Indicator'.'PMT PRIME Joining Key'
+	fromColumn: 'IPTT Logframe'.'PMT PRIME Joining Key'
+	toColumn: 'PMT PRIME Bridge'.'PMT PRIME Joining Key'
 
 relationship AutoDetected_5bbbb0aa-89e3-4c1e-9894-24144c5f1afd
 	fromColumn: 'Enablers Data'.CountryEnablerIndicatorKey
@@ -55,7 +55,7 @@ relationship b21eec83-589b-8202-d473-e319c1d41bd2
 	toColumn: Country.'Country Name PMT'
 
 relationship 800f1de4-ca52-b0b8-b30b-3fab6d6fd20f
-	fromColumn: 'Country Indicator'.'Country Name Prime'
+	fromColumn: 'PMT PRIME Bridge'.'Country Name Prime'
 	toColumn: Country.'Country Name Mapped Prime'
 
 relationship AutoDetected_4bed61d9-4b92-4af8-ae0d-9b56eee5a86e
@@ -71,7 +71,7 @@ relationship AutoDetected_30a8ff3e-b137-4091-bb04-6b79e50e7426
 	toColumn: 'Strategic Funding'.'Joining Key'
 
 relationship 93b74617-0408-b070-bb3a-9386fb87146d
-	fromColumn: 'Country Indicator'.'Project Context'
+	fromColumn: 'PMT PRIME Bridge'.'Project Context'
 	toColumn: Context.'Project Context'
 
 relationship 62631b0d-3e09-978e-82a0-1695ed33c26e
@@ -92,7 +92,7 @@ relationship fad6a395-e951-4237-e300-83c0721d796c
 
 relationship 4ef4cf14-5c52-107e-836e-e602cadeea97
 	crossFilteringBehavior: bothDirections
-	fromColumn: 'Country Indicator'.'Strategy Indicator ID'
+	fromColumn: 'PMT PRIME Bridge'.'Strategy Indicator ID'
 	toColumn: 'Strategy Indicator'.'Strategy Indicator ID'
 
 relationship 2c3bae50-237c-065e-caaf-4e08276c582a
@@ -109,14 +109,14 @@ relationship 32b51ee8-94d8-e7c8-99b3-11ed5703ac1b
 
 relationship 3ddd304a-91c6-471a-bec0-5f5821fccc2c
 	fromColumn: 'Fact PRIME Result'.LogframeKey
-	toColumn: 'PRIME Indicator'.LogframeKey
+	toColumn: 'IPTT Logframe'.LogframeKey
 
 relationship 242ed349-82a0-4f4c-a39e-0e8afd46abcc
 	fromColumn: 'Fact PRIME Disaggregation'.LogframeKey
-	toColumn: 'PRIME Indicator'.LogframeKey
+	toColumn: 'IPTT Logframe'.LogframeKey
 
 relationship e9e10602-3be1-4cf8-94d6-db6a53860135
-	fromColumn: 'PRIME Indicator'.ProjectInstanceID
+	fromColumn: 'IPTT Logframe'.ProjectInstanceID
 	toColumn: Project.ProjectInstanceID
 
 relationship 3757a652-7a5a-4b2c-b25a-b1a0e2181f37

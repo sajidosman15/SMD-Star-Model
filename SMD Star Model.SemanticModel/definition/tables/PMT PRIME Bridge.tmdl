@@ -1,4 +1,4 @@
-table 'Country Indicator'
+table 'PMT PRIME Bridge'
 	isHidden
 	lineageTag: fde3600b-0c30-42d1-9922-68c87c2ba53f
 
@@ -57,7 +57,7 @@ table 'Country Indicator'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'Country Indicator' = m
+	partition 'PMT PRIME Bridge' = m
 		mode: import
 		queryGroup: 'PMT & PRIME Joining'
 		source =

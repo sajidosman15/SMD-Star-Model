@@ -35,13 +35,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Country Indicator"
+                      "Entity": "PMT PRIME Bridge"
                     }
                   },
                   "Property": "Project Context"
                 }
               },
-              "queryRef": "Country Indicator.Project Context",
+              "queryRef": "PMT PRIME Bridge.Project Context",
               "nativeQueryRef": "Context",
               "displayName": "Context"
             },
@@ -3154,7 +3154,7 @@
             }
           },
           "selector": {
-            "metadata": "Country Indicator.Project Context"
+            "metadata": "PMT PRIME Bridge.Project Context"
           }
         },
         {
@@ -3596,7 +3596,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Country Indicator"
+                "Entity": "PMT PRIME Bridge"
               }
             },
             "Property": "Project Context"

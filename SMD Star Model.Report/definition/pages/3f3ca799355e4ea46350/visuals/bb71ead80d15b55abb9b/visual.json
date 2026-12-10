@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "ProjectContext"
                 }
               },
-              "queryRef": "PRIME Indicator.ProjectContext",
+              "queryRef": "IPTT Logframe.ProjectContext",
               "nativeQueryRef": "Context",
               "active": true,
               "displayName": "Context"
@@ -36,13 +36,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "Strategy Indicator ID"
                 }
               },
-              "queryRef": "PRIME Indicator.Strategy Indicator ID",
+              "queryRef": "IPTT Logframe.Strategy Indicator ID",
               "nativeQueryRef": "Strategy Indicator ID",
               "active": true
             },
@@ -51,13 +51,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "ProjectCode"
                 }
               },
-              "queryRef": "PRIME Indicator.ProjectCode",
+              "queryRef": "IPTT Logframe.ProjectCode",
               "nativeQueryRef": "Project Code",
               "active": true,
               "displayName": "Project Code"
@@ -67,13 +67,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "ProjectName_ENG"
                 }
               },
-              "queryRef": "PRIME Indicator.ProjectName_ENG",
+              "queryRef": "IPTT Logframe.ProjectName_ENG",
               "nativeQueryRef": "Project Name",
               "active": true,
               "displayName": "Project Name"
@@ -83,13 +83,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "LogFrame_Level_Number"
                 }
               },
-              "queryRef": "PRIME Indicator.LogFrame_Level_Number",
+              "queryRef": "IPTT Logframe.LogFrame_Level_Number",
               "nativeQueryRef": "Logframe Level",
               "active": true,
               "displayName": "Logframe Level"
@@ -99,13 +99,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "Indicator_Id"
                 }
               },
-              "queryRef": "PRIME Indicator.Indicator_Id",
+              "queryRef": "IPTT Logframe.Indicator_Id",
               "nativeQueryRef": "Indicator ID",
               "active": true,
               "displayName": "Indicator ID"
@@ -115,13 +115,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "Type"
                 }
               },
-              "queryRef": "PRIME Indicator.Type",
+              "queryRef": "IPTT Logframe.Type",
               "nativeQueryRef": "Indicator Type",
               "active": true,
               "displayName": "Indicator Type"
@@ -131,13 +131,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "Data Adjusted from Cumulative to Incremental"
                 }
               },
-              "queryRef": "PRIME Indicator.Data Adjusted from Cumulative to Incremental",
+              "queryRef": "IPTT Logframe.Data Adjusted from Cumulative to Incremental",
               "nativeQueryRef": "Data Adjusted?",
               "active": true,
               "displayName": "Data Adjusted?"
@@ -153,7 +153,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "PRIME Indicator"
+                          "Entity": "IPTT Logframe"
                         }
                       },
                       "Property": "LogframeKey"
@@ -162,7 +162,7 @@
                   "Function": 5
                 }
               },
-              "queryRef": "CountNonNull(PRIME Indicator.LogframeKey)",
+              "queryRef": "CountNonNull(IPTT Logframe.LogframeKey)",
               "nativeQueryRef": ".",
               "displayName": "."
             },
@@ -238,14 +238,14 @@
         "levels": [
           {
             "queryRefs": [
-              "PRIME Indicator.ProjectContext"
+              "IPTT Logframe.ProjectContext"
             ],
             "identityKeys": [
               {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "ProjectContext"
@@ -256,14 +256,14 @@
           },
           {
             "queryRefs": [
-              "PRIME Indicator.Strategy Indicator ID"
+              "IPTT Logframe.Strategy Indicator ID"
             ],
             "identityKeys": [
               {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "Strategy Indicator ID"
@@ -274,14 +274,14 @@
           },
           {
             "queryRefs": [
-              "PRIME Indicator.ProjectCode"
+              "IPTT Logframe.ProjectCode"
             ],
             "identityKeys": [
               {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "ProjectCode"
@@ -292,14 +292,14 @@
           },
           {
             "queryRefs": [
-              "PRIME Indicator.ProjectName_ENG"
+              "IPTT Logframe.ProjectName_ENG"
             ],
             "identityKeys": [
               {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "ProjectName_ENG"
@@ -310,14 +310,14 @@
           },
           {
             "queryRefs": [
-              "PRIME Indicator.LogFrame_Level_Number"
+              "IPTT Logframe.LogFrame_Level_Number"
             ],
             "identityKeys": [
               {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "LogFrame_Level_Number"
@@ -328,14 +328,14 @@
           },
           {
             "queryRefs": [
-              "PRIME Indicator.Indicator_Id"
+              "IPTT Logframe.Indicator_Id"
             ],
             "identityKeys": [
               {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PRIME Indicator"
+                      "Entity": "IPTT Logframe"
                     }
                   },
                   "Property": "Indicator_Id"
@@ -346,13 +346,13 @@
           },
           {
             "queryRefs": [
-              "PRIME Indicator.Type"
+              "IPTT Logframe.Type"
             ],
             "isPinned": true
           },
           {
             "queryRefs": [
-              "PRIME Indicator.Data Adjusted from Cumulative to Incremental"
+              "IPTT Logframe.Data Adjusted from Cumulative to Incremental"
             ],
             "isCollapsed": true,
             "isPinned": true
@@ -3286,7 +3286,7 @@
             }
           },
           "selector": {
-            "metadata": "PRIME Indicator.ProjectContext"
+            "metadata": "IPTT Logframe.ProjectContext"
           }
         },
         {
@@ -3300,7 +3300,7 @@
             }
           },
           "selector": {
-            "metadata": "PRIME Indicator.Strategy Indicator ID"
+            "metadata": "IPTT Logframe.Strategy Indicator ID"
           }
         },
         {
@@ -3314,7 +3314,7 @@
             }
           },
           "selector": {
-            "metadata": "PRIME Indicator.Indicator_Id"
+            "metadata": "IPTT Logframe.Indicator_Id"
           }
         },
         {
@@ -3328,7 +3328,7 @@
             }
           },
           "selector": {
-            "metadata": "CountNonNull(PRIME Indicator.LogframeKey)"
+            "metadata": "CountNonNull(IPTT Logframe.LogframeKey)"
           }
         },
         {
@@ -3342,7 +3342,7 @@
             }
           },
           "selector": {
-            "metadata": "PRIME Indicator.Type"
+            "metadata": "IPTT Logframe.Type"
           }
         },
         {
@@ -3370,7 +3370,7 @@
             }
           },
           "selector": {
-            "metadata": "PRIME Indicator.ProjectCode"
+            "metadata": "IPTT Logframe.ProjectCode"
           }
         },
         {
@@ -3384,7 +3384,7 @@
             }
           },
           "selector": {
-            "metadata": "PRIME Indicator.ProjectName_ENG"
+            "metadata": "IPTT Logframe.ProjectName_ENG"
           }
         },
         {
@@ -3398,7 +3398,7 @@
             }
           },
           "selector": {
-            "metadata": "PRIME Indicator.LogFrame_Level_Number"
+            "metadata": "IPTT Logframe.LogFrame_Level_Number"
           }
         },
         {
@@ -3412,7 +3412,7 @@
             }
           },
           "selector": {
-            "metadata": "PRIME Indicator.Data Adjusted from Cumulative to Incremental"
+            "metadata": "IPTT Logframe.Data Adjusted from Cumulative to Incremental"
           }
         },
         {
@@ -3831,7 +3831,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "ProjectContext"
@@ -3846,7 +3846,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "Strategy Indicator ID"
@@ -3861,7 +3861,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "Indicator_Id"
@@ -3878,7 +3878,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "PRIME Indicator"
+                    "Entity": "IPTT Logframe"
                   }
                 },
                 "Property": "LogframeKey"
@@ -3896,7 +3896,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "Type"
@@ -3926,7 +3926,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "ProjectCode"
@@ -3941,7 +3941,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "LogFrame_Level_Number"
@@ -3956,7 +3956,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "Data Adjusted from Cumulative to Incremental"
@@ -3971,7 +3971,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "ProjectName_ENG"
@@ -3986,7 +3986,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "Indicator_name"

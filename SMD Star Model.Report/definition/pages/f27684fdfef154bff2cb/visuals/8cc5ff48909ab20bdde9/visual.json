@@ -465,7 +465,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "Strategy Indicator ID"
@@ -477,7 +477,7 @@
           "From": [
             {
               "Name": "i",
-              "Entity": "PRIME Indicator",
+              "Entity": "IPTT Logframe",
               "Type": 0
             }
           ],
@@ -539,7 +539,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "PRIME Indicator"
+                "Entity": "IPTT Logframe"
               }
             },
             "Property": "Type"
@@ -551,7 +551,7 @@
           "From": [
             {
               "Name": "i",
-              "Entity": "PRIME Indicator",
+              "Entity": "IPTT Logframe",
               "Type": 0
             }
           ],

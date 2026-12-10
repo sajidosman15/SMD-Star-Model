@@ -190,7 +190,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Country Indicator"
+                "Entity": "PMT PRIME Bridge"
               }
             },
             "Property": "Project Context"
@@ -337,7 +337,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Country Indicator"
+                "Entity": "PMT PRIME Bridge"
               }
             },
             "Property": "Project Context"

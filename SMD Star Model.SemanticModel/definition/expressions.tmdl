@@ -23,7 +23,7 @@ expression 'AI Matched Indicators' =
 
 expression 'PRIME Joining' =
 		let
-		    Source = #"PRIME Indicator",
+		    Source = #"IPTT Logframe",
 		    #"Removed Other Columns" = Table.SelectColumns(Source,{"ProjectContext", "Strategy Indicator ID", "Country", "Mapping Key", "PMT PRIME Joining Key"}),
 		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"Country", "Country Name Prime"}, {"ProjectContext", "Project Context"}}),
 		    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns", {"PMT PRIME Joining Key"})
@@ -241,7 +241,7 @@ expression 'PRIME Project Location' =
 		// Cluster office rule (same as the old IPTT Logframe export):
 		// a project implemented by Malawi, Kenya or Nepal & Bhutan whose ONLY implementing location
 		// is Madagascar, Zimbabwe or Bhutan is assigned to that child country.
-		// A project with more than one location stays with its parent office (see the Country step in PRIME Indicator).
+		// A project with more than one location stays with its parent office (see the Country step in IPTT Logframe).
 		let
 		    ClusterOffices = {"Malawi", "Kenya", "Nepal & Bhutan"},
 		    ClusterLocations = {"Madagascar", "Zimbabwe", "Bhutan"},
