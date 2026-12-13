@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "454cf23094abe4f5b664",
   "position": {
     "x": 7.2422617054462535,
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers"
+                      "Entity": "Country"
                     }
                   },
-                  "Property": "Country Name"
+                  "Property": "CountryName Enabler"
                 }
               },
-              "queryRef": "Enablers.Country Name",
+              "queryRef": "Country.CountryName Enabler",
               "nativeQueryRef": "Country Name",
               "active": true
             }
@@ -116,7 +116,7 @@
             "centerLatitude": {
               "expr": {
                 "Literal": {
-                  "Value": "18.483666130632244D"
+                  "Value": "44.264409731310565D"
                 }
               }
             },

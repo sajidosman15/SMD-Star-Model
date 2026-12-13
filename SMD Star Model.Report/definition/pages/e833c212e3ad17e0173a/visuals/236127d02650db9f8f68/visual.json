@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers Indicators"
+                      "Entity": "Enabler Indicator"
                     }
                   },
                   "Property": "Indicator"
                 }
               },
-              "queryRef": "Enablers Indicators.Indicator",
+              "queryRef": "Enabler Indicator.Indicator",
               "nativeQueryRef": "Indicator"
             }
           ]

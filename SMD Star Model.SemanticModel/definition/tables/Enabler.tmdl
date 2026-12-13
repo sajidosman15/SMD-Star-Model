@@ -1,0 +1,80 @@
+/// Dimension: one row per country-office enabler (enabling objective).
+table Enabler
+	lineageTag: 80fe983d-a614-42fc-8663-23499090cea3
+
+	column Component
+		dataType: string
+		lineageTag: eac7e3dc-f4c7-4a28-aaa6-5977141260ac
+		summarizeBy: none
+		sourceColumn: Component
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Component show'
+		dataType: string
+		lineageTag: 43a0d6c7-3ef9-4212-a963-ea74525f8fac
+		summarizeBy: none
+		sourceColumn: Component show
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnablingObjectiveKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85946982-7c23-4e5d-93f1-d08f85729c06
+		summarizeBy: none
+		sourceColumn: EnablingObjectiveKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Enablers
+		dataType: string
+		lineageTag: 0d50dee0-c6f4-434b-850a-b161cb8d9b87
+		summarizeBy: none
+		sourceColumn: Enablers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Office Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: abf6b0c0-1461-418d-ad0b-8d4ac3ab7c1e
+		summarizeBy: none
+		sourceColumn: Office Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Office Name'
+		dataType: string
+		lineageTag: efa8f2e6-7fcb-4b9e-a0bb-15ba21ac459f
+		summarizeBy: none
+		sourceColumn: Office Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Enabler = m
+		mode: import
+		queryGroup: Enabler
+		source =
+				let
+				    // One row per country-office enabler (lh_strategy dbo.enabling_objective). SCI Global sits in 'Enabler Scorecard Indicators'.
+				    // Country comes from the relationship Enabler[Office Key] -> Country[Office Key].
+				    Objectives = Table.SelectRows(#"Enabler Objective Source", each [OfficeName] <> "SCI Global"),
+				    WithComponent = Table.AddColumn(Objectives, "Component", each Text.Combine(List.Select({[ObjectiveType], [ObjectiveTypeDescription]}, each _ <> null and _ <> ""), " - "), type text),
+				    Renamed = Table.RenameColumns(WithComponent, {{"EnablingObjective", "Enablers"}, {"ObjectiveType", "Component show"}, {"OfficeKey", "Office Key"}, {"OfficeName", "Office Name"}}),
+				    Result = Table.SelectColumns(Renamed, {"EnablingObjectiveKey", "Enablers", "Component", "Component show", "Office Key", "Office Name"})
+				in
+				    Result
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

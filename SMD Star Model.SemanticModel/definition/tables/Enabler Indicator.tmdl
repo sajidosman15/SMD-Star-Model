@@ -1,0 +1,129 @@
+/// Dimension: one row per country-office enabler indicator.
+table 'Enabler Indicator'
+	lineageTag: acd99c05-cd63-4e42-a874-c3cd1c19158e
+
+	column 'Indicator Code'
+		dataType: string
+		lineageTag: 4dd22b31-bb95-46ee-ac63-38e937cab901
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator
+		dataType: string
+		lineageTag: a01508f4-0b2c-41eb-b490-de95b9854277
+		summarizeBy: none
+		sourceColumn: Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: c6cc13d0-ed12-4b8d-8958-096741e36882
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnablingIndicatorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 95e13ab9-0466-48b7-8c45-0604ca7c38b7
+		summarizeBy: none
+		sourceColumn: EnablingIndicatorKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnablingObjectiveKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5840f6a0-19aa-4c0d-b9a5-1ff91f18aac7
+		summarizeBy: none
+		sourceColumn: EnablingObjectiveKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: ce05c1aa-3b65-46eb-8c35-0bfeb503d829
+		summarizeBy: none
+		sourceColumn: Baseline Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsGlobal
+		dataType: string
+		lineageTag: 36094186-e71e-41c2-8e46-9319fabf5398
+		summarizeBy: none
+		sourceColumn: IsGlobal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Reverse Indicator'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c43c6358-c563-441d-9c75-cd41dcb7f244
+		summarizeBy: none
+		sourceColumn: Is Reverse Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Format'
+		dataType: string
+		lineageTag: b3c8fe90-f77a-4d21-be7a-608b1122175d
+		summarizeBy: none
+		sourceColumn: Data Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baseline
+		dataType: double
+		lineageTag: 9ea60082-de2a-42a6-b26b-12e6d69eb5d4
+		summarizeBy: none
+		sourceColumn: Baseline
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Enabler Indicator' = m
+		mode: import
+		queryGroup: Enabler
+		source =
+				let
+				    // One row per country-office enabler indicator (lh_strategy dbo.enabling_indicator)
+				    Indicators = Table.SelectRows(#"Enabler Indicator Source", each [OfficeName] <> "SCI Global" and [IndicatorName] <> null),
+				    Results = Table.SelectRows(#"Enabler Results Source", each [OfficeName] <> "SCI Global"),
+				    // Baseline rows have no reported period; year 2000 is the "no baseline year" placeholder
+				    Baseline = Table.Group(
+				        Table.SelectRows(Results, each [DataPointType] = "Baseline"),
+				        {"EnablingIndicatorKey"},
+				        {
+				            {"Baseline", each List.Max([Scaled Value]), type nullable number},
+				            {"Baseline Year", each List.Max(List.Select([Year], each _ <> null and _ > 2000)), Int64.Type}
+				        }
+				    ),
+				    // Unit = the latest unit entered for the indicator
+				    Unit = Table.Group(Table.SelectRows(Results, each [Unit] <> null and [Year] <> null), {"EnablingIndicatorKey"}, {{"Unit", each Table.Max(_, "Year")[Unit], type nullable text}}),
+				    WithBaseline = Table.ExpandTableColumn(Table.NestedJoin(Indicators, {"EnablingIndicatorKey"}, Baseline, {"EnablingIndicatorKey"}, "B", JoinKind.LeftOuter), "B", {"Baseline", "Baseline Year"}),
+				    WithUnit = Table.ExpandTableColumn(Table.NestedJoin(WithBaseline, {"EnablingIndicatorKey"}, Unit, {"EnablingIndicatorKey"}, "U", JoinKind.LeftOuter), "U", {"Unit"}),
+				    Renamed = Table.RenameColumns(WithUnit, {{"GlobalIndicatorCode", "Indicator Code"}, {"IndicatorName", "Indicator"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Baseline", type number}, {"Baseline Year", Int64.Type}, {"Is Reverse Indicator", type logical}}),
+				    Result = Table.SelectColumns(Typed, {"EnablingIndicatorKey", "EnablingObjectiveKey", "Indicator Code", "Indicator", "IsGlobal", "Is Reverse Indicator", "Data Format", "Unit", "Baseline", "Baseline Year"})
+				in
+				    Result
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

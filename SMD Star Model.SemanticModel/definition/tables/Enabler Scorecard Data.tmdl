@@ -69,17 +69,9 @@ table 'Enabler Scorecard Data'
 		queryGroup: Enabler
 		source =
 				let
-				    // One row per global enabler indicator x year. Actual/Target are pivoted out of the DataPointType rows.
-				    Results = #"Enabler Global Results Source",
-				    Yearly = Table.SelectRows(Results, each [DataPointType] <> "Baseline" and [Year] <> null and [Year] >= 2024 and [Year] <= 2030),
-				    WithPoint = Table.AddColumn(Yearly, "Point", each [DataPointType] & "_" & Text.Replace([ReportedPeriod] ?? "", "-", "_"), type text),
-				    Slim = Table.SelectColumns(WithPoint, {"EnablingIndicatorKey", "Year", "Point", "Scaled Value"}),
-				    Pivoted = Table.Pivot(Slim, {"Actual_Q1_Q2", "Actual_Q1_Q4", "Target_Q1_Q2", "Target_Q1_Q4"}, "Point", "Scaled Value", List.Max),
-				    // Full-year figure when reported, otherwise the half-year figure
-				    WithActual = Table.AddColumn(Pivoted, "Actual", each [Actual_Q1_Q4] ?? [Actual_Q1_Q2], type nullable number),
-				    WithTarget = Table.AddColumn(WithActual, "Target", each [Target_Q1_Q4] ?? [Target_Q1_Q2], type nullable number),
-				    NotEmpty = Table.SelectRows(WithTarget, each [Actual] <> null or [Target] <> null),
-				    Renamed = Table.RenameColumns(NotEmpty, {{"EnablingIndicatorKey", "EnablerIndicatorKey"}}),
+				    // One row per global (SCI Global) enabler indicator x year
+				    Results = Table.SelectRows(#"Enabler Yearly Results", each [OfficeName] = "SCI Global"),
+				    Renamed = Table.RenameColumns(Results, {{"EnablingIndicatorKey", "EnablerIndicatorKey"}}),
 				    Typed = Table.TransformColumnTypes(Renamed, {{"EnablerIndicatorKey", type text}, {"Year", Int64.Type}, {"Actual_Q1_Q2", type number}, {"Actual_Q1_Q4", type number}, {"Actual", type number}, {"Target", type number}}),
 				    Result = Table.SelectColumns(Typed, {"EnablerIndicatorKey", "Year", "Actual_Q1_Q2", "Actual_Q1_Q4", "Actual", "Target"})
 				in

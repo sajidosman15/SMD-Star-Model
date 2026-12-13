@@ -446,14 +446,14 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Result' = ```
-			Var vFormat = SELECTEDVALUE('Enablers Data'[Data Format])
+			Var vFormat = SELECTEDVALUE('Enabler Indicator'[Data Format])
 			RETURN 
 			CALCULATE
 			(
 			    IF(vFormat = "Number", 
-			    SUM('Enablers Data'[Actual]), 
-			    AVERAGE('Enablers Data'[Actual])), 
-			    'Enablers Data'[Strategic Year] = SELECTEDVALUE('Year'[Strategic Year], 2025)
+			    SUM('Fact Enabler Result'[Actual]), 
+			    AVERAGE('Fact Enabler Result'[Actual])), 
+			    'Fact Enabler Result'[Strategic Year] = SELECTEDVALUE('Year'[Strategic Year], 2025)
 			)
 			```
 		displayFolder: 07. Enablers\3. Global Data
@@ -462,14 +462,14 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Result exp' = ```
-			Var vFormat = SELECTEDVALUE('Enablers Data'[Data Format])
+			Var vFormat = SELECTEDVALUE('Enabler Indicator'[Data Format])
 			RETURN 
 			CALCULATE
 			(
 			    IF(vFormat = "Number", 
-			    SUM('Enablers Data'[Actual exp]), 
-			    AVERAGE('Enablers Data'[Actual exp])), 
-			    'Enablers Data'[Strategic Year] = SELECTEDVALUE('Year'[Strategic Year], 2025)
+			    SUM('Fact Enabler Result'[Actual exp]), 
+			    AVERAGE('Fact Enabler Result'[Actual exp])), 
+			    'Fact Enabler Result'[Strategic Year] = SELECTEDVALUE('Year'[Strategic Year], 2025)
 			)
 			```
 		displayFolder: 07. Enablers\3. Global Data
@@ -478,13 +478,13 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Target' = ```
-			Var vFormat = SELECTEDVALUE('Enablers Data'[Data Format])
+			Var vFormat = SELECTEDVALUE('Enabler Indicator'[Data Format])
 			RETURN 
 			CALCULATE
 			(
 			    IF(vFormat = "Number", 
-			    SUM('Enablers Data'[Target]), 
-			    AVERAGE('Enablers Data'[Target])))
+			    SUM('Fact Enabler Result'[Target]), 
+			    AVERAGE('Fact Enabler Result'[Target])))
 			```
 		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 7d27ac29-90c4-404c-841a-cedd74331aa9
@@ -492,14 +492,14 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Target 2025' = ```
-			Var vFormat = SELECTEDVALUE('Enablers Data'[Data Format])
+			Var vFormat = SELECTEDVALUE('Enabler Indicator'[Data Format])
 			RETURN 
 			CALCULATE
 			(
 			    IF(vFormat = "Number", 
-			    SUM('Enablers Data'[Target]), 
-			    AVERAGE('Enablers Data'[Target])), 
-			    'Enablers Data'[Strategic Year] = 2025,
+			    SUM('Fact Enabler Result'[Target]), 
+			    AVERAGE('Fact Enabler Result'[Target])), 
+			    'Fact Enabler Result'[Strategic Year] = 2025,
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
 			```
@@ -509,14 +509,14 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Target 2025 exp' = ```
-			Var vFormat = SELECTEDVALUE('Enablers Data'[Data Format])
+			Var vFormat = SELECTEDVALUE('Enabler Indicator'[Data Format])
 			RETURN 
 			CALCULATE
 			(
 			    IF(vFormat = "Number", 
-			    SUM('Enablers Data'[Target exp]), 
-			    AVERAGE('Enablers Data'[Target exp])), 
-			    'Enablers Data'[Strategic Year] = 2025,
+			    SUM('Fact Enabler Result'[Target exp]), 
+			    AVERAGE('Fact Enabler Result'[Target exp])), 
+			    'Fact Enabler Result'[Strategic Year] = 2025,
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
 			```
@@ -526,14 +526,14 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Target 2026' = ```
-			Var vFormat = SELECTEDVALUE('Enablers Data'[Data Format])
+			Var vFormat = SELECTEDVALUE('Enabler Indicator'[Data Format])
 			RETURN 
 			CALCULATE
 			(
 			    IF(vFormat = "Number", 
-			    SUM('Enablers Data'[Target]), 
-			    AVERAGE('Enablers Data'[Target])), 
-			    'Enablers Data'[Strategic Year] = 2026,
+			    SUM('Fact Enabler Result'[Target]), 
+			    AVERAGE('Fact Enabler Result'[Target])), 
+			    'Fact Enabler Result'[Strategic Year] = 2026,
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
 			```
@@ -543,14 +543,14 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Target 2027' = ```
-			Var vFormat = SELECTEDVALUE('Enablers Data'[Data Format])
+			Var vFormat = SELECTEDVALUE('Enabler Indicator'[Data Format])
 			RETURN 
 			CALCULATE
 			(
 			    IF(vFormat = "Number", 
-			    SUM('Enablers Data'[Target]), 
-			    AVERAGE('Enablers Data'[Target])), 
-			    'Enablers Data'[Strategic Year] = 2027,
+			    SUM('Fact Enabler Result'[Target]), 
+			    AVERAGE('Fact Enabler Result'[Target])), 
+			    'Fact Enabler Result'[Strategic Year] = 2027,
 			    REMOVEFILTERS('Year'[Strategic Year])
 			)
 			```
@@ -560,13 +560,13 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Aggregated Target exp' = ```
-			Var vFormat = SELECTEDVALUE('Enablers Data'[Data Format])
+			Var vFormat = SELECTEDVALUE('Enabler Indicator'[Data Format])
 			RETURN 
 			CALCULATE
 			(
 			    IF(vFormat = "Number", 
-			    SUM('Enablers Data'[Target exp]), 
-			    AVERAGE('Enablers Data'[Target exp])))
+			    SUM('Fact Enabler Result'[Target exp]), 
+			    AVERAGE('Fact Enabler Result'[Target exp])))
 			```
 		displayFolder: 07. Enablers\3. Global Data
 		lineageTag: 43de1b7a-45fc-4f65-b668-27b4098c4dbe
@@ -575,8 +575,8 @@ table _Measures
 
 	measure 'Enabler 2025 Target (PMT)' =
 			-- Number as is, Percent as "NN%"
-			VAR TargetValue = CALCULATE ( SUM ( 'Enablers Data'[Target] ), 'Enablers Data'[Strategic Year] = 2025, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
-			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
+			VAR TargetValue = CALCULATE ( SUM ( 'Fact Enabler Result'[Target] ), 'Fact Enabler Result'[Strategic Year] = 2025, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enabler Indicator'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: 07. Enablers\6. Formatting
@@ -586,8 +586,8 @@ table _Measures
 
 	measure 'Enabler 2026 Target (PMT)' =
 			-- Number as is, Percent as "NN%"
-			VAR TargetValue = CALCULATE ( SUM ( 'Enablers Data'[Target] ), 'Enablers Data'[Strategic Year] = 2026, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
-			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
+			VAR TargetValue = CALCULATE ( SUM ( 'Fact Enabler Result'[Target] ), 'Fact Enabler Result'[Strategic Year] = 2026, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enabler Indicator'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: 07. Enablers\6. Formatting
@@ -597,8 +597,8 @@ table _Measures
 
 	measure 'Enabler 2027 Target (PMT)' =
 			-- Number as is, Percent as "NN%"
-			VAR TargetValue = CALCULATE ( SUM ( 'Enablers Data'[Target] ), 'Enablers Data'[Strategic Year] = 2027, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
-			VAR DataFormat = MAX ( 'Enablers Data'[Data Format] )
+			VAR TargetValue = CALCULATE ( SUM ( 'Fact Enabler Result'[Target] ), 'Fact Enabler Result'[Strategic Year] = 2027, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
+			VAR DataFormat = MAX ( 'Enabler Indicator'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: 07. Enablers\6. Formatting
@@ -606,7 +606,7 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Enabler Actual Exp' = CALCULATE(SUM('Enablers Data'[Actual exp]))
+	measure 'Enabler Actual Exp' = CALCULATE(SUM('Fact Enabler Result'[Actual exp]))
 		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: 1bdb05e1-360c-437a-bf76-5dbbf048ca06
 
@@ -614,7 +614,7 @@ table _Measures
 
 	measure 'Enabler Result' =
 			CALCULATE(
-			    SUM('Enablers Data'[Actual])
+			    SUM('Fact Enabler Result'[Actual])
 			)
 		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: b0c06240-a74c-4027-bf80-7bd79ecb24b3
@@ -623,7 +623,7 @@ table _Measures
 
 	measure 'Enabler Target' =
 			CALCULATE(
-			    SUM('Enablers Data'[Target])
+			    SUM('Fact Enabler Result'[Target])
 			)
 		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: 26528f66-35b7-4df9-ad47-3c00dfca6797
@@ -634,7 +634,7 @@ table _Measures
 			VAR _value =
 			    [Enabler Target]
 			VAR _dataFormat =
-			    MAX ('Enablers Data'[Data Format] )
+			    MAX ('Enabler Indicator'[Data Format] )
 			RETURN
 			    IF (
 			        NOT ISBLANK ( _value ),
@@ -651,7 +651,7 @@ table _Measures
 
 	measure 'Enabler Target Exp' =
 			CALCULATE(
-			    SUM('Enablers Data'[Target exp])
+			    SUM('Fact Enabler Result'[Target exp])
 			)
 		displayFolder: 07. Enablers\1. Country Data
 		lineageTag: 8937c336-76ee-419d-a9b2-d1f6026c90db
@@ -682,7 +682,7 @@ table _Measures
 			VAR _actual = [Enabler Result]
 			VAR _actual_exp = [Enabler Actual Exp]
 			VAR _target_exp = [Enabler Target Exp]
-			VAR isReverse = SELECTEDVALUE('Enablers Indicators'[Is Reverse Indicator])
+			VAR isReverse = SELECTEDVALUE('Enabler Indicator'[Is Reverse Indicator])
 			
 			VAR bg_color = IF(
 			    _val >= 0.95 || (NOT (ISBLANK(_actual)) && _target == 0), "On Track",
@@ -734,13 +734,13 @@ table _Measures
 			// Target Blank Actual Not Blank (No 2)_Enablers Indicator
 			VAR TargetTable = 
 			SUMMARIZECOLUMNS(
-			    'Enablers Indicators'[CountryEnablerIndicatorKey],
-			    'Enablers Indicators'[Is Reverse Indicator],
+			    'Enabler Indicator'[EnablingIndicatorKey],
+			    'Enabler Indicator'[Is Reverse Indicator],
 			    "Target", [Enabler Target],
 			    "Actual", [Enabler Result],
 			    "Actual_exp", [Enabler Actual Exp],
 			    "Target_exp", [Enabler Target Exp],
-			    "Count", DISTINCTCOUNTNOBLANK('Enablers Indicators'[CountryEnablerIndicatorKey])
+			    "Count", DISTINCTCOUNTNOBLANK('Enabler Indicator'[EnablingIndicatorKey])
 			)
 			RETURN COUNTROWS(
 			    FILTER(
@@ -754,7 +754,7 @@ table _Measures
 		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 14dd9538-1566-4b0a-ad26-61b7cd3a0c4b
 
-	measure '# Enablers Indicators' = DISTINCTCOUNTNOBLANK('Enablers Indicators'[CountryEnablerIndicatorKey])
+	measure '# Enablers Indicators' = DISTINCTCOUNTNOBLANK('Enabler Indicator'[EnablingIndicatorKey])
 		formatString: 0
 		displayFolder: 07. Enablers\2. Country Status
 		lineageTag: 67ca79d4-eaf3-4653-9211-460961679415
@@ -762,11 +762,11 @@ table _Measures
 	measure '# Indicator not currently in use (Enablers Indicator)' = ```
 			VAR TargetTable = 
 			SUMMARIZECOLUMNS(
-			    'Enablers Indicators'[CountryEnablerIndicatorKey],
-			    'Enablers Indicators'[Is Reverse Indicator],
+			    'Enabler Indicator'[EnablingIndicatorKey],
+			    'Enabler Indicator'[Is Reverse Indicator],
 			    "Actual", [Enabler Result],
 			    "Target_exp", [Enabler Target Exp],
-			    "Count", DISTINCTCOUNTNOBLANK('Enablers Indicators'[CountryEnablerIndicatorKey])
+			    "Count", DISTINCTCOUNTNOBLANK('Enabler Indicator'[EnablingIndicatorKey])
 			)
 			
 			RETURN COUNTROWS(
@@ -784,7 +784,7 @@ table _Measures
 	measure '# No Data Enabler Indicators' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 						"Target Achieved", [% To Target Enabler]
 					)
 			
@@ -797,7 +797,7 @@ table _Measures
 	measure '# Of Enabler Indicators Achieved Target' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 						"Target Achieved", [% To Target Enabler]
 					)
 			
@@ -810,7 +810,7 @@ table _Measures
 	measure '# Off Track Enabler Indicators' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 						"Target Achieved", [% To Target Enabler]
 					)
 			
@@ -823,7 +823,7 @@ table _Measures
 	measure '# On Going Enabler Indicators' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 						"Target Achieved", [% To Target Enabler]
 					)
 			RETURN COUNTROWS(FILTER(TargetTable, [Target Achieved] >= 0.70 && [Target Achieved] < 0.95))
@@ -835,14 +835,14 @@ table _Measures
 	measure '# On Track Enabler Indicators' = ```
 			VAR TargetTable = 
 			SUMMARIZECOLUMNS(
-			    'Enablers Indicators'[CountryEnablerIndicatorKey],
-			    'Enablers Indicators'[Is Reverse Indicator],
+			    'Enabler Indicator'[EnablingIndicatorKey],
+			    'Enabler Indicator'[Is Reverse Indicator],
 			    "Target Achieved", [% To Target Enabler],
 			    "Target", [Enabler Target],
 			    "Actual", [Enabler Result],
 			    "Actual_exp", [Enabler Actual Exp],
 			    "Target_exp", [Enabler Target Exp],
-			    "Count", DISTINCTCOUNTNOBLANK('Enablers Indicators'[CountryEnablerIndicatorKey])
+			    "Count", DISTINCTCOUNTNOBLANK('Enabler Indicator'[EnablingIndicatorKey])
 			)
 			
 			RETURN COUNTROWS(
@@ -861,7 +861,7 @@ table _Measures
 	measure '% To Target Enabler' = ```
 			VAR ActualVSTarget = 
 			    SUMMARIZECOLUMNS(
-			        'Enablers Indicators'[CountryEnablerIndicatorKey],
+			        'Enabler Indicator'[EnablingIndicatorKey],
 			        "Enabler_Target", [Enabler Target Exp],
 			        "Enabler_Actual", [Enabler Actual Exp]
 			    )
@@ -894,7 +894,7 @@ table _Measures
 
 	measure 'HTML Enablers Bar Chart' =
 			VAR TotalNumber = [# Enablers Indicators]
-			VAR CategoryName = SELECTEDVALUE(Enablers[Enablers])
+			VAR CategoryName = SELECTEDVALUE(Enabler[Enablers])
 			VAR AchievedNumber = [# On Track Enabler Indicators]
 			VAR MAXGoalValue = [Max Value for Enablers]
 			VAR Width = 595
@@ -922,10 +922,10 @@ table _Measures
 	measure 'Max Value for Enablers' = ```
 			VAR SummaryGoal = CALCULATETABLE(
 			    SUMMARIZECOLUMNS(
-					Enablers[Enablers],
+					Enabler[Enablers],
 					"CountIndicator", [# Enablers Indicators]
 				), 
-			    REMOVEFILTERS(Enablers[Enablers]) 
+			    REMOVEFILTERS(Enabler[Enablers]) 
 			)
 			
 			RETURN MAXX(SummaryGoal,[CountIndicator])
@@ -1397,7 +1397,7 @@ table _Measures
 	measure '# No Data – Global Indicator' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 						"Target Achieved", [Progress to target (Dynamic)]
 					)
 			
@@ -1410,7 +1410,7 @@ table _Measures
 	measure '# Off Track – Global Indicator' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 						"Target Achieved", [Progress to target (Dynamic)]
 					)
 			
@@ -1423,7 +1423,7 @@ table _Measures
 	measure '# On Going – Global Indicator' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 						"Target Achieved", [Progress to target (Dynamic)]
 					)
 			RETURN COUNTROWS(FILTER(TargetTable, [Target Achieved] >= 0.70 && [Target Achieved] < 0.95))
@@ -1435,7 +1435,7 @@ table _Measures
 	measure '# On Track – Global Indicator' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 						"Target Achieved", [Progress to target (Dynamic)],
 			            "Target", [Aggregated Target exp],
 			            "Actual", [Aggregated Result exp]
@@ -1456,7 +1456,7 @@ table _Measures
 	measure '# Actual Entered but no Target Global Enablers' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 			            "Target", [Aggregated Target exp],
 			            "Actual", [Aggregated Result exp]
 					)
@@ -1475,7 +1475,7 @@ table _Measures
 	measure '# Indicator not currently in use (Global Enabler Indicator)' = ```
 			VAR TargetTable = 
 					ADDCOLUMNS(
-						VALUES('Enablers Indicators'[CountryEnablerIndicatorKey]),
+						VALUES('Enabler Indicator'[EnablingIndicatorKey]),
 			            "Actual", [Aggregated Result exp]
 					)
 			

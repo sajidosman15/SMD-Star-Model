@@ -1,0 +1,125 @@
+/// Fact: one row per country-office enabler indicator x year.
+table 'Fact Enabler Result'
+	lineageTag: cfd55424-5e68-4fcb-b9b2-0bea6c461204
+
+	column EnablingIndicatorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 19fa3e79-1a2a-407e-b8f9-4f13439dfead
+		summarizeBy: none
+		sourceColumn: EnablingIndicatorKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f3731008-e626-4cdc-8f75-d1fddb834b32
+		summarizeBy: none
+		sourceColumn: Strategic Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual_Q1_Q2
+		dataType: double
+		isHidden
+		lineageTag: 41d6bd00-8946-414a-a2ce-10ffc1af5ce6
+		summarizeBy: sum
+		sourceColumn: Actual_Q1_Q2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_Q1_Q4
+		dataType: double
+		isHidden
+		lineageTag: 9c285bba-b5f8-448b-a385-66e997b31ea5
+		summarizeBy: sum
+		sourceColumn: Actual_Q1_Q4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Target
+		dataType: double
+		isHidden
+		lineageTag: 230160ef-789d-4f95-9977-608189953ba8
+		summarizeBy: sum
+		sourceColumn: Target
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual
+		dataType: double
+		isHidden
+		lineageTag: 99bec9f0-378f-4911-99c5-997a224a43e2
+		summarizeBy: sum
+		sourceColumn: Actual
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Target exp'
+		dataType: double
+		isHidden
+		lineageTag: c56e8574-fd69-40b5-bb84-5e507d1cd987
+		summarizeBy: sum
+		sourceColumn: Target exp
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual exp'
+		dataType: double
+		isHidden
+		lineageTag: eeda7388-2c6d-469d-a00a-1e3672df84a7
+		summarizeBy: sum
+		sourceColumn: Actual exp
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact Enabler Result' = m
+		mode: import
+		queryGroup: Enabler
+		source =
+				let
+				    // One row per country-office enabler indicator x year (lh_strategy dbo.fact_enabler_results)
+				    Results = Table.SelectRows(#"Enabler Yearly Results", each [OfficeName] <> "SCI Global"),
+				    Renamed = Table.RenameColumns(Results, {{"Year", "Strategic Year"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"EnablingIndicatorKey", Int64.Type}, {"Strategic Year", Int64.Type}, {"Actual_Q1_Q2", type number}, {"Actual_Q1_Q4", type number}, {"Actual", type number}, {"Target", type number}, {"Target exp", type number}, {"Actual exp", type number}}),
+				    Result = Table.SelectColumns(Typed, {"EnablingIndicatorKey", "Strategic Year", "Actual_Q1_Q2", "Actual_Q1_Q4", "Actual", "Target", "Target exp", "Actual exp"})
+				in
+				    Result
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

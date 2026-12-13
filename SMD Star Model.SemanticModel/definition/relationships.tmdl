@@ -13,12 +13,12 @@ relationship AutoDetected_26ee1290-27da-471c-9570-9190cb674276
 	toColumn: 'PMT PRIME Bridge'.'PMT PRIME Joining Key'
 
 relationship AutoDetected_5bbbb0aa-89e3-4c1e-9894-24144c5f1afd
-	fromColumn: 'Enablers Data'.CountryEnablerIndicatorKey
-	toColumn: 'Enablers Indicators'.CountryEnablerIndicatorKey
+	fromColumn: 'Fact Enabler Result'.EnablingIndicatorKey
+	toColumn: 'Enabler Indicator'.EnablingIndicatorKey
 
 relationship 56e7a322-3cb1-8836-e4ee-4ff9bb224177
 	crossFilteringBehavior: bothDirections
-	fromColumn: 'Enablers Indicators'.'Indicator Code'
+	fromColumn: 'Enabler Indicator'.'Indicator Code'
 	toColumn: 'Global Enabler Indicator Key'.IndicatorCode
 
 relationship AutoDetected_5a7072e4-03c7-44aa-a53f-8e7af4923c9f
@@ -27,11 +27,11 @@ relationship AutoDetected_5a7072e4-03c7-44aa-a53f-8e7af4923c9f
 
 relationship AutoDetected_909b7817-ca5c-4401-8542-4b049c817652
 	crossFilteringBehavior: bothDirections
-	fromColumn: 'Enablers Indicators'.CountryEnablerKey
-	toColumn: Enablers.CountryEnablerKey
+	fromColumn: 'Enabler Indicator'.EnablingObjectiveKey
+	toColumn: Enabler.EnablingObjectiveKey
 
 relationship AutoDetected_d247054b-e5ed-44a5-97f5-bc5ca0c9f5af
-	fromColumn: 'Enablers Data'.'Strategic Year'
+	fromColumn: 'Fact Enabler Result'.'Strategic Year'
 	toColumn: Year.'Strategic Year'
 
 relationship AutoDetected_28b24cb1-8e99-4aba-b2b9-af60e9ce8aff
@@ -51,8 +51,8 @@ relationship AutoDetected_7b30186b-cbfe-4407-a626-e7413408c262
 	toColumn: Country.'Country Name PMT'
 
 relationship b21eec83-589b-8202-d473-e319c1d41bd2
-	fromColumn: Enablers.'Country Name PMT'
-	toColumn: Country.'Country Name PMT'
+	fromColumn: Enabler.'Office Key'
+	toColumn: Country.'Office Key'
 
 relationship 800f1de4-ca52-b0b8-b30b-3fab6d6fd20f
 	fromColumn: 'PMT PRIME Bridge'.'Country Name Prime'

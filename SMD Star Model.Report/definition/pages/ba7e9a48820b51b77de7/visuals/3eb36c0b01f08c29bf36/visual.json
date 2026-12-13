@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers"
+                      "Entity": "Enabler"
                     }
                   },
                   "Property": "Component show"
                 }
               },
-              "queryRef": "Enablers.Component show",
+              "queryRef": "Enabler.Component show",
               "nativeQueryRef": "Component show",
               "active": true
             }

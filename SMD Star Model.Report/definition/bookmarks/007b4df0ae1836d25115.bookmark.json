@@ -316,7 +316,7 @@
                 "From": [
                   {
                     "Name": "e",
-                    "Entity": "Enablers Indicators",
+                    "Entity": "Enabler Indicator",
                     "Type": 0
                   }
                 ],
@@ -354,7 +354,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers Indicators"
+                      "Entity": "Enabler Indicator"
                     }
                   },
                   "Property": "IsGlobal"
@@ -710,7 +710,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers Indicators"
+                          "Entity": "Enabler Indicator"
                         }
                       },
                       "Property": "Indicator"
@@ -780,10 +780,10 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Country"
                         }
                       },
-                      "Property": "Country Name"
+                      "Property": "CountryName Enabler"
                     }
                   },
                   "howCreated": 0
@@ -799,10 +799,10 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Country"
                         }
                       },
-                      "Property": "Country Name"
+                      "Property": "CountryName Enabler"
                     }
                   }
                 ]

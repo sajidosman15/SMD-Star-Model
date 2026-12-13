@@ -306,61 +306,181 @@ expression 'Overlap Indicators' =
 
 	annotation PBI_ResultType = Table
 
-expression 'Enabler Global Indicator Source' =
+expression fnCleanText =
+		// Cleans free text from the lakehouse: line breaks/tabs/no-break spaces -> space, zero-width characters removed, spaces collapsed, trimmed.
+		(t as nullable text) as nullable text =>
 		let
-		    // Fabric lakehouse lh_strategy, schema dbo. The global enabler scorecard only reports for the SCI Global office.
+		    Spaced = if t = null then null else Text.Replace(Text.Replace(Text.Replace(Text.Replace(t, "#(cr)", " "), "#(lf)", " "), "#(tab)", " "), "#(00A0)", " "),
+		    NoZeroWidth = if Spaced = null then null else Text.Remove(Spaced, {"#(200B)", "#(200C)", "#(200D)", "#(FEFF)"}),
+		    Collapsed = if NoZeroWidth = null then null else Text.Combine(List.Select(Text.Split(Text.Clean(NoZeroWidth), " "), each _ <> ""), " ")
+		in
+		    if Collapsed = null or Collapsed = "" then null else Collapsed
+	lineageTag: 70dcf5cb-98a7-4bc3-bf69-a6262ab1f9e5
+	queryGroup: Enabler
+
+	annotation PBI_ResultType = Function
+
+expression fnNormaliseCountryName =
+		// Normalises a country / office name for matching: lower case, "and" -> "&", no apostrophes, dots or commas, single spaces.
+		(name as nullable text) as nullable text =>
+		let
+		    Cleaned = fnCleanText(name),
+		    Lower = if Cleaned = null then null else Text.Lower(Cleaned),
+		    Amp = if Lower = null then null else Text.Replace(" " & Lower & " ", " and ", " & "),
+		    NoPunct = if Amp = null then null else Text.Remove(Amp, {"'", "’", ".", ","}),
+		    Result = if NoPunct = null then null else Text.Combine(List.Select(Text.Split(NoPunct, " "), each _ <> ""), " ")
+		in
+		    Result
+	lineageTag: e1e7a593-31e6-4b59-b09b-e8492c083c3e
+	queryGroup: Enabler
+
+	annotation PBI_ResultType = Function
+
+expression 'Enabler Office Source' =
+		let
+		    // One row per office (lh_strategy dbo.office), with the country part of the office name and the names used to match Countries.xlsx.
 		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
 		    Office = Source{[Schema = "dbo", Item = "office"]}[Data],
-		    GlobalOffice = Table.SelectColumns(Table.SelectRows(Office, each [OfficeName] = "SCI Global"), {"OfficeKey"}),
+		    Kept = Table.SelectColumns(Office, {"OfficeKey", "OfficeName", "OfficeType"}),
+		    Typed = Table.TransformColumnTypes(Kept, {{"OfficeKey", Int64.Type}, {"OfficeName", type text}, {"OfficeType", type text}}),
+		    Cleaned = Table.TransformColumns(Typed, {{"OfficeName", fnCleanText, type text}, {"OfficeType", fnCleanText, type text}}),
+		    // Offices that own at least one enabling objective
 		    Objective = Source{[Schema = "dbo", Item = "enabling_objective"]}[Data],
-		    GlobalObjective = Table.NestedJoin(
-		        Table.SelectColumns(Objective, {"EnablingObjectiveKey", "EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription", "OfficeKey"}),
-		        {"OfficeKey"}, GlobalOffice, {"OfficeKey"}, "Office", JoinKind.Inner
+		    EnablerOffices = List.Buffer(List.Distinct(List.Transform(Table.Column(Objective, "OfficeKey"), each Int64.From(_)))),
+		    WithEnablers = Table.AddColumn(Cleaned, "Has Enablers", each List.Contains(EnablerOffices, [OfficeKey]), type logical),
+		    // "Bolivia Country Office" -> "Bolivia" (longest suffix first)
+		    Suffixes = {"Member Implementing Office", "Member Domestic Program", "Country Program Office", "Member Head Office", "Implementing Office", "Country Program", "Response Office", "National Office", "Country Office", "Program Office"},
+		    StripSuffix = (name as nullable text) as nullable text =>
+		        if name = null then null
+		        else
+		            let
+		                Hit = List.First(List.Select(Suffixes, (s) => Text.EndsWith(name, " " & s)), null)
+		            in
+		                if Hit = null then name else Text.Trim(Text.Start(name, Text.Length(name) - Text.Length(Hit))),
+		    WithCountry = Table.AddColumn(WithEnablers, "Office Country", each StripSuffix([OfficeName]), type text),
+		    // Other spellings Countries.xlsx may use for an office country (normalised). Add a row here if an office does not map.
+		    Aliases = {
+		        {"drc", {"democratic republic of congo", "democratic republic of the congo", "dr congo", "congo drc", "congo (drc)", "congo dr"}},
+		        {"occupied palestine territory", {"occupied palestinian territory", "opt", "palestine", "state of palestine"}},
+		        {"nw balkans", {"north west balkans", "northwest balkans", "balkans"}},
+		        {"cote divoire", {"côte divoire", "ivory coast"}},
+		        {"laos", {"lao pdr", "lao"}},
+		        {"turkey", {"türkiye", "turkiye"}},
+		        {"korea", {"south korea", "republic of korea"}},
+		        {"vietnam", {"viet nam"}},
+		        {"sci global", {"global", "sci centre"}}
+		    },
+		    WithMatchNames = Table.AddColumn(
+		        WithCountry, "Match Names",
+		        each
+		            let
+		                Country = fnNormaliseCountryName([Office Country]),
+		                Alias = List.First(List.Select(Aliases, (a) => a{0} = Country), {null, {}}){1}
+		            in
+		                List.Distinct(List.RemoveNulls({Country, fnNormaliseCountryName([OfficeName])} & Alias)),
+		        type list
 		    ),
-		    ObjectiveColumns = Table.SelectColumns(GlobalObjective, {"EnablingObjectiveKey", "EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription"}),
-		    Indicator = Source{[Schema = "dbo", Item = "enabling_indicator"]}[Data],
-		    IndicatorColumns = Table.SelectColumns(Indicator, {"EnablingIndicatorKey", "EnablingObjectiveKey", "GlobalIndicatorCode", "IndicatorName"}),
-		    Joined = Table.NestedJoin(IndicatorColumns, {"EnablingObjectiveKey"}, ObjectiveColumns, {"EnablingObjectiveKey"}, "Objective", JoinKind.Inner),
-		    Expanded = Table.ExpandTableColumn(Joined, "Objective", {"EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription"}),
-		    // Percent indicators are named "% ..." (same rule as the old API feed)
-		    WithFormat = Table.AddColumn(
-		        Expanded, "Data Format",
-		        each if Text.StartsWith(Text.Trim(Text.Clean(Text.From([IndicatorName]) ?? "")), "%") then "Percent" else "Number",
-		        type text
-		    ),
-		    Typed = Table.TransformColumnTypes(WithFormat, {{"EnablingIndicatorKey", Int64.Type}, {"EnablingObjectiveKey", Int64.Type}}),
-		    Distinct = Table.Distinct(Typed, {"EnablingIndicatorKey"})
+		    WithMatchCountry = Table.AddColumn(WithMatchNames, "Match Country", each fnNormaliseCountryName([Office Country]), type text),
+		    // Full office name, matched against Countries.xlsx "Country Name PMT"
+		    WithMatchOffice = Table.AddColumn(WithMatchCountry, "Match Office", each fnNormaliseCountryName([OfficeName]), type text)
 		in
-		    Distinct
-	lineageTag: 0b087d1b-41ad-4102-a40c-c175fdc7ac76
+		    WithMatchOffice
+	lineageTag: ca5b48b7-921b-4af7-9980-1ea8c67c0657
 	queryGroup: Enabler
 
 	annotation PBI_ResultType = Table
 
-expression 'Enabler Global Results Source' =
+expression 'Enabler Objective Source' =
 		let
-		    // One row per indicator x year x data point type x reported period, SCI Global indicators only.
+		    // One row per enabling objective (= enabler) with its office, all offices.
+		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Objective = Source{[Schema = "dbo", Item = "enabling_objective"]}[Data],
+		    Kept = Table.SelectColumns(Objective, {"EnablingObjectiveKey", "EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription", "OfficeKey"}),
+		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingObjectiveKey", Int64.Type}, {"OfficeKey", Int64.Type}, {"EnablingObjective", type text}, {"ObjectiveType", type text}, {"ObjectiveTypeDescription", type text}}),
+		    Cleaned = Table.TransformColumns(Typed, {{"EnablingObjective", fnCleanText, type text}, {"ObjectiveType", fnCleanText, type text}, {"ObjectiveTypeDescription", fnCleanText, type text}}),
+		    Offices = Table.SelectColumns(#"Enabler Office Source", {"OfficeKey", "OfficeName", "Office Country"}),
+		    Joined = Table.NestedJoin(Cleaned, {"OfficeKey"}, Offices, {"OfficeKey"}, "Office", JoinKind.LeftOuter),
+		    Expanded = Table.ExpandTableColumn(Joined, "Office", {"OfficeName", "Office Country"}),
+		    Distinct = Table.Distinct(Expanded, {"EnablingObjectiveKey"})
+		in
+		    Distinct
+	lineageTag: 91f7a01d-e680-4285-9087-3b4594e81b8b
+	queryGroup: Enabler
+
+	annotation PBI_ResultType = Table
+
+expression 'Enabler Indicator Source' =
+		let
+		    // One row per enabling indicator with its objective and office, all offices.
+		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Indicator = Source{[Schema = "dbo", Item = "enabling_indicator"]}[Data],
+		    Kept = Table.SelectColumns(Indicator, {"EnablingIndicatorKey", "EnablingObjectiveKey", "GlobalIndicatorCode", "IndicatorName", "IsGlobalIndicator"}),
+		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingIndicatorKey", Int64.Type}, {"EnablingObjectiveKey", Int64.Type}, {"GlobalIndicatorCode", type text}, {"IndicatorName", type text}, {"IsGlobalIndicator", type logical}}),
+		    Cleaned = Table.TransformColumns(Typed, {{"GlobalIndicatorCode", fnCleanText, type text}, {"IndicatorName", fnCleanText, type text}}),
+		    Objectives = Table.SelectColumns(#"Enabler Objective Source", {"EnablingObjectiveKey", "EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription", "OfficeKey", "OfficeName"}),
+		    Joined = Table.NestedJoin(Cleaned, {"EnablingObjectiveKey"}, Objectives, {"EnablingObjectiveKey"}, "Objective", JoinKind.Inner),
+		    Expanded = Table.ExpandTableColumn(Joined, "Objective", {"EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription", "OfficeKey", "OfficeName"}),
+		    // Percent indicators are named "% ..." (same rule as the old API feed)
+		    WithFormat = Table.AddColumn(Expanded, "Data Format", each if Text.StartsWith([IndicatorName] ?? "", "%") then "Percent" else "Number", type text),
+		    WithGlobal = Table.AddColumn(WithFormat, "IsGlobal", each if [IsGlobalIndicator] = true then "Global" else "Unique", type text),
+		    // Lower is better: actual and target swap places for % to target and status
+		    WithReverse = Table.AddColumn(WithGlobal, "Is Reverse Indicator", each [IndicatorName] = "% of projects that are off track against output targets", type logical),
+		    Distinct = Table.Distinct(WithReverse, {"EnablingIndicatorKey"})
+		in
+		    Distinct
+	lineageTag: 74976de4-565d-420f-8164-91f2833ee81c
+	queryGroup: Enabler
+
+	annotation PBI_ResultType = Table
+
+expression 'Enabler Results Source' =
+		let
+		    // One row per indicator x year x data point type x reported period, all offices.
 		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
 		    Results = Source{[Schema = "dbo", Item = "fact_enabler_results"]}[Data],
-		    Kept = Table.SelectColumns(Results, {"EnablingIndicatorKey", "Year", "DataPointType", "ReportedPeriod", "DataPointValueNumber", "Comments"}),
-		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingIndicatorKey", Int64.Type}, {"Year", Int64.Type}, {"DataPointValueNumber", type number}, {"DataPointType", type text}, {"ReportedPeriod", type text}, {"Comments", type text}}),
-		    GlobalKeys = Table.SelectColumns(#"Enabler Global Indicator Source", {"EnablingIndicatorKey", "Data Format"}),
-		    GlobalOnly = Table.NestedJoin(Typed, {"EnablingIndicatorKey"}, GlobalKeys, {"EnablingIndicatorKey"}, "Indicator", JoinKind.Inner),
-		    WithFormat = Table.ExpandTableColumn(GlobalOnly, "Indicator", {"Data Format"}),
+		    Kept = Table.SelectColumns(Results, {"EnablingIndicatorKey", "Year", "DataPointType", "ReportedPeriod", "DataPointValueNumber", "Comments", "UnitMeasure"}),
+		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingIndicatorKey", Int64.Type}, {"Year", Int64.Type}, {"DataPointValueNumber", type number}, {"DataPointType", type text}, {"ReportedPeriod", type text}, {"Comments", type text}, {"UnitMeasure", type text}}),
+		    Indicators = Table.SelectColumns(#"Enabler Indicator Source", {"EnablingIndicatorKey", "OfficeName", "Data Format", "Is Reverse Indicator"}),
+		    Joined = Table.NestedJoin(Typed, {"EnablingIndicatorKey"}, Indicators, {"EnablingIndicatorKey"}, "Indicator", JoinKind.Inner),
+		    Expanded = Table.ExpandTableColumn(Joined, "Indicator", {"OfficeName", "Data Format", "Is Reverse Indicator"}),
+		    FirstText = (values as list) as nullable text => List.Max(List.Select(List.Transform(values, fnCleanText), each _ <> null)),
 		    // The fact repeats a data point once per disaggregation / report row with the same value, so take MAX, not SUM
 		    Grouped = Table.Group(
-		        WithFormat,
-		        {"EnablingIndicatorKey", "Data Format", "Year", "DataPointType", "ReportedPeriod"},
+		        Expanded,
+		        {"EnablingIndicatorKey", "OfficeName", "Data Format", "Is Reverse Indicator", "Year", "DataPointType", "ReportedPeriod"},
 		        {
 		            {"Value", each List.Max([DataPointValueNumber]), type nullable number},
-		            {"Comments", each List.Max(List.Select(List.Transform([Comments], each if _ = null then null else Text.Trim(Text.Clean(_))), each _ <> null and _ <> "")), type nullable text}
+		            {"Comments", each FirstText([Comments]), type nullable text},
+		            {"Unit", each FirstText([UnitMeasure]), type nullable text}
 		        }
 		    ),
-		    // Percent values are stored as 0-1; the scorecard shows them as 0-100 (same as the old API transform)
+		    // Percent values are stored as 0-1; the report shows them as 0-100 (same as the old API transform)
 		    Scaled = Table.AddColumn(Grouped, "Scaled Value", each if [Data Format] = "Percent" and [Value] <> null then [Value] * 100 else [Value], type nullable number)
 		in
 		    Scaled
-	lineageTag: 563ee041-7a05-49c9-8755-42acba782f50
+	lineageTag: 42530e06-f026-44ad-8cb8-d797bdebc207
+	queryGroup: Enabler
+
+	annotation PBI_ResultType = Table
+
+expression 'Enabler Yearly Results' =
+		let
+		    // One row per indicator x year (2024-2030), all offices. Actual/Target are pivoted out of the DataPointType rows.
+		    Results = #"Enabler Results Source",
+		    Yearly = Table.SelectRows(Results, each [DataPointType] <> "Baseline" and [Year] <> null and [Year] >= 2024 and [Year] <= 2030),
+		    WithPoint = Table.AddColumn(Yearly, "Point", each [DataPointType] & "_" & Text.Replace([ReportedPeriod] ?? "", "-", "_"), type text),
+		    Slim = Table.SelectColumns(WithPoint, {"EnablingIndicatorKey", "OfficeName", "Is Reverse Indicator", "Year", "Point", "Scaled Value"}),
+		    Pivoted = Table.Pivot(Slim, {"Actual_Q1_Q2", "Actual_Q1_Q4", "Target_Q1_Q2", "Target_Q1_Q4"}, "Point", "Scaled Value", List.Max),
+		    // Full-year figure when reported, otherwise the half-year figure
+		    WithActual = Table.AddColumn(Pivoted, "Actual", each [Actual_Q1_Q4] ?? [Actual_Q1_Q2], type nullable number),
+		    WithTarget = Table.AddColumn(WithActual, "Target", each [Target_Q1_Q4] ?? [Target_Q1_Q2], type nullable number),
+		    NotEmpty = Table.SelectRows(WithTarget, each [Actual] <> null or [Target] <> null),
+		    // Reverse indicators: swap actual and target so that % to target reads "higher is better"
+		    WithTargetExp = Table.AddColumn(NotEmpty, "Target exp", each if [Is Reverse Indicator] = true then [Actual] else [Target], type nullable number),
+		    WithActualExp = Table.AddColumn(WithTargetExp, "Actual exp", each if [Is Reverse Indicator] = true then [Target] else [Actual], type nullable number)
+		in
+		    WithActualExp
+	lineageTag: 65e9859c-7d8b-4008-b8c3-43a6fada731e
 	queryGroup: Enabler
 
 	annotation PBI_ResultType = Table

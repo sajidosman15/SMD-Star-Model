@@ -36,13 +36,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers"
+                      "Entity": "Enabler"
                     }
                   },
                   "Property": "Component"
                 }
               },
-              "queryRef": "Enablers.Component",
+              "queryRef": "Enabler.Component",
               "nativeQueryRef": "Component",
               "active": true
             },
@@ -51,13 +51,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers"
+                      "Entity": "Enabler"
                     }
                   },
                   "Property": "Enablers"
                 }
               },
-              "queryRef": "Enablers.Enablers",
+              "queryRef": "Enabler.Enablers",
               "nativeQueryRef": "Enabler",
               "active": true,
               "displayName": "Enabler"
@@ -67,13 +67,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers Indicators"
+                      "Entity": "Enabler Indicator"
                     }
                   },
                   "Property": "Indicator"
                 }
               },
-              "queryRef": "Enablers Indicators.Indicator",
+              "queryRef": "Enabler Indicator.Indicator",
               "nativeQueryRef": "Indicator",
               "active": true
             }
@@ -216,14 +216,14 @@
           },
           {
             "queryRefs": [
-              "Enablers.Component"
+              "Enabler.Component"
             ],
             "identityKeys": [
               {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers"
+                      "Entity": "Enabler"
                     }
                   },
                   "Property": "Component"
@@ -234,13 +234,13 @@
           },
           {
             "queryRefs": [
-              "Enablers.Enablers"
+              "Enabler.Enablers"
             ],
             "isPinned": true
           },
           {
             "queryRefs": [
-              "Enablers Indicators.Indicator"
+              "Enabler Indicator.Indicator"
             ],
             "isPinned": true
           }
@@ -986,7 +986,7 @@
             }
           },
           "selector": {
-            "metadata": "Enablers.Component"
+            "metadata": "Enabler.Component"
           }
         },
         {
@@ -1000,7 +1000,7 @@
             }
           },
           "selector": {
-            "metadata": "Enablers.Enablers"
+            "metadata": "Enabler.Enablers"
           }
         },
         {
@@ -1014,7 +1014,7 @@
             }
           },
           "selector": {
-            "metadata": "Enablers Indicators.Indicator"
+            "metadata": "Enabler Indicator.Indicator"
           }
         },
         {
@@ -1339,7 +1339,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Enablers"
+                "Entity": "Enabler"
               }
             },
             "Property": "Component"
@@ -1385,7 +1385,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Enablers"
+                "Entity": "Enabler"
               }
             },
             "Property": "Enablers"
@@ -1400,7 +1400,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Enablers Indicators"
+                "Entity": "Enabler Indicator"
               }
             },
             "Property": "Indicator"

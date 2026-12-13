@@ -336,7 +336,7 @@
                     "From": [
                       {
                         "Name": "e",
-                        "Entity": "Enablers",
+                        "Entity": "Enabler",
                         "Type": 0
                       }
                     ],
@@ -374,7 +374,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Enabler"
                         }
                       },
                       "Property": "Component show"
@@ -389,7 +389,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Enabler"
                         }
                       },
                       "Property": "Enablers"
@@ -642,7 +642,7 @@
                     "From": [
                       {
                         "Name": "e",
-                        "Entity": "Enablers",
+                        "Entity": "Enabler",
                         "Type": 0
                       }
                     ],
@@ -680,7 +680,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Enabler"
                         }
                       },
                       "Property": "Component show"
@@ -695,7 +695,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Enabler"
                         }
                       },
                       "Property": "Enablers"
@@ -950,7 +950,7 @@
                     "From": [
                       {
                         "Name": "e",
-                        "Entity": "Enablers",
+                        "Entity": "Enabler",
                         "Type": 0
                       }
                     ],
@@ -988,7 +988,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Enabler"
                         }
                       },
                       "Property": "Component show"
@@ -1003,7 +1003,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Enabler"
                         }
                       },
                       "Property": "Enablers"
@@ -1968,7 +1968,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Enablers"
+                          "Entity": "Enabler"
                         }
                       },
                       "Property": "Enablers"

@@ -38,13 +38,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Enablers"
+                      "Entity": "Enabler"
                     }
                   },
                   "Property": "Enablers"
                 }
               },
-              "queryRef": "Enablers.Enablers",
+              "queryRef": "Enabler.Enablers",
               "nativeQueryRef": "Enablers"
             }
           ]
@@ -196,7 +196,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Enablers"
+                "Entity": "Enabler"
               }
             },
             "Property": "Enablers"

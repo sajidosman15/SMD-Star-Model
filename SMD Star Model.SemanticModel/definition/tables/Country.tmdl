@@ -71,6 +71,18 @@ table Country
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Office Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 394b6124-fba1-424b-aadf-210c74df89ff
+		summarizeBy: none
+		sourceColumn: Office Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Country = m
 		mode: import
 		source =
@@ -87,9 +99,31 @@ table Country
 				    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column1",{{"CountryName - Copy", "CountryName Enabler"}}),
 				    #"Replaced Value16" = Table.ReplaceValue(#"Renamed Columns1",null,1,Replacer.ReplaceValue,{"Average Household Size", "Under Age 20 Household"}),
 				    #"Rounded Off" = Table.TransformColumns(#"Replaced Value16",{{"Average Household Size", each Number.Round(_, 2), type number}}),
-				    #"Rounded Off1" = Table.TransformColumns(#"Rounded Off",{{"Under Age 20 Household", each Number.Round(_, 2), type number}})
+				    #"Rounded Off1" = Table.TransformColumns(#"Rounded Off",{{"Under Age 20 Household", each Number.Round(_, 2), type number}}),
+				    // Office Key: the lh_strategy office for the country, so that enablers map by key. Match order:
+				    // 1. office name = Country Name PMT, 2. office country (name minus "Country Office" etc.) or alias = CountryName / Country Name PMT,
+				    // 3. office country starts with the country name. Ties: offices that own enablers, then Country Office type, then lowest key.
+				    Offices = Table.Buffer(Table.Sort(
+				        Table.SelectRows(#"Enabler Office Source", each [OfficeName] <> null and [OfficeName] <> "UnKnown"),
+				        {{each if [Has Enablers] = true then 0 else 1, Order.Ascending}, {each if [OfficeType] = "Country Office" then 0 else 1, Order.Ascending}, {"OfficeKey", Order.Ascending}}
+				    )),
+				    OfficeList = List.Buffer(Table.ToRecords(Offices)),
+				    // Confirmed by Sajid (2026-12-13): countries whose Country Name PMT is not an office name in the lakehouse
+				    ManualOffice = [#"Italy" = 493, #"Spain" = 498, #"Korea" = 510, #"New Zealand" = 518, #"Syria" = 503, #"SCI Centre" = 379],
+				    FindOffice = (countryName as nullable text, pmtName as nullable text) as nullable number =>
+				        let
+				            Manual = if countryName <> null then Record.FieldOrDefault(ManualOffice, countryName, null) else null,
+				            Pmt = fnNormaliseCountryName(pmtName),
+				            Names = List.Distinct(List.RemoveNulls({fnNormaliseCountryName(countryName), Pmt})),
+				            ByOffice = List.Select(OfficeList, (o) => Pmt <> null and o[Match Office] = Pmt),
+				            ByName = List.Select(OfficeList, (o) => List.ContainsAny(o[Match Names], Names)),
+				            ByPrefix = List.Select(OfficeList, (o) => o[Match Country] <> null and List.AnyTrue(List.Transform(Names, (n) => Text.StartsWith(o[Match Country], n & " ")))),
+				            Hits = ByOffice & ByName & ByPrefix
+				        in
+				            if Manual <> null then Manual else if List.IsEmpty(Hits) then null else Hits{0}[OfficeKey],
+				    #"Added Office Key" = Table.AddColumn(#"Rounded Off1", "Office Key", each FindOffice([CountryName], [Country Name PMT]), Int64.Type)
 				in
-				    #"Rounded Off1"
+				    #"Added Office Key"
 
 	changedProperty = IsHidden
 

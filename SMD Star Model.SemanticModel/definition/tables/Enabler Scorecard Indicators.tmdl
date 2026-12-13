@@ -99,8 +99,8 @@ table 'Enabler Scorecard Indicators'
 		source =
 				let
 				    // One row per global enabler indicator (dimension of the Global Enablers Scorecard)
-				    Indicators = #"Enabler Global Indicator Source",
-				    Results = #"Enabler Global Results Source",
+				    Indicators = Table.SelectRows(#"Enabler Indicator Source", each [OfficeName] = "SCI Global"),
+				    Results = Table.SelectRows(#"Enabler Results Source", each [OfficeName] = "SCI Global"),
 				    Baseline = Table.Group(
 				        Table.SelectRows(Results, each [DataPointType] = "Baseline"),
 				        {"EnablingIndicatorKey"}, {{"Baseline", each List.Max([Scaled Value]), type nullable number}}
