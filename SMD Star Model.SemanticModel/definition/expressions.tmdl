@@ -306,3 +306,62 @@ expression 'Overlap Indicators' =
 
 	annotation PBI_ResultType = Table
 
+expression 'Enabler Global Indicator Source' =
+		let
+		    // Fabric lakehouse lh_strategy, schema dbo. The global enabler scorecard only reports for the SCI Global office.
+		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Office = Source{[Schema = "dbo", Item = "office"]}[Data],
+		    GlobalOffice = Table.SelectColumns(Table.SelectRows(Office, each [OfficeName] = "SCI Global"), {"OfficeKey"}),
+		    Objective = Source{[Schema = "dbo", Item = "enabling_objective"]}[Data],
+		    GlobalObjective = Table.NestedJoin(
+		        Table.SelectColumns(Objective, {"EnablingObjectiveKey", "EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription", "OfficeKey"}),
+		        {"OfficeKey"}, GlobalOffice, {"OfficeKey"}, "Office", JoinKind.Inner
+		    ),
+		    ObjectiveColumns = Table.SelectColumns(GlobalObjective, {"EnablingObjectiveKey", "EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription"}),
+		    Indicator = Source{[Schema = "dbo", Item = "enabling_indicator"]}[Data],
+		    IndicatorColumns = Table.SelectColumns(Indicator, {"EnablingIndicatorKey", "EnablingObjectiveKey", "GlobalIndicatorCode", "IndicatorName"}),
+		    Joined = Table.NestedJoin(IndicatorColumns, {"EnablingObjectiveKey"}, ObjectiveColumns, {"EnablingObjectiveKey"}, "Objective", JoinKind.Inner),
+		    Expanded = Table.ExpandTableColumn(Joined, "Objective", {"EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription"}),
+		    // Percent indicators are named "% ..." (same rule as the old API feed)
+		    WithFormat = Table.AddColumn(
+		        Expanded, "Data Format",
+		        each if Text.StartsWith(Text.Trim(Text.Clean(Text.From([IndicatorName]) ?? "")), "%") then "Percent" else "Number",
+		        type text
+		    ),
+		    Typed = Table.TransformColumnTypes(WithFormat, {{"EnablingIndicatorKey", Int64.Type}, {"EnablingObjectiveKey", Int64.Type}}),
+		    Distinct = Table.Distinct(Typed, {"EnablingIndicatorKey"})
+		in
+		    Distinct
+	lineageTag: 0b087d1b-41ad-4102-a40c-c175fdc7ac76
+	queryGroup: Enabler
+
+	annotation PBI_ResultType = Table
+
+expression 'Enabler Global Results Source' =
+		let
+		    // One row per indicator x year x data point type x reported period, SCI Global indicators only.
+		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Results = Source{[Schema = "dbo", Item = "fact_enabler_results"]}[Data],
+		    Kept = Table.SelectColumns(Results, {"EnablingIndicatorKey", "Year", "DataPointType", "ReportedPeriod", "DataPointValueNumber", "Comments"}),
+		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingIndicatorKey", Int64.Type}, {"Year", Int64.Type}, {"DataPointValueNumber", type number}, {"DataPointType", type text}, {"ReportedPeriod", type text}, {"Comments", type text}}),
+		    GlobalKeys = Table.SelectColumns(#"Enabler Global Indicator Source", {"EnablingIndicatorKey", "Data Format"}),
+		    GlobalOnly = Table.NestedJoin(Typed, {"EnablingIndicatorKey"}, GlobalKeys, {"EnablingIndicatorKey"}, "Indicator", JoinKind.Inner),
+		    WithFormat = Table.ExpandTableColumn(GlobalOnly, "Indicator", {"Data Format"}),
+		    // The fact repeats a data point once per disaggregation / report row with the same value, so take MAX, not SUM
+		    Grouped = Table.Group(
+		        WithFormat,
+		        {"EnablingIndicatorKey", "Data Format", "Year", "DataPointType", "ReportedPeriod"},
+		        {
+		            {"Value", each List.Max([DataPointValueNumber]), type nullable number},
+		            {"Comments", each List.Max(List.Select(List.Transform([Comments], each if _ = null then null else Text.Trim(Text.Clean(_))), each _ <> null and _ <> "")), type nullable text}
+		        }
+		    ),
+		    // Percent values are stored as 0-1; the scorecard shows them as 0-100 (same as the old API transform)
+		    Scaled = Table.AddColumn(Grouped, "Scaled Value", each if [Data Format] = "Percent" and [Value] <> null then [Value] * 100 else [Value], type nullable number)
+		in
+		    Scaled
+	lineageTag: 563ee041-7a05-49c9-8755-42acba782f50
+	queryGroup: Enabler
+
+	annotation PBI_ResultType = Table
+

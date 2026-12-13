@@ -380,7 +380,7 @@ table _Measures
 	measure '2025 Target Enabler Scorecard Display' =
 			-- Number as is, Percent as "NN%"
 			VAR TargetValue = CALCULATE ( SUM ( 'Enabler Scorecard Data'[Target] ), 'Enabler Scorecard Data'[Year] = 2025, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
-			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
+			VAR DataFormat = MAX ( 'Enabler Scorecard Indicators'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: 07. Enablers\6. Formatting
@@ -391,7 +391,7 @@ table _Measures
 	measure '2026 Target Enabler Scorecard Display' =
 			-- Number as is, Percent as "NN%"
 			VAR TargetValue = CALCULATE ( SUM ( 'Enabler Scorecard Data'[Target] ), 'Enabler Scorecard Data'[Year] = 2026, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
-			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
+			VAR DataFormat = MAX ( 'Enabler Scorecard Indicators'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: 07. Enablers\6. Formatting
@@ -402,7 +402,7 @@ table _Measures
 	measure '2027 Target Enabler Scorecard Display' =
 			-- Number as is, Percent as "NN%"
 			VAR TargetValue = CALCULATE ( SUM ( 'Enabler Scorecard Data'[Target] ), 'Enabler Scorecard Data'[Year] = 2027, REMOVEFILTERS ( 'Year'[Strategic Year] ) )
-			VAR DataFormat = MAX ( 'Enabler Scorecard Data'[Data Format] )
+			VAR DataFormat = MAX ( 'Enabler Scorecard Indicators'[Data Format] )
 			RETURN
 			    IF ( NOT ISBLANK ( TargetValue ), IF ( DataFormat = "Percent", FORMAT ( TargetValue, "0" ) & "%", TargetValue ) )
 		displayFolder: 07. Enablers\6. Formatting
@@ -414,19 +414,13 @@ table _Measures
 		displayFolder: 10. Titles & Labels\3. Global Pages
 		lineageTag: 90e67007-1855-45b0-bf01-6df8f3085bc6
 
-	measure 'Result Enabler Scorecard' =
-			CALCULATE(
-			    SUM('Enabler Scorecard Data'[Actual])
-			)
+	measure 'Result Enabler Scorecard' = SUM ( 'Enabler Scorecard Data'[Actual] )
 		displayFolder: 07. Enablers\5. Enabler Scorecard
 		lineageTag: 5d9b3ecb-c799-4211-b1e9-d889ca68a6cd
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Target Enabler Scorecard' =
-			CALCULATE(
-			    SUM('Enabler Scorecard Data'[Target])
-			)
+	measure 'Target Enabler Scorecard' = SUM ( 'Enabler Scorecard Data'[Target] )
 		displayFolder: 07. Enablers\5. Enabler Scorecard
 		lineageTag: 0771386c-5064-4d22-b925-5db75e88af45
 
@@ -436,7 +430,7 @@ table _Measures
 			VAR _value =
 			    [Target Enabler Scorecard]
 			VAR _dataFormat =
-			    MAX ('Enabler Scorecard Data'[Data Format] )
+			    MAX ( 'Enabler Scorecard Indicators'[Data Format] )
 			RETURN
 			    IF (
 			        NOT ISBLANK ( _value ),

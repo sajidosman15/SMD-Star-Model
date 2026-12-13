@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
   "displayName": "Reset Strategic Goals Global",
   "name": "a4e1e6dfa38b4fff9929",
   "options": {
@@ -1192,31 +1192,6 @@
                         }
                       },
                       "Property": "Tooltip Button HTML"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
-              "objects": {}
-            }
-          },
-          "462fe050cb1a304c7758": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "f86f209a47aa811cd7f3",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Loading Screen HTML"
                     }
                   },
                   "howCreated": 0
