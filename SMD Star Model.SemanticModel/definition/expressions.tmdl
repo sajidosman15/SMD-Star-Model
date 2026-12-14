@@ -165,34 +165,6 @@ expression 'PMT API Address' = "https://spmt.azurewebsites.net/api/Fetch/" meta 
 
 	annotation PBI_ResultType = Text
 
-expression 'PRIME Server' = "powerbi://api.powerbi.com/v1.0/myorg/SCI%20PRIME%20Platinum%20%5BProduction%5D" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: c474564b-24e6-4a6f-bce8-03fefa6bc9f6
-	queryGroup: Parameters
-
-	annotation PBI_ResultType = Text
-
-expression 'PRIME Database' = "sm_self_service_prime" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: baae6f91-f636-44d4-911d-40db54f0c4ab
-	queryGroup: Parameters
-
-	annotation PBI_ResultType = Text
-
-expression fnPRIMEQuery =
-		// Runs a DAX query against the PRIME semantic model (XMLA, import) and strips the Table[Column] prefixes.
-		(dax as text) as table =>
-		let
-		    Source = AnalysisServices.Database(#"PRIME Server", #"PRIME Database", [Query = dax]),
-		    Buffered = Table.Buffer(Source),
-		    Renamed = Table.TransformColumnNames(Buffered, each if Text.Contains(_, "[") then Text.BetweenDelimiters(_, "[", "]") else _)
-		in
-		    Renamed
-	lineageTag: 9fc2ad50-1dd4-460a-a8e4-d12c0482a156
-	queryGroup: PRIME
-
-	annotation PBI_ResultType = Function
-
-	annotation PBI_NavigationStepName = Navigation
-
 expression 'PRIME Logframe Source' =
 		// One row per logframe from the data warehouse dbo.fact_iptt_logframe; CompositeLogframeKey is the LogframeKey.
 		// The fact has a row per indicator disaggregation, so it is reduced to one row per key.

@@ -16,7 +16,10 @@ table 'PRIME Refresh'
 		queryGroup: PRIME
 		source =
 				let
-				    Source = fnPRIMEQuery("EVALUATE ROW(""LastRefresh"", [LastRefresh])"),
+				    // Lakehouse dbo.prime_last_refresh: the PRIME data refresh time (one row)
+				    Lakehouse = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+				    Refresh = Lakehouse{[Schema = "dbo", Item = "prime_last_refresh"]}[Data],
+				    Source = Table.FromRows({{List.Max(Table.Column(Refresh, "LastRefresh"))}}, {"LastRefresh"}),
 				    Typed = Table.TransformColumnTypes(Source, {{"LastRefresh", type datetime}})
 				in
 				    Typed
