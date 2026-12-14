@@ -37,7 +37,7 @@ table 'Global Enabler Indicator Key'
 
 	partition 'Global Enabler Indicator Key' = m
 		mode: import
-		queryGroup: Enabler
+		queryGroup: '08. Enablers'
 		source =
 				let
 				    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),

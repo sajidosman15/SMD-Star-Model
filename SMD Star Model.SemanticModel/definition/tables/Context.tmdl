@@ -13,14 +13,14 @@ table Context
 
 	partition Context = m
 		mode: import
-		queryGroup: 'PMT & PRIME Joining'
+		queryGroup: '03. Shared Dimensions'
 		source =
 				let
 				    Source = Table.Combine({#"PRIME Joining", #"PMT Joining"}),
 				    #"Removed Duplicates" = Table.Distinct(Source, {"PMT PRIME Joining Key"}),
 				    #"Removed Other Columns" = Table.SelectColumns(#"Removed Duplicates",{"Project Context"}),
 				    #"Removed Duplicates1" = Table.Distinct(#"Removed Other Columns"),
-				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates1", each ([Project Context] <> "")),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates1", each [Project Context] <> null and [Project Context] <> ""), // PMT milestones with no context are null since the lakehouse move
 				    #"Cleaned Text" = Table.TransformColumns(#"Filtered Rows",{{"Project Context", Text.Clean, type text}}),
 				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Project Context", Text.Trim, type text}})
 				in

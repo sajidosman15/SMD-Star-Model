@@ -210,7 +210,7 @@ table 'IPTT Logframe'
 
 	partition 'IPTT Logframe' = m
 		mode: import
-		queryGroup: 'PMT & PRIME Joining'
+		queryGroup: '06. PRIME'
 		source =
 				let
 				    // Same columns as the old "IPTT Logframe Static Export.csv", built from PRIME directly

@@ -8,45 +8,81 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-queryGroup 'Helping Table'
-
-	annotation PBI_QueryGroupOrder = 1
-
-queryGroup 'PMT & PRIME Joining'
-
-	annotation PBI_QueryGroupOrder = 2
-
-queryGroup Enabler
-
-	annotation PBI_QueryGroupOrder = 3
-
-queryGroup 'Strategic Goal'
-
-	annotation PBI_QueryGroupOrder = 4
-
-queryGroup Income
-
-	annotation PBI_QueryGroupOrder = 5
-
-queryGroup 'Strategic Funding'
-
-	annotation PBI_QueryGroupOrder = 6
-
-queryGroup 'Strategy Indicator'
-
-	annotation PBI_QueryGroupOrder = 7
-
-queryGroup PRIME
-
-	annotation PBI_QueryGroupOrder = 8
-
-queryGroup Parameters
+queryGroup '01. Parameters'
 
 	annotation PBI_QueryGroupOrder = 0
 
+queryGroup '02. Functions'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup '03. Shared Dimensions'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup '03. Shared Dimensions\Reference'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup '04. Strategy Indicators'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup '04. Strategy Indicators\Reference'
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup '05. PMT'
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup '05. PMT\Reference'
+
+	annotation PBI_QueryGroupOrder = 7
+
+queryGroup '06. PRIME'
+
+	annotation PBI_QueryGroupOrder = 8
+
+queryGroup '06. PRIME\Reference'
+
+	annotation PBI_QueryGroupOrder = 9
+
+queryGroup '07. PMT PRIME Bridge'
+
+	annotation PBI_QueryGroupOrder = 10
+
+queryGroup '07. PMT PRIME Bridge\Reference'
+
+	annotation PBI_QueryGroupOrder = 11
+
+queryGroup '08. Enablers'
+
+	annotation PBI_QueryGroupOrder = 12
+
+queryGroup '08. Enablers\Reference'
+
+	annotation PBI_QueryGroupOrder = 13
+
+queryGroup '09. Strategic Funding'
+
+	annotation PBI_QueryGroupOrder = 14
+
+queryGroup '09. Strategic Funding\Reference'
+
+	annotation PBI_QueryGroupOrder = 15
+
+queryGroup '10. Finance'
+
+	annotation PBI_QueryGroupOrder = 16
+
+queryGroup '11. Other'
+
+	annotation PBI_QueryGroupOrder = 17
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Country Goal", "PMT Milestone", "Year", "Global Goal", "Strategy Indicator", "Global Indicator", "Country", "Lakehouse Address", "Lakehouse Database", "AI Matched Indicators", "Manual Indicator Map", "Base Strategy Indicators", "Global Indicators", "Last refresh", "_Measures", "PRIME Joining", "PMT Joining", "PMT PRIME Bridge", "IPTT Logframe", "Enabler", "Enabler Indicator", "Fact Enabler Result", "Global Enabler Indicator Key", "Fact PMT Result", "Finance Main Sheet", "Finance Ref_SourceT Legend", "Strategic Funding", "Child Rights Situation", "Data Source", "Strategic Funding Data", "Strategic Funding Global Data", "Humanitarian Split Data", "Context", "fnCleanText", "fnNormaliseCountryName", "Enabler Office Source", "Enabler Objective Source", "Enabler Indicator Source", "Enabler Results Source", "Enabler Yearly Results", "Enabler Scorecard Indicators", "Enabler Scorecard Data", "SharePoint Address", "PMT API Address", "PRIME Logframe Source", "PRIME Indicator Source", "PRIME Project Source", "PRIME Project Location", "PRIME Project Award Source", "PRIME Award Source", "Overlap Indicators", "Project", "Project Funding Office", "Funding Office", "Fact PRIME Result", "Fact PRIME Disaggregation", "PRIME Refresh"]
+annotation PBI_QueryOrder = ["Lakehouse Address", "Lakehouse Database", "SharePoint Address", "fnCleanText", "fnNormaliseCountryName", "fnStrategyKey", "Country", "Year", "Context", "Office Source", "Global Goal", "Strategy Indicator", "Global Indicator", "Base Strategy Indicators", "Global Indicators", "AI Matched Indicators", "Manual Indicator Map", "Overlap Indicators", "Country Goal", "PMT Milestone", "Fact PMT Result", "PMT Refresh", "PMT Goal Source", "PMT Progress Source", "IPTT Logframe", "Fact PRIME Result", "Fact PRIME Disaggregation", "Project", "Project Funding Office", "Funding Office", "PRIME Refresh", "PRIME Logframe Source", "PRIME Indicator Source", "PRIME Project Source", "PRIME Project Location", "PRIME Project Award Source", "PRIME Award Source", "PMT PRIME Bridge", "PMT Joining", "PRIME Joining", "Enabler", "Enabler Indicator", "Fact Enabler Result", "Enabler Scorecard Indicators", "Enabler Scorecard Data", "Global Enabler Indicator Key", "Enabler Objective Source", "Enabler Indicator Source", "Enabler Results Source", "Enabler Yearly Results", "Strategic Funding", "Strategic Funding Data", "Strategic Funding Global Data", "Humanitarian Split Data", "Finance Main Sheet", "Finance Ref_SourceT Legend", "Child Rights Situation", "Data Source", "Last refresh", "_Measures"]
 
 annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
 
@@ -81,6 +117,7 @@ ref table Project
 ref table 'Project Funding Office'
 ref table 'Funding Office'
 ref table 'PRIME Refresh'
+ref table 'PMT Refresh'
 ref table 'Fact PRIME Result'
 ref table 'Fact PRIME Disaggregation'
 ref table 'Scorecard Data'

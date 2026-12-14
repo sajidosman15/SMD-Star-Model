@@ -106,7 +106,7 @@ table 'Fact Enabler Result'
 
 	partition 'Fact Enabler Result' = m
 		mode: import
-		queryGroup: Enabler
+		queryGroup: '08. Enablers'
 		source =
 				let
 				    // One row per country-office enabler indicator x year (lh_strategy dbo.fact_enabler_results)

@@ -15,7 +15,7 @@ expression 'AI Matched Indicators' =
 		in
 		    #"Filtered Rows"
 	lineageTag: 18358b02-ed4a-4bef-9d5f-7f2a2180e172
-	queryGroup: 'Helping Table'
+	queryGroup: '04. Strategy Indicators\Reference'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -30,7 +30,7 @@ expression 'PRIME Joining' =
 		in
 		    #"Removed Duplicates"
 	lineageTag: 2d0159b1-ff06-4577-8e9f-461cdb2dad75
-	queryGroup: 'PMT & PRIME Joining'
+	queryGroup: '07. PMT PRIME Bridge\Reference'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -45,7 +45,7 @@ expression 'PMT Joining' =
 		in
 		    #"Removed Duplicates"
 	lineageTag: 6fdf55b6-bde1-43df-87ce-a37b13d15492
-	queryGroup: 'PMT & PRIME Joining'
+	queryGroup: '07. PMT PRIME Bridge\Reference'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -63,7 +63,7 @@ expression 'Manual Indicator Map' =
 		in
 		    #"Renamed Columns"
 	lineageTag: b53d2460-71cd-4b7e-84a7-fc0361b4ca49
-	queryGroup: 'Helping Table'
+	queryGroup: '04. Strategy Indicators\Reference'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -89,7 +89,7 @@ expression 'Global Indicators' =
 		in
 		    #"Removed Duplicates"
 	lineageTag: e9bc478b-8408-46cd-b6e9-8912e4579bcb
-	queryGroup: 'Helping Table'
+	queryGroup: '04. Strategy Indicators\Reference'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -114,7 +114,7 @@ expression 'Humanitarian Split Data' =
 		in
 		    #"Removed Duplicates"
 	lineageTag: 82d22b91-e3b7-4e21-b51b-cfdf7ca41cc9
-	queryGroup: 'Strategic Funding'
+	queryGroup: '09. Strategic Funding\Reference'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -135,7 +135,7 @@ expression 'Base Strategy Indicators' =
 		in
 		    #"Removed Duplicates"
 	lineageTag: 8c7a2f69-925a-402b-85d5-08439799a804
-	queryGroup: 'Helping Table'
+	queryGroup: '04. Strategy Indicators\Reference'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -143,7 +143,7 @@ expression 'Base Strategy Indicators' =
 
 expression 'Lakehouse Address' = "de666n2rczjejn3b3qsbjpyecy-yk276uv7fldevpdztjg62donua.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: fe6778f6-38ec-4025-bddc-09464653fa65
-	queryGroup: Parameters
+	queryGroup: '01. Parameters'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -151,15 +151,7 @@ expression 'Lakehouse Address' = "de666n2rczjejn3b3qsbjpyecy-yk276uv7fldevpdztjg
 
 expression 'SharePoint Address' = "https://savethechildren1.sharepoint.com/sites/AIDataandDigital2-DataInsights/Shared%20Documents/Data%20Insights/Results%20Management/Strategy%20Dashboard/Manual%20files/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 70113e9b-4d4d-414a-a86d-a48176c94c7b
-	queryGroup: Parameters
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Text
-
-expression 'PMT API Address' = "https://spmt.azurewebsites.net/api/Fetch/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 0ba676ff-41b6-4657-afb4-d90c25ba63ec
-	queryGroup: Parameters
+	queryGroup: '01. Parameters'
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -190,7 +182,7 @@ expression 'PRIME Logframe Source' =
 		in
 		    Result
 	lineageTag: 16a2e1f2-bd89-4a4e-a6ca-a1fb25e7bbc8
-	queryGroup: PRIME
+	queryGroup: '06. PRIME\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -211,7 +203,7 @@ expression 'PRIME Indicator Source' =
 		in
 		    Typed
 	lineageTag: a2b26e13-a562-46b8-8ee7-f1773c4f4753
-	queryGroup: PRIME
+	queryGroup: '06. PRIME\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -231,7 +223,7 @@ expression 'PRIME Project Source' =
 		in
 		    Typed
 	lineageTag: 222c4124-65be-4ccd-bed5-0ffe9fa5b53a
-	queryGroup: PRIME
+	queryGroup: '06. PRIME\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -260,7 +252,7 @@ expression 'PRIME Project Location' =
 		in
 		    Result
 	lineageTag: 24512131-c538-4173-8e0b-568088467d46
-	queryGroup: PRIME
+	queryGroup: '06. PRIME\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -281,7 +273,7 @@ expression 'PRIME Project Award Source' =
 		in
 		    Result
 	lineageTag: 600188d0-c2c2-4f58-8351-065a340b4795
-	queryGroup: PRIME
+	queryGroup: '06. PRIME\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -297,7 +289,7 @@ expression 'PRIME Award Source' =
 		in
 		    Result
 	lineageTag: cb7a42a8-46ca-4e00-81c1-e219b91deffa
-	queryGroup: PRIME
+	queryGroup: '06. PRIME\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -318,7 +310,7 @@ expression 'Overlap Indicators' =
 		in
 		    #"Removed Duplicates"
 	lineageTag: 2b8c5447-5475-44b3-9536-958bc743a08f
-	queryGroup: 'Strategy Indicator'
+	queryGroup: '04. Strategy Indicators\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -332,7 +324,7 @@ expression fnCleanText =
 		in
 		    if Collapsed = null or Collapsed = "" then null else Collapsed
 	lineageTag: 70dcf5cb-98a7-4bc3-bf69-a6262ab1f9e5
-	queryGroup: Enabler
+	queryGroup: '02. Functions'
 
 	annotation PBI_ResultType = Function
 
@@ -348,11 +340,11 @@ expression fnNormaliseCountryName =
 		in
 		    Result
 	lineageTag: e1e7a593-31e6-4b59-b09b-e8492c083c3e
-	queryGroup: Enabler
+	queryGroup: '02. Functions'
 
 	annotation PBI_ResultType = Function
 
-expression 'Enabler Office Source' =
+expression 'Office Source' =
 		let
 		    // One row per office (lh_strategy dbo.office), with the country part of the office name and the names used to match Countries.xlsx.
 		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
@@ -402,7 +394,7 @@ expression 'Enabler Office Source' =
 		in
 		    WithMatchOffice
 	lineageTag: ca5b48b7-921b-4af7-9980-1ea8c67c0657
-	queryGroup: Enabler
+	queryGroup: '03. Shared Dimensions\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -414,14 +406,14 @@ expression 'Enabler Objective Source' =
 		    Kept = Table.SelectColumns(Objective, {"EnablingObjectiveKey", "EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription", "OfficeKey"}),
 		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingObjectiveKey", Int64.Type}, {"OfficeKey", Int64.Type}, {"EnablingObjective", type text}, {"ObjectiveType", type text}, {"ObjectiveTypeDescription", type text}}),
 		    Cleaned = Table.TransformColumns(Typed, {{"EnablingObjective", fnCleanText, type text}, {"ObjectiveType", fnCleanText, type text}, {"ObjectiveTypeDescription", fnCleanText, type text}}),
-		    Offices = Table.SelectColumns(#"Enabler Office Source", {"OfficeKey", "OfficeName", "Office Country"}),
+		    Offices = Table.SelectColumns(#"Office Source", {"OfficeKey", "OfficeName", "Office Country"}),
 		    Joined = Table.NestedJoin(Cleaned, {"OfficeKey"}, Offices, {"OfficeKey"}, "Office", JoinKind.LeftOuter),
 		    Expanded = Table.ExpandTableColumn(Joined, "Office", {"OfficeName", "Office Country"}),
 		    Distinct = Table.Distinct(Expanded, {"EnablingObjectiveKey"})
 		in
 		    Distinct
 	lineageTag: 91f7a01d-e680-4285-9087-3b4594e81b8b
-	queryGroup: Enabler
+	queryGroup: '08. Enablers\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -445,7 +437,7 @@ expression 'Enabler Indicator Source' =
 		in
 		    Distinct
 	lineageTag: 74976de4-565d-420f-8164-91f2833ee81c
-	queryGroup: Enabler
+	queryGroup: '08. Enablers\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -475,7 +467,7 @@ expression 'Enabler Results Source' =
 		in
 		    Scaled
 	lineageTag: 42530e06-f026-44ad-8cb8-d797bdebc207
-	queryGroup: Enabler
+	queryGroup: '08. Enablers\Reference'
 
 	annotation PBI_ResultType = Table
 
@@ -497,13 +489,78 @@ expression 'Enabler Yearly Results' =
 		in
 		    WithActualExp
 	lineageTag: 65e9859c-7d8b-4008-b8c3-43a6fada731e
-	queryGroup: Enabler
+	queryGroup: '08. Enablers\Reference'
 
 	annotation PBI_ResultType = Table
 
 expression 'Lakehouse Database' = "lh_strategy" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 59e4926f-0ddd-4003-ab7f-5546aae496cc
-	queryGroup: Parameters
+	queryGroup: '01. Parameters'
 
 	annotation PBI_ResultType = Text
+
+expression fnStrategyKey =
+		// Country Strategy Key: office name + goal text with every space removed, in upper case.
+		// Used by Country Goal and Strategic Funding so that case, no-break spaces and double spaces do not break the join.
+		(key as nullable text) as nullable text =>
+		let
+		    Cleaned = fnCleanText(key)
+		in
+		    if Cleaned = null then null else Text.Upper(Text.Remove(Cleaned, " "))
+	lineageTag: 7fee95ac-4e8f-457d-a7f7-c6b12354ace4
+	queryGroup: '02. Functions'
+
+	annotation PBI_ResultType = Function
+
+expression 'PMT Goal Source' =
+		let
+		    // Lakehouse dbo.goal: one row per country strategic goal (GoalKey)
+		    Lakehouse = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+		    Goal = Lakehouse{[Schema = "dbo", Item = "goal"]}[Data],
+		    Kept = Table.SelectColumns(Goal, {"GoalKey", "GoalName", "OfficeKey"}),
+		    Typed = Table.TransformColumnTypes(Kept, {{"GoalKey", Int64.Type}, {"OfficeKey", Int64.Type}, {"GoalName", type text}}),
+		    Cleaned = Table.TransformColumns(Typed, {{"GoalName", fnCleanText, type text}}),
+		    // Country by Office Key: PMT office name (as in Countries.xlsx and Strategic Funding) and PRIME country name
+		    WithCountry = Table.NestedJoin(Cleaned, {"OfficeKey"}, Country, {"Office Key"}, "Country", JoinKind.LeftOuter),
+		    ExpandedCountry = Table.ExpandTableColumn(WithCountry, "Country", {"Country Name PMT", "Country Name Mapped Prime"}),
+		    // Offices that are not in Countries.xlsx keep their lakehouse office name
+		    WithOffice = Table.NestedJoin(ExpandedCountry, {"OfficeKey"}, #"Office Source", {"OfficeKey"}, "Office", JoinKind.LeftOuter),
+		    ExpandedOffice = Table.ExpandTableColumn(WithOffice, "Office", {"OfficeName"}),
+		    Named = Table.AddColumn(ExpandedOffice, "Country Name", each if [Country Name PMT] <> null then [Country Name PMT] else [OfficeName], type text),
+		    Renamed = Table.RenameColumns(Named, {{"GoalName", "Strategic goals"}}),
+		    WithKey = Table.AddColumn(Renamed, "Country Strategy Key", each fnStrategyKey(Text.Combine({[Country Name], [Strategic goals]})), type text),
+		    // An office can hold the same goal under several GoalKeys (Spain: one copy per global goal).
+		    // The lowest GoalKey ("Goal Key") stands for all copies, so Country Goal has one row per goal.
+		    MainKey = Table.Group(WithKey, {"Country Strategy Key"}, {{"Goal Key", each List.Min([GoalKey]), Int64.Type}}),
+		    WithMainKey = Table.NestedJoin(WithKey, {"Country Strategy Key"}, MainKey, {"Country Strategy Key"}, "Main", JoinKind.LeftOuter),
+		    ExpandedMain = Table.ExpandTableColumn(WithMainKey, "Main", {"Goal Key"}),
+		    Result = Table.SelectColumns(ExpandedMain, {"GoalKey", "Goal Key", "OfficeKey", "Country Name", "Country Name Mapped Prime", "Strategic goals", "Country Strategy Key"})
+		in
+		    Result
+	lineageTag: 1531bb87-5360-401d-89db-82b3b7179668
+	queryGroup: '05. PMT\Reference'
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'PMT Progress Source' =
+		let
+		    // Lakehouse dbo.fact_goal_progress: one value per milestone x year x data point (Target / Actual / Baseline) x disaggregation x reported period
+		    Lakehouse = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+		    Progress = Lakehouse{[Schema = "dbo", Item = "fact_goal_progress"]}[Data],
+		    Kept = Table.SelectColumns(Progress, {"GoalMilestoneKey", "Year", "DataPointType", "DisaggregationKey", "ReportedPeriod", "DataPointValueNumber"}),
+		    // dbo.pmt_disaggregations names each DisaggregationKey (e.g. Girls / Numerator, Total Numerator / Total)
+		    Disaggregations = Table.SelectColumns(Lakehouse{[Schema = "dbo", Item = "pmt_disaggregations"]}[Data], {"DisaggregationKey", "DisaggregationName", "DisaggregationType"}),
+		    Joined = Table.NestedJoin(Kept, {"DisaggregationKey"}, Disaggregations, {"DisaggregationKey"}, "Disaggregation", JoinKind.LeftOuter),
+		    Expanded = Table.ExpandTableColumn(Joined, "Disaggregation", {"DisaggregationName", "DisaggregationType"}),
+		    Typed = Table.TransformColumnTypes(Expanded, {{"GoalMilestoneKey", Int64.Type}, {"Year", Int64.Type}, {"DisaggregationKey", Int64.Type}, {"DataPointValueNumber", type number}, {"DataPointType", type text}, {"ReportedPeriod", type text}, {"DisaggregationName", type text}, {"DisaggregationType", type text}})
+		in
+		    Typed
+	lineageTag: 20b43de9-ae65-43f5-9397-fcd85707cd34
+	queryGroup: '05. PMT\Reference'
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

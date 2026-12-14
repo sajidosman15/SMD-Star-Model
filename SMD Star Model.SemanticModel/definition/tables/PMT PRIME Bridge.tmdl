@@ -59,7 +59,7 @@ table 'PMT PRIME Bridge'
 
 	partition 'PMT PRIME Bridge' = m
 		mode: import
-		queryGroup: 'PMT & PRIME Joining'
+		queryGroup: '07. PMT PRIME Bridge'
 		source =
 				let
 				    Source = Table.Combine({#"PRIME Joining", #"PMT Joining"}),

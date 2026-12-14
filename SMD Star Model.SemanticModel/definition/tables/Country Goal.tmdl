@@ -31,11 +31,13 @@ table 'Country Goal'
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Global goals'
-		dataType: string
-		lineageTag: 8202334a-4fdd-40e9-a717-b752e667f37e
+	column 'Goal Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d3a87163-c3c7-4f3d-93c9-50219b3b0fc1
 		summarizeBy: none
-		sourceColumn: Global goals
+		sourceColumn: Goal Key
 
 		changedProperty = IsHidden
 
@@ -43,25 +45,17 @@ table 'Country Goal'
 
 	partition 'Country Goal' = m
 		mode: import
-		queryGroup: 'Strategic Goal'
+		queryGroup: '05. PMT'
 		source =
 				let
-				    Source = Json.Document(Web.Contents(#"PMT API Address" & "GetAllStrategicGoals")),
-				    #"Converted to Table" = Table.FromRecords({Source}),
-				    #"Removed Other Columns" = Table.SelectColumns(#"Converted to Table",{"ApiPacket"}),
-				    #"Expanded ApiPacket" = Table.ExpandRecordColumn(#"Removed Other Columns", "ApiPacket", {"PacketList"}, {"ApiPacket.PacketList"}),
-				    #"Expanded ApiPacket.PacketList" = Table.ExpandListColumn(#"Expanded ApiPacket", "ApiPacket.PacketList"),
-				    #"Expanded ApiPacket.PacketList1" = Table.ExpandRecordColumn(#"Expanded ApiPacket.PacketList", "ApiPacket.PacketList", {"CountryName", "Global Goal", "Goal"}, {"CountryName", "Global Goal", "Goal"}),
-				    #"Cleaned Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Expanded ApiPacket.PacketList1", {{"Global Goal", type text}}, "en-US"),{{"Goal", Text.Clean, type text}, {"CountryName", Text.Clean, type text}}),
-				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Goal", Text.Trim, type text}, {"CountryName", Text.Trim, type text}, {"Global Goal", Text.Trim, type text}}),
-				    #"Removed Other Columns1" = Table.SelectColumns(#"Trimmed Text",{"CountryName", "Goal", "Global Goal"}),
-				    #"Capitalized Each Word" = Table.TransformColumns(#"Removed Other Columns1",{{"Global Goal", Text.Proper, type text}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Capitalized Each Word",{{"CountryName", "Country Name PMT"}, {"Goal", "Strategic goals"}, {"Global Goal", "Global goals"}}),
-				    #"Inserted Merged Column" = Table.AddColumn(#"Renamed Columns", "Country Strategy Key", each Text.Combine({[Country Name PMT], [Strategic goals]}, ""), type text),
-				    #"Replaced Value" = Table.ReplaceValue(#"Inserted Merged Column"," ","",Replacer.ReplaceText,{"Country Strategy Key"}),
-				    #"Removed Duplicates" = Table.Distinct(#"Replaced Value", {"Country Strategy Key"})
+				    // One row per country strategic goal (lowest GoalKey of each office + goal text, see PMT Goal Source)
+				    Source = #"PMT Goal Source",
+				    MainGoals = Table.SelectRows(Source, each [GoalKey] = [Goal Key]),
+				    Selected = Table.SelectColumns(MainGoals, {"Goal Key", "Country Name", "Strategic goals", "Country Strategy Key"}),
+				    Renamed = Table.RenameColumns(Selected, {{"Country Name", "Country Name PMT"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Goal Key", Int64.Type}, {"Country Name PMT", type text}, {"Strategic goals", type text}, {"Country Strategy Key", type text}})
 				in
-				    #"Removed Duplicates"
+				    Typed
 
 	changedProperty = IsHidden
 

@@ -48,6 +48,7 @@ table 'Child Rights Situation'
 
 	partition 'Child Rights Situation' = m
 		mode: import
+		queryGroup: '11. Other'
 		source =
 				let
 				    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),

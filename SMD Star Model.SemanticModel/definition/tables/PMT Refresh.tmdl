@@ -1,0 +1,35 @@
+table 'PMT Refresh'
+	isHidden
+	lineageTag: 2785e549-316d-4503-ad90-fa56cce051c4
+
+	column LastRefresh
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: abcfe3de-7a05-49e9-9713-7f5eb71a255a
+		summarizeBy: none
+		sourceColumn: LastRefresh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PMT Refresh' = m
+		mode: import
+		queryGroup: '05. PMT'
+		source =
+				let
+				    // Lakehouse dbo.pmt_last_refresh: the PMT data refresh time (one row)
+				    Lakehouse = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+				    Refresh = Lakehouse{[Schema = "dbo", Item = "pmt_last_refresh"]}[Data],
+				    Source = Table.FromRows({{List.Max(Table.Column(Refresh, "LastRefresh"))}}, {"LastRefresh"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"LastRefresh", type datetime}})
+				in
+				    Typed
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

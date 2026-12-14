@@ -218,7 +218,7 @@ table 'Fact PRIME Result'
 
 	partition 'Fact PRIME Result' = m
 		mode: import
-		queryGroup: PRIME
+		queryGroup: '06. PRIME'
 		source =
 				let
 				    // Lakehouse dbo.fact_strategy_iptt_results: one row per logframe x strategy year (same grain as PRIME StrategyIPTTResults)

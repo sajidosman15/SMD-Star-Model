@@ -50,7 +50,7 @@ table 'Finance Ref_SourceT Legend'
 
 	partition 'Finance Ref_SourceT Legend' = m
 		mode: import
-		queryGroup: Income
+		queryGroup: '10. Finance'
 		source =
 				let
 				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "Finance%20Ref_SourceT%20Legend%20Source%20File.xlsx"), null, true),

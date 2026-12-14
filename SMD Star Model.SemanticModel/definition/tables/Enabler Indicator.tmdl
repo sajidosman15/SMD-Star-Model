@@ -96,7 +96,7 @@ table 'Enabler Indicator'
 
 	partition 'Enabler Indicator' = m
 		mode: import
-		queryGroup: Enabler
+		queryGroup: '08. Enablers'
 		source =
 				let
 				    // One row per country-office enabler indicator (lh_strategy dbo.enabling_indicator)

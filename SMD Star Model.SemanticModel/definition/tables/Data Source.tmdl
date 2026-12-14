@@ -61,6 +61,7 @@ table 'Data Source'
 
 	partition 'Data Source' = m
 		mode: import
+		queryGroup: '11. Other'
 		source =
 				let
 				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "Data%20Source%20List.xlsx"), null, true),

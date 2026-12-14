@@ -60,7 +60,7 @@ table Enabler
 
 	partition Enabler = m
 		mode: import
-		queryGroup: Enabler
+		queryGroup: '08. Enablers'
 		source =
 				let
 				    // One row per country-office enabler (lh_strategy dbo.enabling_objective). SCI Global sits in 'Enabler Scorecard Indicators'.

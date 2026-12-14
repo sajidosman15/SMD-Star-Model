@@ -22,7 +22,7 @@ table 'Project Funding Office'
 
 	partition 'Project Funding Office' = m
 		mode: import
-		queryGroup: PRIME
+		queryGroup: '06. PRIME'
 		source =
 				let
 				    Awards = #"PRIME Project Award Source",

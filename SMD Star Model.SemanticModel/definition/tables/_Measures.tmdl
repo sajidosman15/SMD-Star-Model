@@ -363,7 +363,7 @@ table _Measures
 			SWITCH (
 			    SourceType,
 			    "Manual", MAX ( 'Data Source'[Last Updated] ),
-			    "API", MAX ( 'Last refresh'[Last refreshed date and time]),
+			    "API", MAX ( 'PMT Refresh'[LastRefresh] ), -- PMT data refresh time (lakehouse dbo.pmt_last_refresh)
 			    "Semantic Model", MAX ( 'PRIME Refresh'[LastRefresh] ),
 			    BLANK ()
 			)
@@ -4051,7 +4051,7 @@ table _Measures
 
 	partition _Measures = m
 		mode: import
-		queryGroup: 'Helping Table'
+		queryGroup: '11. Other'
 		source =
 				let
 				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),

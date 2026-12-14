@@ -95,7 +95,7 @@ table 'Enabler Scorecard Indicators'
 
 	partition 'Enabler Scorecard Indicators' = m
 		mode: import
-		queryGroup: Enabler
+		queryGroup: '08. Enablers'
 		source =
 				let
 				    // One row per global enabler indicator (dimension of the Global Enablers Scorecard)

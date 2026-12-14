@@ -1,7 +1,7 @@
 relationship 2adef825-348f-9341-2d6e-426d48dc3f3f
 	crossFilteringBehavior: bothDirections
-	fromColumn: 'PMT Milestone'.'Country Strategy Key'
-	toColumn: 'Country Goal'.'Country Strategy Key'
+	fromColumn: 'PMT Milestone'.'Goal Key'
+	toColumn: 'Country Goal'.'Goal Key'
 
 relationship efd37562-eeb0-0a8d-9698-a151f9a2a355
 	crossFilteringBehavior: bothDirections
@@ -104,8 +104,8 @@ relationship 98025a7a-66f8-3dec-81f8-7022aae553f5
 	toColumn: Country.'Country Name PMT'
 
 relationship 32b51ee8-94d8-e7c8-99b3-11ed5703ac1b
-	fromColumn: 'Fact PMT Result'.'PMT Scorecard ID'
-	toColumn: 'PMT Milestone'.'PMT Scorecard ID'
+	fromColumn: 'Fact PMT Result'.GoalMilestoneKey
+	toColumn: 'PMT Milestone'.GoalMilestoneKey
 
 relationship 3ddd304a-91c6-471a-bec0-5f5821fccc2c
 	fromColumn: 'Fact PRIME Result'.LogframeKey

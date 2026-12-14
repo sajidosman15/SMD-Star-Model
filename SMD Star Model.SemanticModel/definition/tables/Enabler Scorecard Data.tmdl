@@ -66,7 +66,7 @@ table 'Enabler Scorecard Data'
 
 	partition 'Enabler Scorecard Data' = m
 		mode: import
-		queryGroup: Enabler
+		queryGroup: '08. Enablers'
 		source =
 				let
 				    // One row per global (SCI Global) enabler indicator x year

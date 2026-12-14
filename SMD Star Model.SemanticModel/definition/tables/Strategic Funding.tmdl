@@ -108,7 +108,7 @@ table 'Strategic Funding'
 
 	partition 'Strategic Funding' = m
 		mode: import
-		queryGroup: 'Strategic Funding'
+		queryGroup: '09. Strategic Funding'
 		source =
 				let
 				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "2025-2027%20Strategy%20Funding%20Results.xlsx"), null, true),
@@ -170,9 +170,11 @@ table 'Strategic Funding'
 				    #"Cleaned Text3" = Table.TransformColumns(#"Changed Type2",{{"Context", Text.Clean, type text}}),
 				    #"Trimmed Text3" = Table.TransformColumns(#"Cleaned Text3",{{"Context", Text.Trim, type text}}),
 				    #"Inserted Merged Column3" = Table.AddColumn(#"Trimmed Text3", "Joining Key", each Text.Combine({[Funding Key], [Context]}, ""), type text),
-				    #"Removed Duplicates2" = Table.Distinct(#"Inserted Merged Column3", {"Joining Key"})
+				    #"Removed Duplicates2" = Table.Distinct(#"Inserted Merged Column3", {"Joining Key"}),
+				    // Same Country Strategy Key format as Country Goal (no spaces, upper case)
+				    #"Strategy Key" = Table.TransformColumns(#"Removed Duplicates2", {{"Country Strategy Key", fnStrategyKey, type text}})
 				in
-				    #"Removed Duplicates2"
+				    #"Strategy Key"
 
 	changedProperty = IsHidden
 

@@ -11,7 +11,7 @@ table 'Funding Office'
 
 	partition 'Funding Office' = m
 		mode: import
-		queryGroup: PRIME
+		queryGroup: '06. PRIME'
 		source =
 				let
 				    Source = Table.Distinct(Table.SelectColumns(#"Project Funding Office", {"FundingOffice"}))

@@ -13,7 +13,7 @@ table 'PRIME Refresh'
 
 	partition 'PRIME Refresh' = m
 		mode: import
-		queryGroup: PRIME
+		queryGroup: '06. PRIME'
 		source =
 				let
 				    // Lakehouse dbo.prime_last_refresh: the PRIME data refresh time (one row)

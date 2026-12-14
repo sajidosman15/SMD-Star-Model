@@ -99,7 +99,7 @@ table 'Global Indicator'
 
 	partition 'Global Indicator' = m
 		mode: import
-		queryGroup: 'Strategy Indicator'
+		queryGroup: '04. Strategy Indicators'
 		source =
 				let
 				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "strategy%20indicator%20IDs%20and%20global%20indicator%20IDs.xlsx"), null, false),

@@ -191,7 +191,7 @@ table 'Fact PRIME Disaggregation'
 
 	partition 'Fact PRIME Disaggregation' = m
 		mode: import
-		queryGroup: PRIME
+		queryGroup: '06. PRIME'
 		source =
 				let
 				    // Lakehouse dbo.fact_strategy_iptt_disaggregations_results: one row per logframe x strategy year x disaggregation

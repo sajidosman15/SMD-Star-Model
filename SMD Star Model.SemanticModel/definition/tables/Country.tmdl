@@ -85,6 +85,7 @@ table Country
 
 	partition Country = m
 		mode: import
+		queryGroup: '03. Shared Dimensions'
 		source =
 				let
 				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "Countries.xlsx"), null, true),
@@ -104,7 +105,7 @@ table Country
 				    // 1. office name = Country Name PMT, 2. office country (name minus "Country Office" etc.) or alias = CountryName / Country Name PMT,
 				    // 3. office country starts with the country name. Ties: offices that own enablers, then Country Office type, then lowest key.
 				    Offices = Table.Buffer(Table.Sort(
-				        Table.SelectRows(#"Enabler Office Source", each [OfficeName] <> null and [OfficeName] <> "UnKnown"),
+				        Table.SelectRows(#"Office Source", each [OfficeName] <> null and [OfficeName] <> "UnKnown"),
 				        {{each if [Has Enablers] = true then 0 else 1, Order.Ascending}, {each if [OfficeType] = "Country Office" then 0 else 1, Order.Ascending}, {"OfficeKey", Order.Ascending}}
 				    )),
 				    OfficeList = List.Buffer(Table.ToRecords(Offices)),

@@ -16,7 +16,7 @@ table 'Last refresh'
 
 	partition 'Last refresh' = m
 		mode: import
-		queryGroup: 'Helping Table'
+		queryGroup: '11. Other'
 		source =
 				let
 				    Source = #table(type table[LastRefresh=datetime], {{DateTime.LocalNow()}}),

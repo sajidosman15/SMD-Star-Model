@@ -76,7 +76,7 @@ table Project
 
 	partition Project = m
 		mode: import
-		queryGroup: PRIME
+		queryGroup: '06. PRIME'
 		source =
 				let
 				    Source = #"PRIME Project Source",

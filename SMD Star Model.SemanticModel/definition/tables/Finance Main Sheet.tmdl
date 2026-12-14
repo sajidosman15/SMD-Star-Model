@@ -98,7 +98,7 @@ table 'Finance Main Sheet'
 
 	partition 'Finance Main Sheet' = m
 		mode: import
-		queryGroup: Income
+		queryGroup: '10. Finance'
 		source =
 				let
 				    Source = Excel.Workbook(Web.Contents(#"SharePoint Address" & "Income%20Data%20Source.xlsx"), null, true),

@@ -14,7 +14,7 @@ table Year
 
 	partition Year = m
 		mode: import
-		queryGroup: 'Strategy Indicator'
+		queryGroup: '03. Shared Dimensions'
 		source =
 				let
 				    StartYear = 2024,
