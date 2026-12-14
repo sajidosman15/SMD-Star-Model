@@ -40,7 +40,7 @@ table 'Global Enabler Indicator Key'
 		queryGroup: Enabler
 		source =
 				let
-				    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+				    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
 				    global_enabler_indicator_mapping = Source{[Schema="olap",Item="global_enabler_indicator_mapping"]}[Data],
 				    #"Renamed Columns1" = Table.RenameColumns(global_enabler_indicator_mapping,{{"StrategyPeriod", "Strategy Period"}, {"GlobalEnablerName", "Global Enabler"}, {"GlobalEnablerDescription", "Global Enabler Indicator"}}),
 				    #"Cleaned Text" = Table.TransformColumns(#"Renamed Columns1",{{"IndicatorCode", Text.Clean, type text}, {"Global Enabler", Text.Clean, type text}, {"Global Enabler Indicator", Text.Clean, type text}}),

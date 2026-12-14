@@ -118,6 +118,22 @@
                       "Entity": "IPTT Logframe"
                     }
                   },
+                  "Property": "Indicator_name"
+                }
+              },
+              "queryRef": "IPTT Logframe.Indicator_name",
+              "nativeQueryRef": "Indicator Name",
+              "active": true,
+              "displayName": "Indicator Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IPTT Logframe"
+                    }
+                  },
                   "Property": "Type"
                 }
               },
@@ -346,7 +362,37 @@
           },
           {
             "queryRefs": [
+              "IPTT Logframe.Indicator_name"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IPTT Logframe"
+                    }
+                  },
+                  "Property": "Indicator_name"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
               "IPTT Logframe.Type"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IPTT Logframe"
+                    }
+                  },
+                  "Property": "Type"
+                }
+              }
             ],
             "isPinned": true
           },
@@ -355,6 +401,18 @@
               "IPTT Logframe.Data Adjusted from Cumulative to Incremental"
             ],
             "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IPTT Logframe"
+                    }
+                  },
+                  "Property": "Data Adjusted from Cumulative to Incremental"
+                }
+              }
+            ],
             "isPinned": true
           }
         ],
@@ -3378,7 +3436,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "365.44771394323755D"
+                  "Value": "162.520411305524D"
                 }
               }
             }
@@ -3466,6 +3524,20 @@
           },
           "selector": {
             "metadata": "_Measures.Is This an Overlapped Actual"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "205.55586468960792D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "IPTT Logframe.Indicator_name"
           }
         }
       ],
@@ -3581,6 +3653,13 @@
                       "Value": "'#CDCDCD'"
                     }
                   }
+                }
+              }
+            },
+            "unfrozen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -3992,8 +4071,7 @@
             "Property": "Indicator_name"
           }
         },
-        "type": "Categorical",
-        "howCreated": "User"
+        "type": "Categorical"
       },
       {
         "name": "c6ef4d6268a0bbbc2627",
@@ -4021,6 +4099,20 @@
               }
             },
             "Property": "Indicator Actual Data (PRIME) Filtered"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f12bbdff255812769ee9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Is This an Overlapped Actual"
           }
         },
         "type": "Advanced"

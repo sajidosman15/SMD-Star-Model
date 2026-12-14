@@ -2886,7 +2886,7 @@ table _Measures
 			        'IPTT Logframe'[ProjectCode] = CurrentProject,
 			        REMOVEFILTERS('IPTT Logframe'[LogFrame_Level_Number]),
 			        REMOVEFILTERS('IPTT Logframe'[Indicator_Id]),
-			        // REMOVEFILTERS('IPTT Logframe'[Indicator_name]),
+			        REMOVEFILTERS('IPTT Logframe'[Indicator_name]),
 			        REMOVEFILTERS('IPTT Logframe'[Type]),
 			        REMOVEFILTERS('IPTT Logframe'[Data Adjusted from Cumulative to Incremental])
 			    )

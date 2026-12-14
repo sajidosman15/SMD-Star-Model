@@ -1,6 +1,6 @@
 expression 'AI Matched Indicators' =
 		let
-		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
 		    olap_ai_matching = Source{[Schema="olap",Item="ai_matching"]}[Data],
 		    #"Renamed Columns" = Table.RenameColumns(olap_ai_matching,{{"PrimeIndicatorID", "PRIME Indicator ID"}, {"PrimeIndicatorName", "PRIME indicator name"}, {"MatchedGIIndicatorId", "GI Indicator ID"}, {"MatchedGIIndicatorName", "GI Indicator Name"}}),
 		    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"PRIME Indicator ID", "PRIME indicator name", "GI Indicator ID", "GI Indicator Name"}),
@@ -53,7 +53,7 @@ expression 'PMT Joining' =
 
 expression 'Manual Indicator Map' =
 		let
-		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
 		    olap_strategy_unique_indicator = Source{[Schema="olap",Item="strategy_unique_indicator"]}[Data],
 		    #"Filtered Rows1" = Table.SelectRows(olap_strategy_unique_indicator, each [PrimeProjectID] <> null and [PrimeProjectID] <> ""),
 		    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each [PrimeIndicatorID] <> null and [PrimeIndicatorID] <> ""),
@@ -141,7 +141,7 @@ expression 'Base Strategy Indicators' =
 
 	annotation PBI_ResultType = Table
 
-expression 'PMT Lakehouse Address' = "de666n2rczjejn3b3qsbjpyecy-yk276uv7fldevpdztjg62donua.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression 'Lakehouse Address' = "de666n2rczjejn3b3qsbjpyecy-yk276uv7fldevpdztjg62donua.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: fe6778f6-38ec-4025-bddc-09464653fa65
 	queryGroup: Parameters
 
@@ -194,17 +194,27 @@ expression fnPRIMEQuery =
 	annotation PBI_NavigationStepName = Navigation
 
 expression 'PRIME Logframe Source' =
-		// Logframes come from IPTT_Logframe, as in the old IPTT Logframe export.
-		// Logframe only supplies the project instance, project code and indicator for each IPTT_Logframe key.
+		// One row per logframe from the data warehouse dbo.fact_iptt_logframe; CompositeLogframeKey is the LogframeKey.
+		// The fact has a row per indicator disaggregation, so it is reduced to one row per key.
 		let
-		    IPTT = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(IPTT_Logframe, ""LogframeKey"", IPTT_Logframe[LogframeKey], ""LogFrame_Level_Number"", IPTT_Logframe[LogFrame_Level_Number])"),
-		    IPTTTyped = Table.TransformColumnTypes(IPTT, {{"LogframeKey", type text}, {"LogFrame_Level_Number", type text}}),
-		    IPTTDistinct = Table.Distinct(IPTTTyped, {"LogframeKey"}),
-		    Logframe = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(Logframe, ""LogframeKey"", Logframe[LogframeKey], ""Indicator_Id"", Logframe[Indicator_ID], ""ProjectInstanceID"", Logframe[ProjectInstanceID], ""ProjectCode"", Logframe[ProjectCode])"),
-		    LogframeTyped = Table.TransformColumnTypes(Logframe, {{"LogframeKey", type text}, {"Indicator_Id", type text}, {"ProjectInstanceID", type text}, {"ProjectCode", type text}}),
-		    Joined = Table.NestedJoin(IPTTDistinct, {"LogframeKey"}, LogframeTyped, {"LogframeKey"}, "Logframe", JoinKind.Inner),
-		    Expanded = Table.ExpandTableColumn(Joined, "Logframe", {"Indicator_Id", "ProjectInstanceID", "ProjectCode"}),
-		    Result = Table.SelectColumns(Expanded, {"LogframeKey", "Indicator_Id", "ProjectInstanceID", "ProjectCode", "LogFrame_Level_Number"})
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+		    Logframe = Source{[Schema = "dbo", Item = "fact_iptt_logframe"]}[Data],
+		    Kept = Table.Distinct(Table.SelectColumns(Logframe, {"CompositeLogframeKey", "ProjectKey", "ProjectCode", "LogFrameLevelNumber", "IndicatorId"})),
+		    // ProjectInstanceID comes from dbo.project through the project surrogate key
+		    Projects = Table.Distinct(Table.SelectColumns(Source{[Schema = "dbo", Item = "project"]}[Data], {"ProjectKey", "ProjectInstanceID"}), {"ProjectKey"}),
+		    Joined = Table.NestedJoin(Kept, {"ProjectKey"}, Projects, {"ProjectKey"}, "Project", JoinKind.LeftOuter),
+		    Expanded = Table.ExpandTableColumn(Joined, "Project", {"ProjectInstanceID"}),
+		    Renamed = Table.RenameColumns(Expanded, {{"CompositeLogframeKey", "LogframeKey"}, {"IndicatorId", "Indicator_Id"}, {"LogFrameLevelNumber", "LogFrame_Level_Number"}}),
+		    AsText = Table.TransformColumns(Renamed, {
+		        {"LogframeKey", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+		        {"Indicator_Id", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+		        {"ProjectInstanceID", each if _ = null then null else Text.From(_), type text},
+		        {"ProjectCode", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+		        {"LogFrame_Level_Number", each if _ = null then null else Text.Trim(Text.From(_)), type text}
+		    }),
+		    NonBlank = Table.SelectRows(AsText, each [LogframeKey] <> null and [LogframeKey] <> ""),
+		    OnePerKey = Table.Distinct(NonBlank, {"LogframeKey"}),
+		    Result = Table.SelectColumns(OnePerKey, {"LogframeKey", "Indicator_Id", "ProjectInstanceID", "ProjectCode", "LogFrame_Level_Number"})
 		in
 		    Result
 	lineageTag: 16a2e1f2-bd89-4a4e-a6ca-a1fb25e7bbc8
@@ -213,10 +223,19 @@ expression 'PRIME Logframe Source' =
 	annotation PBI_ResultType = Table
 
 expression 'PRIME Indicator Source' =
+		// One row per PRIME indicator from the data warehouse dbo.indicator.
+		// dbo.indicator keeps history (ValidFrom / ValidTo), so only the current version of each Indicator_Id is kept.
 		let
-		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(Indicator, ""Indicator_Id"", Indicator[Indicator_Id], ""BaseIndicatorId"", Indicator[BaseIndicatorId], ""Indicator_Category"", Indicator[Indicator_Category], ""IndicatorTheme"", Indicator[IndicatorTheme], ""IndicatorSubTheme"", Indicator[IndicatorSubTheme], ""Nature"", Indicator[Nature],""Type"", Indicator[Type], ""Data_Format"", Indicator[Data_Format], ""Indicator_State"", Indicator[Indicator_State],  ""Is_this_a_Total_Reach_Indicator"", IF(Indicator[Is_this_a_Total_Reach_Indicator?], 1, 0))"),
-		    Renamed = Source,
-		    Typed = Table.TransformColumnTypes(Renamed, {{"Indicator_Id", type text}, {"BaseIndicatorId", type text}, {"Indicator_Category", type text}, {"IndicatorTheme", type text}, {"IndicatorSubTheme", type text}, {"Nature", type text}, {"Type", type text}, {"Data_Format", type text}, {"Indicator_State", type text}, {"Is_this_a_Total_Reach_Indicator", type logical}})
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+		    Indicator = Source{[Schema = "dbo", Item = "indicator"]}[Data],
+		    Kept = Table.SelectColumns(Indicator, {"Indicator_Id", "Indicator_name", "BaseIndicatorId", "Indicator_Category", "IndicatorTheme", "IndicatorSubTheme", "IndicatorNature", "Type", "Data_Format", "Indicator_State", "IsThisATotalReachIndicator", "ValidFrom", "ValidTo"}),
+		    // current version first: open-ended ValidTo, then the latest ValidTo / ValidFrom
+		    WithOrder = Table.AddColumn(Kept, "Version Order", each if [ValidTo] = null then #datetime(9999, 12, 31, 0, 0, 0) else DateTime.From([ValidTo]), type datetime),
+		    Sorted = Table.Buffer(Table.Sort(WithOrder, {{"Indicator_Id", Order.Ascending}, {"Version Order", Order.Descending}, {"ValidFrom", Order.Descending}})),
+		    Current = Table.Distinct(Sorted, {"Indicator_Id"}),
+		    Renamed = Table.RenameColumns(Current,{{"IndicatorNature", "Nature"}, {"IsThisATotalReachIndicator", "Is_this_a_Total_Reach_Indicator"}}),
+		    Selected = Table.SelectColumns(Renamed, {"Indicator_Id", "Indicator_name", "BaseIndicatorId", "Indicator_Category", "IndicatorTheme", "IndicatorSubTheme", "Nature", "Type", "Data_Format", "Indicator_State", "Is_this_a_Total_Reach_Indicator"}),
+		    Typed = Table.TransformColumnTypes(Selected, {{"Indicator_Id", type text}, {"Indicator_name", type text}, {"BaseIndicatorId", type text}, {"Indicator_Category", type text}, {"IndicatorTheme", type text}, {"IndicatorSubTheme", type text}, {"Nature", type text}, {"Type", type text}, {"Data_Format", type text}, {"Indicator_State", type text}})
 		in
 		    Typed
 	lineageTag: a2b26e13-a562-46b8-8ee7-f1773c4f4753
@@ -227,9 +246,16 @@ expression 'PRIME Indicator Source' =
 	annotation PBI_NavigationStepName = Navigation
 
 expression 'PRIME Project Source' =
+		// One row per project instance from the data warehouse dbo.project (latest DateUpdated wins if a project has several rows).
 		let
-		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(Project, ""ProjectInstanceID"", Project[ProjectInstanceID], ""ProjectCode"", Project[ProjectCode], ""ProjectName_ENG"", Project[ProjectName_ENG], ""ProjectContext"", Project[ProjectContext], ""ProjectImplementingOfficeName"", Project[ProjectImplementingOfficeName], ""ProjectDeliveryStartDate"", Project[ProjectDeliveryStartDate], ""ProjectEndDate"", Project[ProjectEndDate])"),
-		    Typed = Table.TransformColumnTypes(Source, {{"ProjectInstanceID", type text}, {"ProjectCode", type text}, {"ProjectName_ENG", type text}, {"ProjectContext", type text}, {"ProjectImplementingOfficeName", type text}, {"ProjectDeliveryStartDate", type datetime}, {"ProjectEndDate", type datetime}})
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+		    Project = Source{[Schema = "dbo", Item = "project"]}[Data],
+		    Kept = Table.SelectColumns(Project, {"ProjectInstanceID", "ProjectCode", "ProjectName_ENG", "ProjectContext", "ProjectImplementingOfficeName", "ProjectDeliveryStartDate", "ProjectEndDate", "DateUpdated"}),
+		    Sorted = Table.Buffer(Table.Sort(Kept, {{"ProjectInstanceID", Order.Ascending}, {"DateUpdated", Order.Descending}})),
+		    OnePerProject = Table.Distinct(Sorted, {"ProjectInstanceID"}),
+		    Selected = Table.RemoveColumns(OnePerProject, {"DateUpdated"}),
+		    AsText = Table.TransformColumns(Selected, {{"ProjectInstanceID", each if _ = null then null else Text.From(_), type text}, {"ProjectCode", each if _ = null then null else Text.Trim(Text.From(_)), type text}}),
+		    Typed = Table.TransformColumnTypes(AsText, {{"ProjectName_ENG", type text}, {"ProjectContext", type text}, {"ProjectImplementingOfficeName", type text}, {"ProjectDeliveryStartDate", type datetime}, {"ProjectEndDate", type datetime}})
 		in
 		    Typed
 	lineageTag: 222c4124-65be-4ccd-bed5-0ffe9fa5b53a
@@ -242,11 +268,14 @@ expression 'PRIME Project Location' =
 		// a project implemented by Malawi, Kenya or Nepal & Bhutan whose ONLY implementing location
 		// is Madagascar, Zimbabwe or Bhutan is assigned to that child country.
 		// A project with more than one location stays with its parent office (see the Country step in IPTT Logframe).
+		// Source: data warehouse dbo.project_implementing_locations (one row per subdivision, reduced to one per project x country).
 		let
 		    ClusterOffices = {"Malawi", "Kenya", "Nepal & Bhutan"},
 		    ClusterLocations = {"Madagascar", "Zimbabwe", "Bhutan"},
-		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(ProjectImplementingLocations, ""ProjectInstanceID"", ProjectImplementingLocations[ProjectInstanceID], ""CountryName"", ProjectImplementingLocations[CountryName])"),
-		    Typed = Table.TransformColumnTypes(Source, {{"ProjectInstanceID", type text}, {"CountryName", type text}}),
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+		    Locations = Source{[Schema = "dbo", Item = "project_implementing_locations"]}[Data],
+		    Kept = Table.Distinct(Table.SelectColumns(Locations, {"ProjectInstanceID", "CountryName"})),
+		    Typed = Table.TransformColumns(Kept, {{"ProjectInstanceID", each if _ = null then null else Text.From(_), type text}, {"CountryName", each if _ = null then null else Text.Trim(_), type text}}),
 		    NonBlank = Table.SelectRows(Typed, each [CountryName] <> null and [CountryName] <> ""),
 		    Distinct = Table.Distinct(NonBlank),
 		    // count ALL locations of the project, not only the cluster ones
@@ -264,22 +293,37 @@ expression 'PRIME Project Location' =
 	annotation PBI_ResultType = Table
 
 expression 'PRIME Project Award Source' =
+		// Project x award links from the data warehouse dbo.project_ams.
+		// The project instance is found through the project code in 'PRIME Project Source'.
 		let
-		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(ProjectAMS, ""ProjectInstanceID"", ProjectAMS[ProjectInstanceID], ""AwardID"", ProjectAMS[AwardID])"),
-		    Typed = Table.TransformColumnTypes(Source, {{"ProjectInstanceID", type text}, {"AwardID", type text}})
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+		    ProjectAMS = Source{[Schema = "dbo", Item = "project_ams"]}[Data],
+		    Kept = Table.Distinct(Table.SelectColumns(ProjectAMS, {"Projectcode", "AwardId"})),
+		    AsText = Table.TransformColumns(Kept, {{"Projectcode", each if _ = null then null else Text.Trim(Text.From(_)), type text}, {"AwardId", each if _ = null then null else Text.Trim(Text.From(_)), type text}}),
+		    NonBlank = Table.SelectRows(AsText, each [Projectcode] <> null and [AwardId] <> null and [AwardId] <> ""),
+		    Projects = Table.SelectColumns(#"PRIME Project Source", {"ProjectInstanceID", "ProjectCode"}),
+		    Joined = Table.NestedJoin(NonBlank, {"Projectcode"}, Projects, {"ProjectCode"}, "Project", JoinKind.Inner),
+		    Expanded = Table.ExpandTableColumn(Joined, "Project", {"ProjectInstanceID"}),
+		    Renamed = Table.RenameColumns(Expanded, {{"AwardId", "AwardID"}}),
+		    Result = Table.Distinct(Table.SelectColumns(Renamed, {"ProjectInstanceID", "AwardID"}))
 		in
-		    Typed
+		    Result
 	lineageTag: 600188d0-c2c2-4f58-8351-065a340b4795
 	queryGroup: PRIME
 
 	annotation PBI_ResultType = Table
 
 expression 'PRIME Award Source' =
+		// Award funding office from the data warehouse dbo.award, one row per award x funding office.
 		let
-		    Source = fnPRIMEQuery("EVALUATE SELECTCOLUMNS(AwardAMSDetail, ""AwardID"", AwardAMSDetail[AwardID], ""FundingOffice"", AwardAMSDetail[FundingOffice])"),
-		    Typed = Table.TransformColumnTypes(Source, {{"AwardID", type text}, {"FundingOffice", type text}})
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
+		    Award = Source{[Schema = "dbo", Item = "award"]}[Data],
+		    Kept = Table.Distinct(Table.SelectColumns(Award, {"AwardID", "FundingOffice"})),
+		    Typed = Table.TransformColumns(Kept, {{"AwardID", each if _ = null then null else Text.Trim(Text.From(_)), type text}, {"FundingOffice", each if _ = null then null else Text.Trim(_), type text}}),
+		    NonBlank = Table.SelectRows(Typed, each [AwardID] <> null and [FundingOffice] <> null and [FundingOffice] <> ""),
+		    Result = Table.Distinct(NonBlank)
 		in
-		    Typed
+		    Result
 	lineageTag: cb7a42a8-46ca-4e00-81c1-e219b91deffa
 	queryGroup: PRIME
 
@@ -339,7 +383,7 @@ expression fnNormaliseCountryName =
 expression 'Enabler Office Source' =
 		let
 		    // One row per office (lh_strategy dbo.office), with the country part of the office name and the names used to match Countries.xlsx.
-		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
 		    Office = Source{[Schema = "dbo", Item = "office"]}[Data],
 		    Kept = Table.SelectColumns(Office, {"OfficeKey", "OfficeName", "OfficeType"}),
 		    Typed = Table.TransformColumnTypes(Kept, {{"OfficeKey", Int64.Type}, {"OfficeName", type text}, {"OfficeType", type text}}),
@@ -393,7 +437,7 @@ expression 'Enabler Office Source' =
 expression 'Enabler Objective Source' =
 		let
 		    // One row per enabling objective (= enabler) with its office, all offices.
-		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
 		    Objective = Source{[Schema = "dbo", Item = "enabling_objective"]}[Data],
 		    Kept = Table.SelectColumns(Objective, {"EnablingObjectiveKey", "EnablingObjective", "ObjectiveType", "ObjectiveTypeDescription", "OfficeKey"}),
 		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingObjectiveKey", Int64.Type}, {"OfficeKey", Int64.Type}, {"EnablingObjective", type text}, {"ObjectiveType", type text}, {"ObjectiveTypeDescription", type text}}),
@@ -412,7 +456,7 @@ expression 'Enabler Objective Source' =
 expression 'Enabler Indicator Source' =
 		let
 		    // One row per enabling indicator with its objective and office, all offices.
-		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
 		    Indicator = Source{[Schema = "dbo", Item = "enabling_indicator"]}[Data],
 		    Kept = Table.SelectColumns(Indicator, {"EnablingIndicatorKey", "EnablingObjectiveKey", "GlobalIndicatorCode", "IndicatorName", "IsGlobalIndicator"}),
 		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingIndicatorKey", Int64.Type}, {"EnablingObjectiveKey", Int64.Type}, {"GlobalIndicatorCode", type text}, {"IndicatorName", type text}, {"IsGlobalIndicator", type logical}}),
@@ -436,7 +480,7 @@ expression 'Enabler Indicator Source' =
 expression 'Enabler Results Source' =
 		let
 		    // One row per indicator x year x data point type x reported period, all offices.
-		    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+		    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
 		    Results = Source{[Schema = "dbo", Item = "fact_enabler_results"]}[Data],
 		    Kept = Table.SelectColumns(Results, {"EnablingIndicatorKey", "Year", "DataPointType", "ReportedPeriod", "DataPointValueNumber", "Comments", "UnitMeasure"}),
 		    Typed = Table.TransformColumnTypes(Kept, {{"EnablingIndicatorKey", Int64.Type}, {"Year", Int64.Type}, {"DataPointValueNumber", type number}, {"DataPointType", type text}, {"ReportedPeriod", type text}, {"Comments", type text}, {"UnitMeasure", type text}}),
@@ -484,4 +528,10 @@ expression 'Enabler Yearly Results' =
 	queryGroup: Enabler
 
 	annotation PBI_ResultType = Table
+
+expression 'Lakehouse Database' = "lh_strategy" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 59e4926f-0ddd-4003-ab7f-5546aae496cc
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
 

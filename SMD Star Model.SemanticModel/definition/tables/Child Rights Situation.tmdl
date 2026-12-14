@@ -50,7 +50,7 @@ table 'Child Rights Situation'
 		mode: import
 		source =
 				let
-				    Source = Sql.Database(#"PMT Lakehouse Address", "lh_strategy"),
+				    Source = Sql.Database(#"Lakehouse Address", #"Lakehouse Database"),
 				    olap_child_rights_situation = Source{[Schema="olap",Item="child_rights_situation"]}[Data]
 				in
 				    olap_child_rights_situation

@@ -200,6 +200,14 @@ table 'IPTT Logframe'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Indicator_name
+		dataType: string
+		lineageTag: bdd0ce17-9213-44e6-a11c-aa6abbcd568c
+		summarizeBy: none
+		sourceColumn: Indicator_name
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'IPTT Logframe' = m
 		mode: import
 		queryGroup: 'PMT & PRIME Joining'
@@ -208,7 +216,7 @@ table 'IPTT Logframe'
 				    // Same columns as the old "IPTT Logframe Static Export.csv", built from PRIME directly
 				    Logframe = #"PRIME Logframe Source",
 				    #"Merged Indicator" = Table.NestedJoin(Logframe, {"Indicator_Id"}, #"PRIME Indicator Source", {"Indicator_Id"}, "Indicator", JoinKind.LeftOuter),
-				    #"Expanded Indicator" = Table.ExpandTableColumn(#"Merged Indicator", "Indicator", {"BaseIndicatorId", "Indicator_Category", "IndicatorTheme", "IndicatorSubTheme", "Nature", "Type", "Data_Format", "Indicator_State", "Is_this_a_Total_Reach_Indicator"}),
+				    #"Expanded Indicator" = Table.ExpandTableColumn(#"Merged Indicator", "Indicator", {"Indicator_name", "BaseIndicatorId", "Indicator_Category", "IndicatorTheme", "IndicatorSubTheme", "Nature", "Type", "Data_Format", "Indicator_State", "Is_this_a_Total_Reach_Indicator"}),
 				    #"Merged Project" = Table.NestedJoin(#"Expanded Indicator", {"ProjectInstanceID"}, #"PRIME Project Source", {"ProjectInstanceID"}, "Project", JoinKind.LeftOuter),
 				    #"Expanded Project" = Table.ExpandTableColumn(#"Merged Project", "Project", {"ProjectName_ENG", "ProjectContext", "ProjectImplementingOfficeName"}),
 				    #"Merged Location" = Table.NestedJoin(#"Expanded Project", {"ProjectInstanceID"}, #"PRIME Project Location", {"ProjectInstanceID"}, "Loc", JoinKind.LeftOuter),
